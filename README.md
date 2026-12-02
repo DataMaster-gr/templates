@@ -3,13 +3,13 @@
 Live samples of websites and website building blocks for small and mid-sized businesses, built by [Data Master](https://www.datamaster.gr):
 ready-made templates, header styles and more to come. Browse them, pick what fits your business, and we adapt it to your brand, content and needs.
 
-### 🔗 Live samples: **[datamaster-gr.github.io/templates](https://datamaster-gr.github.io/templates/)**
+### 🔗 Live samples: **[templates.datamaster.gr](https://templates.datamaster.gr/)**
 
 | Collection | What it is | Live |
 |---|---|---|
-| **Single-page websites** | 7 one-page website templates (below) | [Browse →](https://datamaster-gr.github.io/templates/websites/) |
-| **Multi-page websites** | Complete sites with a page per service, team, fees and articles (below) | [Browse →](https://datamaster-gr.github.io/templates/multipage/) |
-| **Header styles** | 10 live header styles: classic, centered, call to action, sticky, transparent, gradient, dark, icons, search, mega menu | [See them →](https://datamaster-gr.github.io/templates/components/headers/) |
+| **Single-page websites** | 7 one-page website templates (below) | [Browse →](https://templates.datamaster.gr/websites/) |
+| **Multi-page websites** | Complete sites with a page per service, team, fees and articles (below) | [Browse →](https://templates.datamaster.gr/multipage/) |
+| **Header styles** | 10 live header styles: classic, centered, call to action, sticky, transparent, gradient, dark, icons, search, mega menu | [See them →](https://templates.datamaster.gr/components/headers/) |
 
 ---
 
@@ -17,13 +17,13 @@ ready-made templates, header styles and more to come. Browse them, pick what fit
 
 | Template | Best for | Highlights | Live preview |
 |---|---|---|---|
-| **Modern Barber** | Barber shops, hair & beauty salons | Single-page, fully responsive, booking section, contact form | [View demo →](https://datamaster-gr.github.io/templates/websites/barber/) |
-| **Minimalist Courier Services** | Couriers, logistics, delivery services | Clean minimalist layout, contact / quote request form | [View demo →](https://datamaster-gr.github.io/templates/websites/courier/) |
-| **Sustainable Architecture & Development** | Architects, engineers, construction & design offices | Project showcase, Google Maps, contact form | [View demo →](https://datamaster-gr.github.io/templates/websites/architect/) |
-| **Dental & Medical Practice** | Dentists, doctors, physiotherapists, clinics | Appointment request form, treatments & prices, FAQ, Greek & English | [View demo →](https://datamaster-gr.github.io/templates/websites/dental/) |
-| **Accounting & Tax Office** | Accountants, tax advisors, business consultants | Monthly plans, "switch your accountant" section, meeting request form, Greek & English | [View demo →](https://datamaster-gr.github.io/templates/websites/accounting/) |
-| **Law Firm** | Law firms, solo lawyers, notaries | Practice areas, team, fee approach, legal articles, consultation form, Greek & English; written within the Greek bar's advertising rules | [View demo →](https://datamaster-gr.github.io/templates/websites/law/) |
-| **Hard Rock Band** | Bands, musicians, DJs, live acts | Dark stage look, tour dates on a taped setlist with ticket links, album & tracklist, video, booking form, newsletter; English | [View demo →](https://datamaster-gr.github.io/templates/websites/band/) |
+| **Modern Barber** | Barber shops, hair & beauty salons | Single-page, fully responsive, booking section, contact form | [View demo →](https://templates.datamaster.gr/websites/barber/) |
+| **Minimalist Courier Services** | Couriers, logistics, delivery services | Clean minimalist layout, contact / quote request form | [View demo →](https://templates.datamaster.gr/websites/courier/) |
+| **Sustainable Architecture & Development** | Architects, engineers, construction & design offices | Project showcase, Google Maps, contact form | [View demo →](https://templates.datamaster.gr/websites/architect/) |
+| **Dental & Medical Practice** | Dentists, doctors, physiotherapists, clinics | Appointment request form, treatments & prices, FAQ, Greek & English | [View demo →](https://templates.datamaster.gr/websites/dental/) |
+| **Accounting & Tax Office** | Accountants, tax advisors, business consultants | Monthly plans, "switch your accountant" section, meeting request form, Greek & English | [View demo →](https://templates.datamaster.gr/websites/accounting/) |
+| **Law Firm** | Law firms, solo lawyers, notaries | Practice areas, team, fee approach, legal articles, consultation form, Greek & English; written within the Greek bar's advertising rules | [View demo →](https://templates.datamaster.gr/websites/law/) |
+| **Hard Rock Band** | Bands, musicians, DJs, live acts | Dark stage look, tour dates on a taped setlist with ticket links, album & tracklist, video, booking form, newsletter; English | [View demo →](https://templates.datamaster.gr/websites/band/) |
 
 ## Multi-page templates
 
@@ -31,7 +31,7 @@ For businesses that need more than one page: a separate page for every service (
 
 | Template | Best for | Pages | Live preview |
 |---|---|---|---|
-| **Law Firm** | Law firms that want a page per practice area | 15 per language (Greek + English): home, practice areas + 6 area pages, team, fees, articles + 3 articles, contact. Greek URLs in Latin letters, hreflang, breadcrumbs, structured data (LegalService, FAQ, Article), `sitemap.xml` | [View demo →](https://datamaster-gr.github.io/templates/multipage/law/) |
+| **Law Firm** | Law firms that want a page per practice area | 15 per language (Greek + English): home, practice areas + 6 area pages, team, fees, articles + 3 articles, contact. Greek URLs in Latin letters, hreflang, breadcrumbs, structured data (LegalService, FAQ, Article), `sitemap.xml` | [View demo →](https://templates.datamaster.gr/multipage/law/) |
 
 **Editing a multi-page site:** don't edit the generated HTML. Each site has a `_src/` folder with the texts (`content_el.py`, `content_en.py`) and a build script that writes every page with the shared header, footer, menus and language switch:
 

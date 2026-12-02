@@ -20,7 +20,7 @@ import content_en
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
-BASE_URL = "https://datamaster-gr.github.io/templates/multipage/law/"  # client's domain when live
+BASE_URL = "https://templates.datamaster.gr/multipage/law/"  # client's domain when live
 PHONE = "+302100000000"
 EMAIL = "info@nikolaou-law.example"
 MAP_Q = "Akadimias%2C%20Athens"
