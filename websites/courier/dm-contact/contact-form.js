@@ -1,7 +1,7 @@
 /*!
  * Data Master — contact form helper
  * Sends any <form data-dm-contact> to dm-contact/contact.php without leaving the page.
- * On GitHub Pages / local files it stays in demo mode and sends nothing.
+ * On templates.datamaster.gr, GitHub Pages and local files it stays in demo mode and sends nothing.
  *
  * Form attributes:
  *   action="dm-contact/contact.php" method="post" data-dm-contact
@@ -31,7 +31,7 @@
     function isDemo(form) {
         var h = location.hostname;
         return form.getAttribute("data-dm-contact") === "demo" ||
-            location.protocol === "file:" || /\.github\.io$/.test(h) || !form.getAttribute("action");
+            location.protocol === "file:" || /\.github\.io$/.test(h) || h === "templates.datamaster.gr" || !form.getAttribute("action");
     }
 
     function hidden(form, name, value) {
