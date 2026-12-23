@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Houses - Sustainable Architecture</title>
+    <!--
+      Green Houses: architect / engineer template by Data Master.
+        1. Greek texts are in the HTML. English texts are in the EN table at the bottom (same data-i18n keys).
+        2. Projects: one <article class="project"> each. data-type decides the filter; place, year and size are the fact line.
+        3. New project type: add a filter button with the same data-filter value.
+    -->
+    <title>Green Houses | Βιοκλιματική αρχιτεκτονική στην Αθήνα</title>
+    <meta name="description" content="Αρχιτεκτονικό γραφείο στην Αθήνα. Νέες κατοικίες, εξοχικά και ενεργειακές ανακαινίσεις. Δείτε τα έργα μας με τοποθεσία, έτος και εμβαδόν.">
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         /* ======== CUSTOM CSS VARIABLES ======== */
         :root {
-            --primary-color: #2a9d8f;   /* Main Green */
+            --primary-color: #1f7a6f;   /* Main Green */
             --secondary-color: #264653; /* Dark Blue/Green */
-            --accent-color: #e76f51;    /* Bright Orange CTA */
+            --accent-color: #bf4a2c;    /* Orange CTA */
             --light-bg: #f8f9fa;
         }
 
@@ -26,12 +33,12 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Manrope', sans-serif;
             line-height: 1.6;
         }
 
         h1, h2, h3, h4, h5, h6, .navbar-brand {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 700;
             color: var(--secondary-color);
         }
@@ -42,7 +49,7 @@
 
         .subheading {
             font-size: 1.1rem;
-            color: #777;
+            color: #5b6770;
             margin-bottom: 3rem;
         }
 
@@ -53,13 +60,13 @@
         }
 
         .btn-primary:hover {
-            background-color: #248a7f;
-            border-color: #248a7f;
+            background-color: #185f57;
+            border-color: #185f57;
         }
 
         .btn-check:focus+.btn-primary, .btn-primary:focus {
-            background-color: #248a7f;
-            border-color: #248a7f;
+            background-color: #185f57;
+            border-color: #185f57;
             box-shadow: 0 0 0 0.25rem rgba(42, 157, 143, 0.5);
         }
         
@@ -109,15 +116,16 @@
         }
 
         .navbar .cta-button:hover {
-            background-color: #f4a261; /* Lighter orange */
+            background-color: #a23c22;
             color: #fff;
             transform: scale(1.05);
         }
 
         /* ======== HERO SECTION ======== */
         #hero {
-            height: 85vh;
-            background: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            min-height: min(85vh, 760px);
+            display: grid;
+            background: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
             position: relative;
             color: #fff;
             padding: 0; /* navbar is sticky, so no offset needed */
@@ -190,6 +198,38 @@
             object-fit: cover;
         }
 
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2rem; }
+        .filters button { min-height: 44px; padding: 0 18px; border: 1px solid #b9c5c9; border-radius: 50px; background: #fff; color: var(--secondary-color); font-weight: 600; }
+        .filters button:hover { border-color: var(--primary-color); }
+        .filters button[aria-pressed="true"] { background: var(--secondary-color); border-color: var(--secondary-color); color: #fff; }
+        .project { height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: .5rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,.1); }
+        .project .txt { padding: 1.25rem 1.25rem 1.1rem; flex: 1; }
+        .project h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+        .project p { margin: 0; color: #4c5960; }
+        .project dl { display: grid; grid-template-columns: 1.5fr .8fr 1fr; gap: 12px; margin: 0; padding: .9rem 1.25rem; border-top: 1px solid #dfe6e8; }
+        .project dt { font-size: .82rem; font-weight: 400; color: #5b6770; }
+        .project dd { margin: 0; font-weight: 700; color: var(--secondary-color); line-height: 1.35; }
+        .project-type { display: block; font-size: .92rem; font-weight: 600; color: var(--primary-color); margin-bottom: .25rem; }
+
+        .head-phone { font-weight: 700; color: var(--secondary-color); text-decoration: none; white-space: nowrap; }
+        .lang { display: inline-flex; padding: 3px; border: 1px solid #cfd8db; border-radius: 9px; background: #eef2f3; }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-weight: 700; font-size: .85rem; color: #51616a; }
+        .lang button[aria-pressed="true"] { background: #fff; color: var(--secondary-color); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+        .form-control, .form-select { min-height: 48px; }
+        .form-select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 .25rem rgba(42,157,143,.25); }
+        .form-label { font-weight: 600; margin-bottom: .3rem; }
+        .done { display: none; padding: 2.5rem; border-radius: .5rem; background: #fff; text-align: center; }
+        .sent > .done { display: block; }
+        .sent > form, .sent > h3 { display: none; }
+        .mbar { display: none; }
+        @media (max-width: 991px) { .navbar-brand { margin-right: auto; font-size: 1.45rem; } }
+        @media (max-width: 767px) {
+            body { padding-bottom: 74px; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: #fff; border-top: 1px solid #dfe6e8; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 10px; color: var(--primary-color); font-size: .82rem; font-weight: 700; text-decoration: none; }
+            .mbar a.main { background: var(--accent-color); color: #fff; }
+        }
+
         /* ======== MAP CONTAINER ======== */
         .map-container {
             border-radius: 0.375rem; /* Bootstrap's default border radius */
@@ -209,54 +249,43 @@
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNavbar">
 
-    <!-- Data Master demo ribbon (follows the visitor's EL/EN choice from the template index) -->
+    <!-- Data Master demo ribbon: remove on a client's site -->
     <style>
-        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; letter-spacing: 0; }
-        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; text-decoration: underline; }
-        .dm-ribbon a:hover { color: #fff; opacity: .85; }
+        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
     </style>
-    <div class="dm-ribbon" id="dm-ribbon"><span id="dm-ribbon-text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a id="dm-ribbon-link" href="../">Όλα τα πρότυπα</a></div>
-    <script>
-    (function () {
-        var T = {
-            el: ["Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά", "Όλα τα πρότυπα"],
-            en: ["Demo template by Data Master · All details are sample content", "All templates"]
-        };
-        var lang = new URLSearchParams(location.search).get("lang");
-        if (!T[lang]) { try { lang = localStorage.getItem("dm-lang"); } catch (e) { lang = null; } }
-        if (!T[lang]) { lang = (navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "el"; }
-        document.getElementById("dm-ribbon-text").textContent = T[lang][0];
-        var a = document.getElementById("dm-ribbon-link");
-        a.textContent = T[lang][1];
-        a.lang = lang;
-    })();
-    </script>
+    <div class="dm-ribbon"><span data-i18n="rib.text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="rib.link">Όλα τα πρότυπα</a></div>
 
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light bg-light" id="mainNavbar">
             <div class="container">
                 <a class="navbar-brand" href="#">Green Houses</a>
                 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="lang order-lg-3 ms-lg-3 me-2 me-lg-0" role="group" aria-label="Γλώσσα" data-i18n-aria="aria.lang">
+                    <button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button>
+                    <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Μενού" data-i18n-aria="aria.menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
                         <li class="nav-item">
-                            <a class="nav-link" href="#about">About Us</a>
+                            <a class="nav-link" href="#about" data-i18n="nav.about">Το γραφείο</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#services">Services</a>
+                            <a class="nav-link" href="#services" data-i18n="nav.services">Υπηρεσίες</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#portfolio">Our Work</a>
+                            <a class="nav-link" href="#portfolio" data-i18n="nav.work">Έργα</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contact">Contact</a>
+                            <a class="nav-link" href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
                         </li>
+                        <li class="nav-item ms-lg-3 my-2 my-lg-0"><a class="head-phone" href="tel:+302100000000">210 000 0000</a></li>
                         <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                            <a class="btn cta-button" href="#contact">Book an Appointment</a>
+                            <a class="btn cta-button" href="#contact" data-i18n="nav.cta">Συζητήστε το έργο σας</a>
                         </li>
                     </ul>
                 </div>
@@ -269,9 +298,9 @@
             <div class="container h-100">
                 <div class="row h-100 justify-content-center align-items-center text-center">
                     <div class="col-lg-10">
-                        <h1 class="display-3 fw-bold">Building Sustainable Futures</h1>
-                        <p class="lead my-4">Specialists in eco-friendly residential design and carbon-neutral development.</p>
-                        <a href="#portfolio" class="btn btn-primary btn-lg">View Our Projects</a>
+                        <h1 class="display-3 fw-bold" data-i18n="hero.title">Σπίτια που ξοδεύουν λιγότερη ενέργεια</h1>
+                        <p class="lead my-4" data-i18n="hero.lead">Σχεδιάζουμε και χτίζουμε κατοικίες, εξοχικά και ενεργειακές ανακαινίσεις.</p>
+                        <a href="#portfolio" class="btn btn-primary btn-lg" data-i18n="hero.cta">Δείτε τα έργα μας</a>
                     </div>
                 </div>
             </div>
@@ -281,21 +310,21 @@
             <div class="container">
                 <div class="row text-center">
                     <div class="col-12">
-                        <h2>About Green Houses</h2>
-                        <p class="subheading">Our Philosophy & History</p>
+                        <h2 data-i18n="ab.title">Το γραφείο</h2>
+                        <p class="subheading" data-i18n="ab.lead">Από την πρώτη ιδέα μέχρι τα κλειδιά</p>
                     </div>
                 </div>
                 
                 <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-6">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="A modern sustainable house" class="img-fluid rounded shadow">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Σύγχρονη κατοικία με πισίνα" data-i18n-alt="ab.alt" class="img-fluid rounded shadow">
                     </div>
                     <div class="col-lg-6">
-                        <h3>Our Story</h3>
-                        <p>Founded in 2010, Green Houses was born from a desire to merge cutting-edge architectural design with uncompromising sustainability. We believe that beautiful homes shouldn't cost the earth. For over a decade, we've been dedicated to pioneering new methods in green building.</p>
+                        <h3 data-i18n="ab.h1">Ποιοι είμαστε</h3>
+                        <p data-i18n="ab.p1">Η Green Houses ιδρύθηκε το 2010 από αρχιτέκτονες και μηχανικούς που ήθελαν όμορφα σπίτια με χαμηλή κατανάλωση ενέργειας. Από τότε σχεδιάζουμε κατοικίες σε όλη την Ελλάδα.</p>
                         
-                        <h3>Our Mission</h3>
-                        <p>Our mission is simple: to design and build homes that are healthy for both people and the planet. We are committed to using locally-sourced, renewable materials, minimizing construction waste, and creating spaces that are not only energy-efficient but also deeply connected to the natural environment.</p>
+                        <h3 data-i18n="ab.h2">Πώς δουλεύουμε</h3>
+                        <p data-i18n="ab.p2">Ξεκινάμε από το οικόπεδο: ήλιος, άνεμος, θέα. Συμφωνούμε προϋπολογισμό και χρονοδιάγραμμα πριν από τα σχέδια και επιβλέπουμε το έργο μέχρι την παράδοση.</p>
                     </div>
                 </div>
             </div>
@@ -305,32 +334,32 @@
             <div class="container">
                 <div class="row text-center">
                     <div class="col-12">
-                        <h2>Our Services</h2>
-                        <p class="subheading">What We Offer</p>
+                        <h2 data-i18n="sv.title">Υπηρεσίες</h2>
+                        <p class="subheading" data-i18n="sv.lead">Αναλαμβάνουμε ολόκληρο το έργο ή μόνο το κομμάτι που χρειάζεστε.</p>
                     </div>
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-4 d-flex align-items-stretch">
                         <div class="card p-4 text-center w-100">
                             <div class="card-body">
-                                <h4 class="card-title">Sustainable Architectural Design</h4>
-                                <p class="card-text">From initial sketches to full 3D renders, our team designs beautiful, functional spaces that harmonize with their surroundings.</p>
+                                <h4 class="card-title" data-i18n="sv1.t">Αρχιτεκτονική μελέτη</h4>
+                                <p class="card-text" data-i18n="sv1.d">Από τα πρώτα σκίτσα μέχρι τα τρισδιάστατα και την άδεια, με σχέδιο που ταιριάζει στον τόπο.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 d-flex align-items-stretch">
                         <div class="card p-4 text-center w-100">
                             <div class="card-body">
-                                <h4 class="card-title">Custom Eco-Builds</h4>
-                                <p class="card-text">We manage the entire construction process, using sustainable materials and practices to bring your green home to life.</p>
+                                <h4 class="card-title" data-i18n="sv2.t">Κατασκευή</h4>
+                                <p class="card-text" data-i18n="sv2.d">Αναλαμβάνουμε όλη την κατασκευή, με έναν υπεύθυνο και εβδομαδιαία ενημέρωση.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 d-flex align-items-stretch">
                         <div class="card p-4 text-center w-100">
                             <div class="card-body">
-                                <h4 class="card-title">Net-Zero Renovations</h4>
-                                <p class="card-text">Transform your existing property into an energy-efficient marvel. We specialize in retrofitting homes with the latest green technology.</p>
+                                <h4 class="card-title" data-i18n="sv3.t">Ενεργειακή ανακαίνιση</h4>
+                                <p class="card-text" data-i18n="sv3.d">Μόνωση, κουφώματα και συστήματα που μειώνουν την κατανάλωση ενός υπάρχοντος σπιτιού.</p>
                             </div>
                         </div>
                     </div>
@@ -340,67 +369,105 @@
 
         <section id="portfolio">
             <div class="container">
-                <div class="row text-center">
-                    <div class="col-12">
-                        <h2>Past & Current Work</h2>
-                        <p class="subheading">A gallery of our finest projects.</p>
-                    </div>
+                <h2 data-i18n="pf.title">Έργα</h2>
+                <p class="subheading mb-4" data-i18n="pf.lead">Επιλέξτε τύπο έργου για να δείτε κάτι κοντά σε αυτό που σκέφτεστε.</p>
+                <div class="filters" id="filters" role="group" aria-label="Τύπος έργου" data-i18n-aria="aria.filter">
+                    <button type="button" data-filter="all" aria-pressed="true" data-i18n="flt.all">Όλα</button>
+                    <button type="button" data-filter="home" aria-pressed="false" data-i18n="flt.home">Κατοικίες</button>
+                    <button type="button" data-filter="holiday" aria-pressed="false" data-i18n="flt.holiday">Εξοχικά</button>
+                    <button type="button" data-filter="reno" aria-pressed="false" data-i18n="flt.reno">Ανακαινίσεις</button>
                 </div>
-                
-                <div class="row g-4">
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.unsplash.com/photo-1448630360428-65456885c650?q=80&w=800&auto=format&fit=crop" class="card-img-top portfolio-img" alt="The Forest Retreat">
-                            <div class="card-body">
-                                <h4 class="card-title">The Forest Retreat</h4>
-                                <p class="card-text">A passive-solar home built with reclaimed timber, nestled in the woods.</p>
+                <p class="visually-hidden" id="count" aria-live="polite"></p>
+                <div class="row g-4" id="projects">
+                    <div class="col-lg-4 col-md-6" data-type="reno">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=800&auto=format&fit=crop" class="portfolio-img" alt="Οικογενειακό σπίτι με βεράντα" data-i18n-alt="p1.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.reno">Ανακαίνιση</span>
+                                <h3 data-i18n="p1.t">Οικογενειακό σπίτι με βεράντα</h3>
+                                <p data-i18n="p1.d">Νέα μόνωση, κουφώματα και αντλία θερμότητας, χωρίς να αλλάξει ο χαρακτήρας του σπιτιού.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p1.pl">Κηφισιά</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2023</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>210 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=800&auto=format&fit=crop" class="card-img-top portfolio-img" alt="Urban Eco-Loft">
-                            <div class="card-body">
-                                <h4 class="card-title">Urban Eco-Loft</h4>
-                                <p class="card-text">A multi-unit development featuring a green roof and greywater recycling system.</p>
+                    <div class="col-lg-4 col-md-6" data-type="holiday">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=800&auto=format&fit=crop" class="portfolio-img" alt="Το σπίτι στον κόλπο" data-i18n-alt="p2.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.holiday">Εξοχική κατοικία</span>
+                                <h3 data-i18n="p2.t">Το σπίτι στον κόλπο</h3>
+                                <p data-i18n="p2.d">Σκιασμένη βεράντα και διαμπερής αερισμός, ώστε ο κλιματισμός να δουλεύει λιγότερο.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p2.pl">Πόρτο Χέλι</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2024</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>185 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=800&auto=format&fit=crop" class="card-img-top portfolio-img" alt="The Coastal Modern">
-                            <div class="card-body">
-                                <h4 class="card-title">The Coastal Modern</h4>
-                                <p class="card-text">Designed to maximize natural light and ventilation, minimizing A/C usage.</p>
+                    <div class="col-lg-4 col-md-6" data-type="reno">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1448630360428-65456885c650?q=80&w=800&auto=format&fit=crop" class="portfolio-img" alt="Διαμερίσματα σε παλιό κτίριο γραφείων" data-i18n-alt="p3.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.reno">Ανακαίνιση</span>
+                                <h3 data-i18n="p3.t">Διαμερίσματα σε παλιό κτίριο γραφείων</h3>
+                                <p data-i18n="p3.d">Δώδεκα διαμερίσματα με πράσινη στέγη και συλλογή βρόχινου νερού.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p3.pl">Αθήνα, Μετς</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2022</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>1.240 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=800&auto=format&fit=crop" class="card-img-top portfolio-img" alt="Net-Zero Suburban">
-                            <div class="card-body">
-                                <h4 class="card-title">Net-Zero Suburban</h4>
-                                <p class="card-text">A family home renovation that now produces more energy than it consumes.</p>
+                    <div class="col-lg-4 col-md-6" data-type="holiday">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=800&auto=format&fit=crop" class="portfolio-img" alt="Καταφύγιο στο βουνό" data-i18n-alt="p4.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.holiday">Εξοχική κατοικία</span>
+                                <h3 data-i18n="p4.t">Καταφύγιο στο βουνό</h3>
+                                <p data-i18n="p4.d">Μεγάλα ανοίγματα προς τον νότο που ζεσταίνουν το σπίτι τον χειμώνα.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p4.pl">Αράχωβα</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2021</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>160 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800&auto=format&fit=crop" class="card-img-top portfolio-img" alt="The Hillside Passive">
-                            <div class="card-body">
-                                <h4 class="card-title">The Hillside Passive</h4>
-                                <p class="card-text">Built into the landscape to leverage geothermal heating and cooling.</p>
+                    <div class="col-lg-4 col-md-6" data-type="home">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800&auto=format&fit=crop" class="portfolio-img" alt="Κατοικία στην πλαγιά" data-i18n-alt="p5.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.home">Κατοικία</span>
+                                <h3 data-i18n="p5.t">Κατοικία στην πλαγιά</h3>
+                                <p data-i18n="p5.d">Τρία επίπεδα που ακολουθούν την κλίση του εδάφους, με γεωθερμική θέρμανση και ψύξη.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p5.pl">Πεντέλη</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2023</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>240 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
-                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-                        <div class="card w-100">
-                            <img loading="lazy" src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top portfolio-img" alt="The Minimalist Cabin">
-                            <div class="card-body">
-                                <h4 class="card-title">The Minimalist Cabin</h4>
-                                <p class="card-text">A small-footprint home built entirely from locally-sourced, non-toxic materials.</p>
+                    <div class="col-lg-4 col-md-6" data-type="home">
+                        <article class="project">
+                            <img loading="lazy" src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800" class="portfolio-img" alt="Μονοκατοικία για πέντε" data-i18n-alt="p6.t">
+                            <div class="txt">
+                                <span class="project-type" data-i18n="type.home">Κατοικία</span>
+                                <h3 data-i18n="p6.t">Μονοκατοικία για πέντε</h3>
+                                <p data-i18n="p6.d">Ξύλινος σκελετός, παραδομένη σε δέκα μήνες από την έναρξη των εργασιών.</p>
                             </div>
-                        </div>
+                            <dl>
+                                <div><dt data-i18n="fact.place">Τοποθεσία</dt><dd data-i18n="p6.pl">Θέρμη Θεσσαλονίκης</dd></div>
+                                <div><dt data-i18n="fact.year">Έτος</dt><dd>2025</dd></div>
+                                <div><dt data-i18n="fact.size">Εμβαδόν</dt><dd>195 m²</dd></div>
+                            </dl>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -410,52 +477,52 @@
             <div class="container">
                 <div class="row text-center">
                     <div class="col-12">
-                        <h2>Get In Touch</h2>
-                        <p class="subheading">We'd love to hear about your project.</p>
+                        <h2 data-i18n="ct.title">Πείτε μας για το έργο σας</h2>
+                        <p class="subheading" data-i18n="ct.lead">Με αυτά τα στοιχεία μπορούμε να σας απαντήσουμε με συγκεκριμένες προτάσεις.</p>
                     </div>
                 </div>
                 
                 <div class="row g-4 g-lg-5">
                     <div class="col-lg-6">
-                        <h3>Send Us an Inquiry</h3>
-                        <form action="dm-contact/contact.php" method="post" data-dm-contact>
-                            <div class="mb-3">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="name" name="name" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="phone" class="form-label">Phone (Optional)</label>
-                                <input type="tel" class="form-control" id="phone" name="phone">
-                            </div>
-                            <div class="mb-3">
-                                <label for="subject" class="form-label">Subject</label>
-                                <input type="text" class="form-control" id="subject" name="subject" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="message" class="form-label">Tell us about your project</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        <div id="enquiry">
+                        <form action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#enquiry">
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6"><label for="ptype" class="form-label" data-i18n="q.type">Τι θέλετε να κάνετε;</label>
+                                    <select class="form-select" id="ptype" name="project_type" required><option value="" data-i18n="opt.pick">Επιλέξτε</option><option data-i18n="ty1">Νέα κατοικία</option><option data-i18n="ty2">Εξοχική κατοικία</option><option data-i18n="ty3">Ανακαίνιση</option><option data-i18n="ty4">Κάτι άλλο</option></select></div>
+                                <div class="col-sm-6"><label for="place" class="form-label" data-i18n="q.place">Πού βρίσκεται το έργο;</label>
+                                    <input type="text" class="form-control" id="place" name="place" required></div>
+                                <div class="col-sm-6"><label for="budget" class="form-label" data-i18n="q.budget">Προϋπολογισμός</label>
+                                    <select class="form-select" id="budget" name="budget" required><option value="" data-i18n="opt.pick">Επιλέξτε</option><option data-i18n="bu1">Έως 50.000 €</option><option data-i18n="bu2">50.000 – 150.000 €</option><option data-i18n="bu3">150.000 – 300.000 €</option><option data-i18n="bu4">Πάνω από 300.000 €</option><option data-i18n="bu5">Δεν έχω αποφασίσει</option></select></div>
+                                <div class="col-sm-6"><label for="when" class="form-label" data-i18n="q.when">Πότε θέλετε να ξεκινήσετε;</label>
+                                    <select class="form-select" id="when" name="timeline" required><option value="" data-i18n="opt.pick">Επιλέξτε</option><option data-i18n="wh1">Άμεσα</option><option data-i18n="wh2">Σε 3–6 μήνες</option><option data-i18n="wh3">Σε 6–12 μήνες</option><option data-i18n="wh4">Απλώς το σκέφτομαι</option></select></div>
+                                <div class="col-sm-6"><label for="name" class="form-label" data-i18n="f.name">Ονοματεπώνυμο</label>
+                                    <input type="text" class="form-control" id="name" name="name" autocomplete="name" required></div>
+                                <div class="col-sm-6"><label for="phone" class="form-label" data-i18n="f.phone">Τηλέφωνο (Προαιρετικό)</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel"></div>
+                                <div class="col-12"><label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email" autocomplete="email" required></div>
+                                <div class="col-12"><label for="message" class="form-label" data-i18n="f.msg">Κάτι άλλο που πρέπει να ξέρουμε; (Προαιρετικό)</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4"></textarea></div>
                             </div>
                             <div class="form-check mb-3">
                                 <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
-                                <label class="form-check-label" for="consent">I agree to be contacted about my request.</label>
+                                <label class="form-check-label" for="consent" data-i18n="f.consent">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</label>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
-                            <p class="form-privacy">Your details are only used to reply to your message. See our <a href="privacy.html">Privacy Policy</a>.</p>
+                            <button type="submit" class="btn btn-primary btn-lg w-100" data-i18n="f.send">Αποστολή αιτήματος</button>
+                            <p class="form-privacy"><span data-i18n="f.see">Χρησιμοποιούμε τα στοιχεία σας μόνο για να σας απαντήσουμε. Δείτε την</span> <a href="privacy.html" data-i18n="f.policy">Πολιτική Απορρήτου</a>.</p>
                         </form>
+                        <div class="done" role="status"><h3 data-i18n="ok.t">Ευχαριστούμε!</h3><p class="mb-0" data-i18n="ok.d">Θα επικοινωνήσουμε μαζί σας για μια πρώτη συζήτηση. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
+                        </div>
                     </div>
                     
                     <div class="col-lg-6">
-                        <h3>Our Office</h3>
-                        <p class="fs-5">2 Ermou, Athens, 105 63, Greece</p>
-                        <p class="fs-5"><strong>Email:</strong> info@greenhouses.gr</p>
-                        <p class="fs-5 mb-4"><strong>Phone:</strong> +30 210 000 0000</p>
+                        <h3 data-i18n="of.t">Το γραφείο μας</h3>
+                        <p class="fs-5" data-i18n="of.addr">Ερμού 2, 105 63 Αθήνα</p>
+                        <p class="fs-5"><strong>Email:</strong> <a href="mailto:info@greenhouses.gr">info@greenhouses.gr</a></p>
+                        <p class="fs-5 mb-4"><strong data-i18n="of.ph">Τηλέφωνο:</strong> <a href="tel:+302100000000">210 000 0000</a></p>
                         
                         <div class="map-container">
-                            <iframe 
+                            <iframe title="Χάρτης" data-i18n-title="of.map" 
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3730.674939007604!2d23.732295176311503!3d37.97550420057113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1bd3e92480435%3A0x68ba1057cb0d560e!2zzqDOuy4gzqPPhc69z4TOrM6zzrzOsc-Ezr_PgiwgzpHOuM6uzr3OsQ!5e1!3m2!1sel!2sgr!4v1761284530286!5m2!1sel!2sgr" 
                                 width="100%" 
                                 height="400" 
@@ -473,12 +540,170 @@
 
     <footer class="py-4">
         <div class="container text-center">
-            <p class="mb-0">© 2025 Green Houses. All rights reserved. | Sustainable Architecture & Development</p>
-            <p class="mb-0 mt-2 small"><a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal">Cookie settings</a></p>
+            <p class="mb-0">© 2026 Green Houses</p>
+            <p class="mb-0 mt-2 small"><a href="privacy.html" data-i18n="ft.policy">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="ft.cookies">Ρυθμίσεις cookies</a></p>
         </div>
     </footer>
 
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria="aria.quick">
+        <a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="mb.call">Κλήση</span></a>
+        <a class="main" href="#contact"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><span data-i18n="mb.ask">Το έργο σας</span></a>
+        <a href="#portfolio"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><span data-i18n="mb.work">Έργα</span></a>
+    </nav>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+(function () {
+    "use strict";
+    // English texts. The Greek ones are read from the page itself.
+    var EN = {
+        "ab.title": "About the studio",
+        "ab.lead": "From the first idea to the keys",
+        "ab.h1": "Who we are",
+        "ab.h2": "How we work",
+        "ab.p1": "Green Houses was founded in 2010 by architects and engineers who wanted beautiful homes with low energy use. We have been designing homes across Greece ever since.",
+        "ab.p2": "We start from the plot: sun, wind and view. We agree budget and schedule before the drawings, and supervise the build until handover.",
+        "sv1.d": "From first sketches to 3D views and the building permit, with a design that suits its place.",
+        "sv2.d": "We run the whole build, with one person in charge and a weekly update.",
+        "sv3.d": "Insulation, windows and systems that cut the energy use of an existing home.",
+        "sv.title": "Services",
+        "sv.lead": "We take on the whole project, or just the part you need.",
+        "sv1.t": "Architectural design",
+        "sv2.t": "Construction",
+        "sv3.t": "Energy renovation",
+        "ab.alt": "Modern house with a pool",
+        "p1.t": "Family house with a porch",
+        "p1.pl": "Kifisia",
+        "p1.d": "New insulation, windows and a heat pump, without changing the character of the house.",
+        "p2.t": "The house on the bay",
+        "p2.pl": "Porto Heli",
+        "p2.d": "A shaded terrace and cross-ventilation, so the air conditioning works less.",
+        "p3.t": "Flats in a former office block",
+        "p3.pl": "Mets, Athens",
+        "p3.d": "Twelve flats with a green roof and rainwater collection.",
+        "p4.t": "Mountain retreat",
+        "p4.pl": "Arachova",
+        "p4.d": "Large south-facing windows that warm the house in winter.",
+        "p5.t": "The hillside house",
+        "p5.pl": "Penteli",
+        "p5.d": "Three levels that follow the slope, with geothermal heating and cooling.",
+        "p6.t": "A house for five",
+        "p6.pl": "Thermi, Thessaloniki",
+        "p6.d": "Timber frame, handed over ten months after work began.",
+        "type.home": "House",
+        "type.holiday": "Holiday home",
+        "type.reno": "Renovation",
+        "fact.place": "Location",
+        "fact.year": "Year",
+        "fact.size": "Size",
+        "pf.title": "Projects",
+        "pf.lead": "Pick a project type to see something close to what you have in mind.",
+        "flt.all": "All",
+        "flt.home": "Houses",
+        "flt.holiday": "Holiday homes",
+        "flt.reno": "Renovations",
+        "ct.title": "Tell us about your project",
+        "ct.lead": "With these details we can reply with specific suggestions.",
+        "opt.pick": "Choose",
+        "q.type": "What do you want to do?",
+        "ty1": "New house",
+        "ty2": "Holiday home",
+        "ty3": "Renovation",
+        "ty4": "Something else",
+        "q.place": "Where is the project?",
+        "q.budget": "Budget",
+        "bu1": "Up to €50,000",
+        "bu2": "€50,000 – €150,000",
+        "bu3": "€150,000 – €300,000",
+        "bu4": "Over €300,000",
+        "bu5": "Not decided yet",
+        "q.when": "When do you want to start?",
+        "wh1": "Right away",
+        "wh2": "In 3–6 months",
+        "wh3": "In 6–12 months",
+        "wh4": "Just exploring",
+        "f.name": "Full name",
+        "f.phone": "Phone (Optional)",
+        "f.msg": "Anything else we should know? (Optional)",
+        "f.consent": "I agree to be contacted about my request.",
+        "f.send": "Send enquiry",
+        "f.see": "We only use your details to reply to you. See our",
+        "f.policy": "Privacy Policy",
+        "ok.t": "Thank you!",
+        "ok.d": "We'll get back to you to arrange a first conversation. (Demo: no message was sent.)",
+        "of.t": "Our office",
+        "of.addr": "2 Ermou St, 105 63 Athens, Greece",
+        "of.ph": "Phone:",
+        "of.map": "Map",
+        "ft.policy": "Privacy Policy",
+        "ft.cookies": "Cookie settings",
+        "rib.text": "Demo template by Data Master · All details are sample content",
+        "rib.link": "All templates",
+        "aria.lang": "Language",
+        "aria.menu": "Menu",
+        "aria.filter": "Project type",
+        "aria.quick": "Quick actions",
+        "nav.about": "The studio",
+        "nav.services": "Services",
+        "nav.work": "Projects",
+        "nav.contact": "Contact",
+        "nav.cta": "Discuss your project",
+        "hero.title": "Homes that use less energy",
+        "hero.lead": "We design and build houses, holiday homes and energy renovations.",
+        "hero.cta": "See our projects",
+        "mb.call": "Call",
+        "mb.ask": "Your project",
+        "mb.work": "Projects",
+        "meta.title": "Green Houses | Low-energy architecture in Athens",
+        "meta.desc": "Architecture studio in Athens. New houses, holiday homes and energy renovations. See our projects with location, year and size."
+    };
+
+    var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+    var KINDS = { "data-i18n": null, "data-i18n-aria": "aria-label", "data-i18n-alt": "alt", "data-i18n-title": "title" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { "meta.title": document.title, "meta.desc": desc.content };
+    function each(fn) {
+        Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); });
+    }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+
+    /* Project filter */
+    var buttons = all("#filters button"), lang = "el";
+    buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+            var f = b.getAttribute("data-filter"), n = 0;
+            buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+            all("#projects > [data-type]").forEach(function (p) {
+                var show = f === "all" || p.getAttribute("data-type") === f;
+                p.hidden = !show; if (show) n++;
+            });
+            document.getElementById("count").textContent = lang === "en" ? n + " projects shown" : "Εμφανίζονται " + n + " έργα";
+        });
+    });
+
+    /* Language */
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t["meta.title"];
+        desc.content = t["meta.desc"];
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all(".project dd").forEach(function (d) { if (/m²$/.test(d.textContent)) d.textContent = d.textContent.replace(/[.,]/, l === "en" ? "," : "."); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+    var ok = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(ok[url] ? url : ok[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
 <script src="dm-contact/contact-form.js" defer></script>
 </body>
 </html>

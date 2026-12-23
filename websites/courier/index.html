@@ -1,195 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoJim Couriers - Fast, Reliable Delivery</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!--
+      CoJim Couriers: courier / delivery template by Data Master.
+      To reuse it for another client:
+        1. Greek texts are in the HTML. English texts are in the EN table at the bottom (same data-i18n keys).
+        2. Set the client's real prices and delivery times in PRICES.
+        3. TRACKING holds sample parcels only. Real tracking needs a connection to the client's courier
+           system. Without one, set TRACKING.on = false and the tracking tab and links disappear.
+        4. Update phone, email, address and opening hours.
+    -->
+    <title>CoJim Couriers | Courier και μεταφορές δεμάτων στην Αθήνα</title>
+    <meta name="description" content="Courier με παραλαβή από την πόρτα σας. Υπολογίστε online το κόστος αποστολής για όλη την Ελλάδα και την Ευρώπη και ζητήστε παραλαβή.">
+    <meta name="theme-color" content="#1d4ed8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px; /* keep section titles visible below the sticky header */
+        :root { --blue: #2563eb; --blue-d: #1d4ed8; --blue-50: #eff5ff; --navy: #111c33; --ink: #111827; --muted: #4b5563; --line: #d9dee7; --soft: #f5f7fa; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; font: 400 17px/1.6 'Inter', -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, p { margin: 0; }
+        h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+        h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
+        h3 { font-size: 1.2rem; line-height: 1.3; }
+        a { color: var(--blue-d); }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid #93b8ff; outline-offset: 2px; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 84px 0; }
+        .soft { background: var(--soft); }
+        .head { max-width: 640px; margin-bottom: 40px; }
+        .head p { color: var(--muted); margin-top: 12px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font-family: inherit; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer; }
+        .btn:hover { background: var(--blue-d); }
+        .btn:disabled { opacity: .6; }
+        .btn-line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.65); }
+        .btn-line:hover { background: rgba(255,255,255,.12); }
+        .btn-wide { width: 100%; }
+
+        .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+        .site-header .wrap { display: flex; align-items: center; gap: 26px; min-height: 70px; }
+        .brand { font-size: 1.35rem; font-weight: 700; color: var(--blue); text-decoration: none; margin-right: auto; white-space: nowrap; }
+        .nav { display: flex; gap: 24px; }
+        .nav a, .head-phone { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; white-space: nowrap; }
+        .nav a:hover { color: var(--blue); }
+        .head-phone { font-weight: 600; }
+        .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-family: inherit; font-weight: 600; font-size: .85rem; line-height: 1.2; color: var(--muted); cursor: pointer; }
+        .lang button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+
+        .hero { overflow: hidden; color: #fff; background: linear-gradient(90deg, rgba(17,28,51,.93), rgba(17,28,51,.66)), url('https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover var(--navy); }
+        .hero .wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,480px); gap: 56px; align-items: center; padding-top: 60px; padding-bottom: 60px; }
+        .hero .lead { font-size: 1.2rem; margin: 18px 0 28px; max-width: 34em; color: #e4e9f3; }
+        .facts { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 10px; }
+        .facts li { display: flex; gap: 10px; align-items: flex-start; }
+        .facts svg { flex: none; margin-top: 3px; }
+
+        .tool { background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 24px 60px rgba(4,10,25,.4); overflow: hidden; }
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); }
+        .tabs button { border: 0; background: none; min-height: 56px; font-family: inherit; font-weight: 600; font-size: 1rem; line-height: 1.2; color: var(--muted); cursor: pointer; border-bottom: 1px solid var(--line); }
+        .tabs button[aria-selected="true"] { background: #fff; color: var(--blue-d); border-bottom-color: #fff; box-shadow: inset 0 3px 0 var(--blue); }
+        .tabs.one { display: none; }
+        .panel { padding: 24px; }
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .full { grid-column: 1 / -1; }
+        .field label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #b9c1ce; border-radius: 8px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 400; font-size: 1rem; line-height: 1.4; }
+        .check { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); }
+        #fastField { align-self: end; min-height: 48px; align-items: center; }
+        #fastField input { margin: 0; }
+        .result { margin: 18px 0 16px; padding: 14px 16px; border-radius: 10px; background: var(--blue-50); }
+        .result label { font-weight: 600; font-size: .92rem; }
+        .result input { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--blue-d); font-family: inherit; font-weight: 700; font-size: 1.9rem; line-height: 1.25; letter-spacing: -.02em; }
+        .result input.words { font-size: 1.25rem; }
+        .result p, .fine { font-size: .9rem; color: var(--muted); }
+        .fine { margin-top: 12px; }
+        #who { border: 0; margin: 0; padding: 0; }
+        #who .grid2 { margin-bottom: 14px; }
+        #who .check { margin-bottom: 14px; }
+        .done { display: none; padding: 40px 24px; text-align: center; }
+        .sent > .done { display: block; }
+        .sent > form { display: none; }
+        .done p { margin-top: 8px; color: var(--muted); }
+
+        .track-row { display: flex; gap: 10px; }
+        .track-row input { flex: 1; min-width: 0; }
+        .try { border: 0; background: none; padding: 8px 0; min-height: 44px; font-family: inherit; font-weight: 600; font-size: .95rem; line-height: 1.2; color: var(--blue-d); text-decoration: underline; cursor: pointer; }
+        .steps { list-style: none; margin: 14px 0 0; padding: 0; }
+        .steps li { position: relative; padding: 0 0 18px 30px; }
+        .steps li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #b9c1ce; }
+        .steps li::after { content: ""; position: absolute; left: 9px; top: 24px; bottom: -3px; width: 2px; background: #d5dbe5; }
+        .steps li:last-child::after { display: none; }
+        .steps li.on::before { background: var(--blue); border-color: var(--blue); }
+        .steps li.on::after { background: var(--blue); }
+        .steps li.on.now::after { background: #d5dbe5; }
+        .steps li.now::before { box-shadow: 0 0 0 5px #d6e4ff; }
+        .steps b { display: block; line-height: 1.4; }
+        .steps span { font-size: .92rem; color: var(--muted); }
+        .steps li:not(.on) b { color: var(--muted); font-weight: 500; }
+
+        .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+        .cards img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
+        .cards p { color: var(--muted); margin-top: 8px; }
+
+        .times { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 60px; align-items: center; }
+        .times .txt p { color: var(--muted); margin-top: 16px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+        th, td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+        tr:last-child td { border-bottom: 0; }
+        thead th { font-size: .92rem; color: var(--muted); font-weight: 600; }
+        td:last-child, th:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
+
+        .contact { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 60px; }
+        .contact dl { margin: 28px 0 0; display: grid; gap: 18px; }
+        .contact dt { font-size: .92rem; color: var(--muted); }
+        .contact dd { margin: 0; font-weight: 600; }
+        .contact dd a { color: inherit; }
+        .card-form { background: var(--soft); border-radius: 14px; }
+        .card-form form { padding: 28px; display: grid; gap: 16px; }
+
+        footer { background: var(--navy); color: #c9d1e0; padding: 36px 0; font-size: .95rem; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+        footer a { color: inherit; }
+        .mbar { display: none; }
+
+        @media (max-width: 1080px) { .nav { display: none; } }
+        @media (max-width: 920px) {
+            .hero .wrap, .times, .contact { grid-template-columns: minmax(0,1fr); gap: 36px; }
+            .cards { grid-template-columns: minmax(0,1fr); gap: 36px; }
+            .block { padding: 60px 0; }
         }
-        body {
-            font-family: 'Inter', sans-serif;
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 62px; gap: 12px; }
+            .head-phone, .site-header .btn, .facts, .hero-cta { display: none; }
+            .hero .wrap { padding-top: 32px; padding-bottom: 32px; gap: 22px; }
+            .hero .lead { font-size: 1.06rem; margin: 12px 0 0; }
+            .panel { padding: 18px 16px; }
+            .card-form form { padding: 20px 16px; }
+            th, td { padding: 13px 12px; font-size: .97rem; }
+            .mbar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 10px; color: var(--blue-d); font-size: .82rem; font-weight: 600; text-decoration: none; }
+            .mbar a.main { background: var(--blue); color: #fff; }
         }
-        .hero-section {
-            background-image: url('https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=1920');
-            background-size: cover;
-            background-position: center;
-        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
 
-    <!-- Data Master demo ribbon (follows the visitor's EL/EN choice from the template index) -->
-    <style>
-        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; letter-spacing: 0; }
-        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; text-decoration: underline; }
-        .dm-ribbon a:hover { color: #fff; opacity: .85; }
-    </style>
-    <div class="dm-ribbon" id="dm-ribbon"><span id="dm-ribbon-text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a id="dm-ribbon-link" href="../">Όλα τα πρότυπα</a></div>
-    <script>
-    (function () {
-        var T = {
-            el: ["Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά", "Όλα τα πρότυπα"],
-            en: ["Demo template by Data Master · All details are sample content", "All templates"]
-        };
-        var lang = new URLSearchParams(location.search).get("lang");
-        if (!T[lang]) { try { lang = localStorage.getItem("dm-lang"); } catch (e) { lang = null; } }
-        if (!T[lang]) { lang = (navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "el"; }
-        document.getElementById("dm-ribbon-text").textContent = T[lang][0];
-        var a = document.getElementById("dm-ribbon-link");
-        a.textContent = T[lang][1];
-        a.lang = lang;
-    })();
-    </script>
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="rib.text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="rib.link">Όλα τα πρότυπα</a></div>
 
-    <!-- Header & Navigation -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-blue-600">CoJim Couriers</a>
-            <div class="hidden md:flex space-x-6">
-                <a href="#services" class="text-gray-600 hover:text-blue-600 transition duration-300">Services</a>
-                <a href="#about" class="text-gray-600 hover:text-blue-600 transition duration-300">About Us</a>
-                <a href="#contact" class="text-gray-600 hover:text-blue-600 transition duration-300">Contact</a>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="#top">CoJim Couriers</a>
+            <nav class="nav" aria-label="Μενού" data-i18n-aria="aria.nav">
+                <a href="#services" data-i18n="nav.services">Υπηρεσίες</a>
+                <a href="#times" data-i18n="nav.times">Χρόνοι παράδοσης</a>
+                <a href="#track" data-track data-i18n="nav.track">Εντοπισμός</a>
+                <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
+            </nav>
+            <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+            <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria="aria.lang">
+                <button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button>
+                <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
-            <a href="#contact" class="hidden md:block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">Get a Quote</a>
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-blue-600 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-        </nav>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
-            <a href="#services" class="block text-gray-600 hover:text-blue-600 py-2">Services</a>
-            <a href="#about" class="block text-gray-600 hover:text-blue-600 py-2">About Us</a>
-            <a href="#contact" class="block text-gray-600 hover:text-blue-600 py-2">Contact</a>
-            <a href="#contact" class="block bg-blue-600 text-white text-center mt-2 px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">Get a Quote</a>
+            <a class="btn" href="#quote" data-i18n="nav.quote">Υπολογίστε τιμή</a>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section -->
-        <section class="hero-section text-white min-h-[60vh] flex">
-            <div class="bg-black/60 w-full flex items-center py-16">
-                <div class="container mx-auto px-6 text-center">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-4">Your Trusted Delivery Partner</h1>
-                    <p class="text-lg md:text-xl mb-8">Delivering your packages with speed, care, and reliability.</p>
-                    <a href="#services" class="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-md hover:bg-gray-200 transition duration-300">Explore Our Services</a>
+    <main id="top">
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <h1 data-i18n="hero.title">Δείτε πόσο κοστίζει η αποστολή σας, τώρα</h1>
+                    <p class="lead" data-i18n="hero.lead">Παραλαβή από την πόρτα σας και παράδοση σε όλη την Ελλάδα και την Ευρώπη.</p>
+                    <div class="hero-cta"><a class="btn btn-line" href="tel:+302100000000"><span data-i18n="hero.call">Καλέστε</span> 210 000 0000</a></div>
+                    <ul class="facts">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fb4ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="hero.f1">Η παραλαβή από τον χώρο σας περιλαμβάνεται στην τιμή</span></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fb4ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="hero.f2">Αυθημερόν παράδοση μέσα στην Αττική και τη Θεσσαλονίκη</span></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fb4ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="hero.f3">Επιβεβαιώνουμε την τιμή πριν από την παραλαβή</span></li>
+                    </ul>
+                </div>
+
+                <div class="tool" id="tool">
+                    <div class="tabs" role="tablist" aria-label="Τιμή ή εντοπισμός" data-i18n-aria="aria.tabs">
+                        <button type="button" role="tab" id="tab-quote" aria-controls="quote" aria-selected="true" data-i18n="tab.quote">Τιμή αποστολής</button>
+                        <button type="button" role="tab" id="tab-track" aria-controls="track" aria-selected="false" tabindex="-1" data-i18n="tab.track">Εντοπισμός</button>
+                    </div>
+
+                    <div id="quote" role="tabpanel" aria-labelledby="tab-quote">
+                        <form class="panel" id="quoteForm" action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#quote">
+                            <div class="grid2">
+                                <div class="field"><label for="q-from" data-i18n="q.from">Από</label>
+                                    <select id="q-from" name="from">
+                                        <option value="attica" data-i18n="z.attica">Αττική</option>
+                                        <option value="thess" data-i18n="z.thess">Θεσσαλονίκη</option>
+                                        <option value="mainland" data-i18n="z.mainland">Υπόλοιπη ηπειρωτική Ελλάδα</option>
+                                        <option value="islands" data-i18n="z.islands">Νησιά</option>
+                                    </select></div>
+                                <div class="field"><label for="q-to" data-i18n="q.to">Προς</label>
+                                    <select id="q-to" name="to">
+                                        <option value="attica" data-i18n="z.attica">Αττική</option>
+                                        <option value="thess" selected data-i18n="z.thess">Θεσσαλονίκη</option>
+                                        <option value="mainland" data-i18n="z.mainland">Υπόλοιπη ηπειρωτική Ελλάδα</option>
+                                        <option value="islands" data-i18n="z.islands">Νησιά</option>
+                                        <option value="europe" data-i18n="z.europe">Ευρώπη</option>
+                                        <option value="world" data-i18n="z.world">Υπόλοιπος κόσμος</option>
+                                    </select></div>
+                                <div class="field full"><label for="q-size" data-i18n="q.size">Μέγεθος</label>
+                                    <select id="q-size" name="size">
+                                        <option value="env" data-i18n="s.env">Φάκελος</option>
+                                        <option value="small" selected data-i18n="s.small">Μικρό δέμα (κουτί παπουτσιών)</option>
+                                        <option value="large" data-i18n="s.large">Μεγάλο δέμα (κουτί μετακόμισης)</option>
+                                        <option value="pallet" data-i18n="s.pallet">Παλέτα</option>
+                                    </select></div>
+                                <div class="field" id="weightField"><label for="q-weight" data-i18n="q.weight">Βάρος (κιλά)</label>
+                                    <input id="q-weight" name="weight" type="number" inputmode="decimal" min="0.1" max="1000" step="any" value="2" required></div>
+                                <label class="check" id="fastField"><input type="checkbox" id="q-fast" name="sameday"><span data-i18n="q.fast">Παράδοση αυθημερόν</span></label>
+                            </div>
+
+                            <div class="result" aria-live="polite">
+                                <label for="q-price" data-i18n="q.price">Ενδεικτική τιμή με ΦΠΑ</label>
+                                <input id="q-price" name="estimate" readonly tabindex="-1" value="">
+                                <p id="q-note"></p>
+                            </div>
+
+                            <button class="btn btn-wide" type="button" id="q-next" hidden data-i18n="q.next">Ζητήστε παραλαβή</button>
+                            <fieldset id="who">
+                                <div class="grid2">
+                                    <div class="field"><label for="q-name" data-i18n="f.name">Ονοματεπώνυμο</label><input id="q-name" name="name" autocomplete="name" required></div>
+                                    <div class="field"><label for="q-phone" data-i18n="f.phone">Τηλέφωνο</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+                                </div>
+                                <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f.consent">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                                <button class="btn btn-wide" type="submit" data-i18n="q.send">Αποστολή αιτήματος</button>
+                                <p class="fine"><span data-i18n="f.see">Δείτε την</span> <a href="privacy.html" data-i18n="f.policy">Πολιτική Απορρήτου</a>.</p>
+                            </fieldset>
+                        </form>
+                        <div class="done" role="status"><h3 data-i18n="ok.t">Ευχαριστούμε!</h3><p data-i18n="ok.q">Θα σας καλέσουμε για να επιβεβαιώσουμε την τιμή και την ώρα παραλαβής. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
+                    </div>
+
+                    <div id="track" role="tabpanel" aria-labelledby="tab-track" hidden>
+                        <form class="panel" id="trackForm">
+                            <div class="field"><label for="t-code" data-i18n="t.label">Αριθμός αποστολής</label>
+                                <div class="track-row"><input id="t-code" autocomplete="off" autocapitalize="characters" placeholder="CJ-0000" required><button class="btn" type="submit" data-i18n="t.go">Εύρεση</button></div>
+                            </div>
+                            <button class="try" type="button" id="t-try" data-i18n="t.try">Δοκιμάστε με το δείγμα CJ-2048</button>
+                            <div aria-live="polite"><p id="t-msg"></p><ol class="steps" id="t-steps" hidden></ol></div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services Section -->
-        <section id="services" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Our Services</h2>
-                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">From same-day local deliveries to international shipping, we have a solution for you.</p>
-                </div>
-                <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Service Card 1 -->
-                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                        <img src="https://images.pexels.com/photos/6868618/pexels-photo-6868618.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Same-Day Delivery" class="mx-auto h-48 w-full object-cover rounded-md mb-6" onerror="this.onerror=null;this.src='https://placehold.co/600x400/3B82F6/FFFFFF?text=Service+Image';">
-                        <h3 class="text-xl font-semibold mb-2">Same-Day Delivery</h3>
-                        <p class="text-gray-600">Need it there today? Our express same-day service ensures your urgent packages arrive on time within the city.</p>
-                    </div>
-                    <!-- Service Card 2 -->
-                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                        <img src="https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="National Shipping" class="mx-auto h-48 w-full object-cover rounded-md mb-6" onerror="this.onerror=null;this.src='https://placehold.co/600x400/10B981/FFFFFF?text=Service+Image';">
-                        <h3 class="text-xl font-semibold mb-2">National Shipping</h3>
-                        <p class="text-gray-600">We connect cities and towns across the country with our reliable and cost-effective national shipping network.</p>
-                    </div>
-                    <!-- Service Card 3 -->
-                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                        <img src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="International Courier" class="mx-auto h-48 w-full object-cover rounded-md mb-6" onerror="this.onerror=null;this.src='https://placehold.co/600x400/F59E0B/FFFFFF?text=Service+Image';">
-                        <h3 class="text-xl font-semibold mb-2">International Courier</h3>
-                        <p class="text-gray-600">Go global with CoJim. We handle customs and logistics to deliver your packages anywhere in the world, hassle-free.</p>
-                    </div>
+        <section class="block" id="services">
+            <div class="wrap">
+                <div class="head"><h2 data-i18n="srv.title">Από έναν φάκελο μέχρι μια παλέτα</h2><p data-i18n="srv.lead">Για ιδιώτες και για επιχειρήσεις που στέλνουν κάθε μέρα.</p></div>
+                <div class="cards">
+                    <article><img loading="lazy" alt="" src="https://images.pexels.com/photos/6868618/pexels-photo-6868618.jpeg?auto=compress&cs=tinysrgb&w=800"><h3 data-i18n="s1.t">Αυθημερόν στην πόλη</h3><p data-i18n="s1.d">Παραλαβή το πρωί, παράδοση μέχρι το βράδυ, μέσα στην Αττική και τη Θεσσαλονίκη.</p></article>
+                    <article><img loading="lazy" alt="" src="https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=800"><h3 data-i18n="s2.t">Σε όλη την Ελλάδα</h3><p data-i18n="s2.d">Τακτικά δρομολόγια για ηπειρωτική Ελλάδα και νησιά, με παράδοση στην πόρτα του παραλήπτη.</p></article>
+                    <article><img loading="lazy" alt="" src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800"><h3 data-i18n="s3.t">Στο εξωτερικό</h3><p data-i18n="s3.d">Αποστολές στην Ευρώπη με σταθερή τιμή. Για τον υπόλοιπο κόσμο αναλαμβάνουμε και τα έγγραφα του τελωνείου.</p></article>
                 </div>
             </div>
         </section>
 
-        <!-- About Us Section -->
-        <section id="about" class="py-20 bg-gray-50">
-            <div class="container mx-auto px-6">
-                <div class="flex flex-col md:flex-row items-center gap-12">
-                    <div class="w-full md:w-1/2">
-                        <img src="team.png" alt="Our Team" class="w-full h-auto rounded-lg shadow-2xl" onerror="this.onerror=null;this.src='https://placehold.co/600x400/6366F1/FFFFFF?text=About+Us';">
-                    </div>
-                    <div class="w-full md:w-1/2">
-                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose CoJim?</h2>
-                        <p class="text-gray-600 mb-4">CoJim Couriers was founded with a simple mission: to provide a delivery service that's as reliable as it is friendly. We believe that shipping a package should be a stress-free experience. Our team is dedicated to handling every parcel with the utmost care, ensuring it reaches its destination safely and on schedule.</p>
-                        <p class="text-gray-600">With state-of-the-art tracking technology and a commitment to customer satisfaction, we are your partners in logistics. We're more than just a courier service; we're a team of professionals dedicated to connecting people and businesses.</p>
-                    </div>
+        <section class="block soft" id="times">
+            <div class="wrap times">
+                <div class="txt">
+                    <h2 data-i18n="tm.title">Πότε θα φτάσει το δέμα σας</h2>
+                    <p data-i18n="tm.p1">Οι χρόνοι μετρούν από την ημέρα της παραλαβής, για εργάσιμες ημέρες.</p>
+                    <p data-i18n="tm.p2">Στέλνετε συχνά; Για επιχειρήσεις ορίζουμε σταθερή ώρα παραλαβής και τιμή ανάλογα με τον όγκο.</p>
                 </div>
+                <table>
+                    <thead><tr><th data-i18n="tm.h1">Προορισμός</th><th data-i18n="tm.h2">Χρόνος παράδοσης</th></tr></thead>
+                    <tbody>
+                        <tr><td data-i18n="tm.city">Μέσα στην ίδια πόλη</td><td data-i18n="d.city">Επόμενη ημέρα</td></tr>
+                        <tr><td data-i18n="tm.mainland">Ηπειρωτική Ελλάδα</td><td data-i18n="d.mainland">1–2 ημέρες</td></tr>
+                        <tr><td data-i18n="z.islands">Νησιά</td><td data-i18n="d.islands">2–3 ημέρες</td></tr>
+                        <tr><td data-i18n="z.europe">Ευρώπη</td><td data-i18n="d.europe">3–6 ημέρες</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Get in Touch</h2>
-                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Have a question or need a custom quote? We're here to help.</p>
+        <section class="block" id="contact">
+            <div class="wrap contact">
+                <div>
+                    <h2 data-i18n="c.title">Θέλετε κάτι άλλο;</h2>
+                    <dl>
+                        <div><dt data-i18n="f.phone">Τηλέφωνο</dt><dd><a href="tel:+302100000000">210 000 0000</a></dd></div>
+                        <div><dt>Email</dt><dd><a href="mailto:info@cojim.example">info@cojim.example</a></dd></div>
+                        <div><dt data-i18n="c.hours">Ώρες λειτουργίας</dt><dd data-i18n="c.hours.v">Δευτέρα – Παρασκευή 08:00–20:00, Σάββατο 09:00–14:00</dd></div>
+                    </dl>
                 </div>
-                <div class="max-w-4xl mx-auto bg-gray-50 p-8 rounded-lg shadow-lg">
-                    <form action="dm-contact/contact.php" method="post" data-dm-contact>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <input type="text" name="name" placeholder="Your Name" class="w-full p-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                            <input type="email" name="email" placeholder="Your Email" class="w-full p-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                <div class="card-form" id="msgCard">
+                    <form action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#msgCard">
+                        <div class="grid2">
+                            <div class="field"><label for="c-name" data-i18n="f.name">Ονοματεπώνυμο</label><input id="c-name" name="name" autocomplete="name" required></div>
+                            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
                         </div>
-                        <div class="mt-6">
-                            <input type="text" name="subject" placeholder="Subject" class="w-full p-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                        </div>
-                        <div class="mt-6">
-                            <textarea name="message" placeholder="Your Message" rows="5" class="w-full p-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
-                        </div>
-                        <label class="flex items-start gap-3 mt-6 text-sm text-gray-600 cursor-pointer">
-                            <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-blue-600">
-                            <span>I agree to be contacted about my request.</span>
-                        </label>
-                        <div class="text-center mt-6">
-                            <button type="submit" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-md hover:bg-blue-700 transition duration-300">Send Message</button>
-                            <p class="mt-4 text-sm text-gray-500">Your details are only used to reply to your message. See our <a href="privacy.html" class="underline">Privacy Policy</a>.</p>
-                        </div>
+                        <div class="field"><label for="c-msg" data-i18n="f.msg">Μήνυμα</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+                        <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f.consent">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                        <button class="btn" type="submit" data-i18n="c.send">Αποστολή μηνύματος</button>
                     </form>
+                    <div class="done" role="status"><h3 data-i18n="ok.t">Ευχαριστούμε!</h3><p data-i18n="ok.c">Θα σας απαντήσουμε σύντομα. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-10">
-        <div class="container mx-auto px-6 text-center">
-            <p class="text-xl font-bold mb-2">CoJim Couriers</p>
-            <p>&copy; 2025 CoJim Couriers. All Rights Reserved.</p>
-            <p class="mt-2 text-sm text-gray-400"><a href="privacy.html" class="hover:text-white">Privacy Policy</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" class="hover:text-white">Cookie settings</a></p>
-            <div class="flex justify-center space-x-4 mt-4">
-                <a href="#" class="text-gray-400 hover:text-white">Facebook</a>
-                <a href="#" class="text-gray-400 hover:text-white">Twitter</a>
-                <a href="#" class="text-gray-400 hover:text-white">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
+    <footer><div class="wrap">
+        <span>© 2026 CoJim Couriers</span>
+        <span><a href="privacy.html" data-i18n="f.policy2">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="ft.cookies">Ρυθμίσεις cookies</a></span>
+    </div></footer>
 
-    <script>
-        // JavaScript for mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria="aria.quick">
+        <a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="mb.call">Κλήση</span></a>
+        <a class="main" href="#quote"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span data-i18n="mb.quote">Τιμή</span></a>
+        <a href="#track" data-track><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="mb.track">Εντοπισμός</span></a>
+    </nav>
 
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+<script>
+(function () {
+    "use strict";
+
+    /* ---------- Per-client settings ---------- */
+
+    // Sample prices in euro, VAT included. base = up to 2 kg, kg = every extra kg.
+    var PRICES = {
+        city:     { base: 4.5, kg: 0.5 },
+        mainland: { base: 5.5, kg: 0.9 },
+        islands:  { base: 7.5, kg: 1.4 },
+        europe:   { base: 19,  kg: 4 },
+        largeBox: 3, sameDay: 6,
+        maxKg: 30            // heavier than this: "we'll call you with a price"
+    };
+
+    // Sample parcels. Real tracking replaces find() with a call to the client's courier system.
+    var TRACKING = {
+        on: true,
+        parcels: { "CJ-2048": 2 },       // number of the current step (0 to 3)
+        find: function (code) { return this.parcels[code]; }
+    };
+
+    /* ---------- English texts (Greek lives in the HTML) ---------- */
+    var EN = {
+        "meta.title": "CoJim Couriers | Courier and parcel delivery in Athens",
+        "meta.desc": "Courier with door pickup. Work out the cost of sending a parcel across Greece and Europe online, then request a pickup.",
+        "rib.text": "Demo template by Data Master · All details are sample content", "rib.link": "All templates",
+        "aria.nav": "Menu", "aria.lang": "Language", "aria.tabs": "Price or tracking", "aria.quick": "Quick actions",
+        "nav.services": "Services", "nav.times": "Delivery times", "nav.track": "Tracking", "nav.contact": "Contact", "nav.quote": "Get a price",
+        "hero.title": "See what your delivery costs, right now", "hero.lead": "We pick up from your door and deliver across Greece and Europe.", "hero.call": "Call",
+        "hero.f1": "Pickup from your place is included in the price", "hero.f2": "Same-day delivery within Athens and Thessaloniki", "hero.f3": "We confirm the price before pickup",
+        "tab.quote": "Delivery price", "tab.track": "Tracking",
+        "q.from": "From", "q.to": "To", "q.size": "Size", "q.weight": "Weight (kg)", "q.fast": "Same-day delivery", "q.price": "Estimated price incl. VAT", "q.next": "Request a pickup", "q.send": "Send request",
+        "z.attica": "Athens area (Attica)", "z.thess": "Thessaloniki", "z.mainland": "Rest of mainland Greece", "z.islands": "Greek islands", "z.europe": "Europe", "z.world": "Rest of the world",
+        "s.env": "Envelope", "s.small": "Small parcel (shoebox)", "s.large": "Large parcel (moving box)", "s.pallet": "Pallet",
+        "f.name": "Full name", "f.phone": "Phone", "f.msg": "Message", "f.consent": "I agree to be contacted about my request.", "f.see": "See our", "f.policy": "Privacy Policy", "f.policy2": "Privacy Policy",
+        "ok.t": "Thank you!", "ok.q": "We'll call you to confirm the price and the pickup time. (Demo: no message was sent.)", "ok.c": "We'll reply shortly. (Demo: no message was sent.)",
+        "t.label": "Tracking number", "t.go": "Find", "t.try": "Try the sample CJ-2048",
+        "srv.title": "From one envelope to a full pallet", "srv.lead": "For individuals, and for businesses that ship every day.",
+        "s1.t": "Same day in the city", "s1.d": "Picked up in the morning, delivered by the evening, within Athens and Thessaloniki.",
+        "s2.t": "Anywhere in Greece", "s2.d": "Regular routes to the mainland and the islands, delivered to the recipient's door.",
+        "s3.t": "Abroad", "s3.d": "Fixed prices to Europe. For the rest of the world we also handle the customs paperwork.",
+        "tm.title": "When your parcel will arrive", "tm.p1": "Times count from the day of pickup, in working days.", "tm.p2": "Shipping often? For businesses we set a fixed pickup time and a price based on volume.",
+        "tm.h1": "Destination", "tm.h2": "Delivery time", "tm.city": "Within the same city", "tm.mainland": "Mainland Greece",
+        "d.city": "Next day", "d.mainland": "1–2 days", "d.islands": "2–3 days", "d.europe": "3–6 days",
+        "c.title": "Need something else?", "c.hours": "Opening hours", "c.hours.v": "Monday – Friday 08:00–20:00, Saturday 09:00–14:00", "c.send": "Send message",
+        "ft.cookies": "Cookie settings", "mb.call": "Call", "mb.quote": "Price", "mb.track": "Tracking"
+    };
+
+    // Texts that the script writes, in both languages.
+    var MSG = {
+        el: {
+            ask: "Κατόπιν συνεννόησης", askNote: "Στείλτε μας το αίτημα και θα σας καλέσουμε με τιμή.",
+            weight: "Συμπληρώστε βάρος", today: "Παράδοση σήμερα, για παραλαβή έως τις 12:00.",
+            eta: { city: "Παράδοση την επόμενη εργάσιμη.", mainland: "Παράδοση σε 1–2 εργάσιμες.", islands: "Παράδοση σε 2–3 εργάσιμες.", europe: "Παράδοση σε 3–6 εργάσιμες." },
+            none: "Δεν βρήκαμε αυτόν τον αριθμό. Ελέγξτε τον ή καλέστε μας στο 210 000 0000.",
+            found: "Δείγμα αποστολής από Αθήνα προς Θεσσαλονίκη",
+            steps: [["Παραλαβή από τον αποστολέα", "Χθες, 11:20 · Αθήνα"], ["Αναχώρηση από το κέντρο διαλογής", "Χθες, 21:45 · Ασπρόπυργος"], ["Στο όχημα για παράδοση", "Σήμερα, 08:40 · Θεσσαλονίκη"], ["Παράδοση", "Αναμένεται σήμερα έως τις 15:00"]]
+        },
+        en: {
+            ask: "Price on request", askNote: "Send us the request and we'll call you with a price.",
+            weight: "Enter a weight", today: "Delivered today, for pickups before 12:00.",
+            eta: { city: "Delivered the next working day.", mainland: "Delivered in 1–2 working days.", islands: "Delivered in 2–3 working days.", europe: "Delivered in 3–6 working days." },
+            none: "We couldn't find that number. Check it or call us on 210 000 0000.",
+            found: "Sample parcel from Athens to Thessaloniki",
+            steps: [["Picked up from sender", "Yesterday, 11:20 · Athens"], ["Left the sorting centre", "Yesterday, 21:45 · Aspropyrgos"], ["Out for delivery", "Today, 08:40 · Thessaloniki"], ["Delivered", "Expected today by 15:00"]]
+        }
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+    var lang = "el", shown = null;
+
+    /* ---------- Price ---------- */
+    function route(a, b) {
+        if (b === "europe") return "europe";
+        if (a === "islands" || b === "islands") return "islands";
+        return a === b && a !== "mainland" ? "city" : "mainland";
+    }
+
+    function price() {
+        var m = MSG[lang], size = $("q-size").value, r = route($("q-from").value, $("q-to").value);
+        var env = size === "env", ask = $("q-to").value === "world" || size === "pallet";
+        var kg = env ? 0.5 : parseFloat($("q-weight").value);
+
+        $("weightField").hidden = env;
+        $("q-weight").disabled = env;
+        var canFast = r === "city" && !ask && !(kg > PRICES.maxKg);
+        $("fastField").hidden = !canFast;
+        if (!canFast) $("q-fast").checked = false;
+
+        var out, note = "";
+        if (ask || kg > PRICES.maxKg) { out = m.ask; note = m.askNote; }
+        else if (!(kg > 0)) { out = m.weight; }
+        else {
+            var p = PRICES[r], fast = $("q-fast").checked;
+            var sum = p.base + Math.max(0, Math.ceil(kg) - 2) * p.kg + (size === "large" ? PRICES.largeBox : 0) + (fast ? PRICES.sameDay : 0);
+            out = lang === "el" ? sum.toFixed(2).replace(".", ",") + " €" : "€" + sum.toFixed(2);
+            note = fast ? m.today : m.eta[r];
+        }
+        $("q-price").value = out;
+        $("q-price").classList.toggle("words", !/\d/.test(out));
+        $("q-note").textContent = note;
+    }
+    $("quoteForm").addEventListener("input", price);
+    $("quoteForm").addEventListener("change", price);
+
+    // Contact details appear after the visitor has seen the price.
+    var who = $("who"), next = $("q-next");
+    who.hidden = true; who.disabled = true; next.hidden = false;
+    next.addEventListener("click", function () {
+        if (!$("quoteForm").reportValidity()) return;
+        who.hidden = false; who.disabled = false; next.hidden = true;
+        $("q-name").focus();
+    });
+
+    /* ---------- Tabs ---------- */
+    function tab(name, focus) {
+        ["quote", "track"].forEach(function (n) {
+            var on = n === name;
+            $(n).hidden = !on;
+            $("tab-" + n).setAttribute("aria-selected", on);
+            $("tab-" + n).tabIndex = on ? 0 : -1;
+            if (on && focus) $("tab-" + n).focus();
         });
-    </script>
+    }
+    ["quote", "track"].forEach(function (n) {
+        $("tab-" + n).addEventListener("click", function () { tab(n); });
+        $("tab-" + n).addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") tab(n === "quote" ? "track" : "quote", true);
+        });
+        all('a[href="#' + n + '"]').forEach(function (a) {
+            a.addEventListener("click", function (e) { e.preventDefault(); tab(n); $("tool").scrollIntoView(); });
+        });
+    });
+    if (!TRACKING.on) {
+        document.querySelector(".tabs").classList.add("one");
+        all("[data-track]").forEach(function (a) { a.remove(); });
+    } else if (location.hash === "#track") tab("track");
 
+    /* ---------- Tracking ---------- */
+    function track() {
+        if (shown === null) return;
+        var now = TRACKING.find(shown), ol = $("t-steps"), ok = now !== undefined;
+        $("t-msg").textContent = ok ? MSG[lang].found : MSG[lang].none;
+        ol.hidden = !ok;
+        ol.textContent = "";
+        if (ok) MSG[lang].steps.forEach(function (s, i) {
+            var li = document.createElement("li"), b = document.createElement("b"), t = document.createElement("span");
+            li.className = i <= now ? (i === now ? "on now" : "on") : "";
+            if (i === now) li.setAttribute("aria-current", "step");
+            b.textContent = s[0]; t.textContent = s[1];
+            li.append(b, t); ol.append(li);
+        });
+    }
+    $("trackForm").addEventListener("submit", function (e) { e.preventDefault(); shown = $("t-code").value.trim().toUpperCase(); track(); });
+    $("t-try").addEventListener("click", function () { $("t-code").value = shown = "CJ-2048"; track(); });
+
+    /* ---------- Language ---------- */
+    var EL = { "meta.title": document.title, "meta.desc": document.querySelector('meta[name="description"]').content };
+    all("[data-i18n]").forEach(function (e) { EL[e.getAttribute("data-i18n")] = e.textContent; });
+    all("[data-i18n-aria]").forEach(function (e) { EL[e.getAttribute("data-i18n-aria")] = e.getAttribute("aria-label"); });
+
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t["meta.title"];
+        document.querySelector('meta[name="description"]').content = t["meta.desc"];
+        all("[data-i18n]").forEach(function (e) { e.textContent = t[e.getAttribute("data-i18n")]; });
+        all("[data-i18n-aria]").forEach(function (e) { e.setAttribute("aria-label", t[e.getAttribute("data-i18n-aria")]); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        price(); track();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+    var ok = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(ok[url] ? url : ok[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
 <script src="dm-contact/contact-form.js" defer></script>
 </body>
 </html>
-
-

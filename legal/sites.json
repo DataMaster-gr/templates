@@ -75,10 +75,10 @@
       "uses_ga4": false,
       "uses_maps": true,
       "theme": {
-        "accent": "#2a9d8f", "accent_ink": "#1f7a6f", "dark": "#264653", "on_dark": "#d6e4e2",
+        "accent": "#1f7a6f", "accent_ink": "#1f7a6f", "dark": "#264653", "on_dark": "#d6e4e2",
         "ink": "#1f2a30", "muted": "#51616a", "bg": "#ffffff", "soft": "#f8f9fa", "line": "#dfe6e8",
-        "head_font": "\"Montserrat\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
-        "body_font": "\"Montserrat\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "head_font": "\"Manrope\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "body_font": "\"Manrope\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
         "radius": "8px"
       }
     },

@@ -18,8 +18,8 @@ ready-made templates, header styles and more to come. Browse them, pick what fit
 | Template | Best for | Highlights | Live preview |
 |---|---|---|---|
 | **Modern Barber** | Barber shops, hair & beauty salons | Single-page, fully responsive, booking section, contact form | [View demo →](https://templates.datamaster.gr/websites/barber/) |
-| **Minimalist Courier Services** | Couriers, logistics, delivery services | Clean minimalist layout, contact / quote request form | [View demo →](https://templates.datamaster.gr/websites/courier/) |
-| **Sustainable Architecture & Development** | Architects, engineers, construction & design offices | Project showcase, Google Maps, contact form | [View demo →](https://templates.datamaster.gr/websites/architect/) |
+| **Minimalist Courier Services** | Couriers, logistics, delivery services | Delivery price calculator, pickup request, parcel tracking demo, Greek & English | [View demo →](https://templates.datamaster.gr/websites/courier/) |
+| **Sustainable Architecture & Development** | Architects, engineers, construction & design offices | Projects with location, year, size and type filter, enquiry form with budget and timeline, Greek & English | [View demo →](https://templates.datamaster.gr/websites/architect/) |
 | **Dental & Medical Practice** | Dentists, doctors, physiotherapists, clinics | Appointment request form, treatments & prices, FAQ, Greek & English | [View demo →](https://templates.datamaster.gr/websites/dental/) |
 | **Accounting & Tax Office** | Accountants, tax advisors, business consultants | Monthly plans, "switch your accountant" section, meeting request form, Greek & English | [View demo →](https://templates.datamaster.gr/websites/accounting/) |
 | **Law Firm** | Law firms, solo lawyers, notaries | Practice areas, team, fee approach, legal articles, consultation form, Greek & English; written within the Greek bar's advertising rules | [View demo →](https://templates.datamaster.gr/websites/law/) |
