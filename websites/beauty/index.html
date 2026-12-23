@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Beauty and nail salon template by Data Master.
+      Colours are in COLORS; prices and minutes are in SERVICES and in the list on the page.
+      Greek texts are in the HTML, English in the EN table at the bottom (same data-i18n key).
+      Everything on this page is sample content.
+    -->
+    <title>Lila | Νύχια και ομορφιά στη Νέα Σμύρνη</title>
+    <meta name="description" content="Μανικιούρ, πεντικιούρ και περιποίηση προσώπου στη Νέα Σμύρνη. Δοκιμάστε χρώμα, δείτε τιμές και κλείστε ραντεβού.">
+    <meta name="theme-color" content="#7a1531">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arima:wght@600;700&family=Commissioner:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; font: 400 17.5px/1.58 var(--body); color: var(--ink); background: var(--bg); }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        .field, .field *, .wrap > *, .stack > * { min-width: 0; }
+        h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
+        a { color: var(--link); }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 92px 0; }
+        .muted { color: var(--muted); }
+        .fine { font-size: .92em; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: var(--r); background: var(--cta); color: var(--cta-ink); font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+        .wide { width: 100%; }
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--bar); color: var(--bar-ink); }
+        .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+        .brand { font-family: var(--head); color: inherit; text-decoration: none; margin-right: auto; white-space: nowrap; line-height: 1.1; }
+        .nav { display: flex; gap: 22px; }
+        .nav a, .head-phone { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        .lang { display: inline-flex; padding: 3px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-weight: 700; font-size: .85rem; }
+        .lang button[aria-pressed="true"] { background: var(--bar-ink); color: var(--bar); }
+        .field label, .lbl { display: block; font-weight: 600; font-size: .95em; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--r); background: #fff; color: #1a1a1a; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .check { display: flex; gap: 10px; line-height: 1.4; font-size: .95em; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--cta); }
+        .stack { display: grid; gap: 16px; }
+        .sum textarea { display: block; width: 100%; padding: 0; border: 0; resize: none; background: none; font-weight: 700; line-height: 1.45; field-sizing: content; }
+        .done { display: none; padding: 48px 12px; text-align: center; }
+        .done p { margin-top: 8px; }
+        .sent > .done { display: block; } .sent > *:not(.done) { display: none !important; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-top: 30px; padding-bottom: 30px; font-size: .94rem; }
+        footer { background: var(--foot); color: var(--foot-ink); } footer a { color: inherit; }
+        .mbar { display: none; }
+        @media (max-width: 1100px) { .nav { display: none; } }
+        @media (max-width: 900px) { .block { padding: 62px 0; } }
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; font-size: 16.5px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 62px; gap: 12px; }
+            .head-phone, .site-header .btn { display: none; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #ddd; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; border-radius: 10px; color: #222; font-size: .84rem; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.2; }
+            .mbar a.main { background: var(--cta); color: var(--cta-ink); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+        .dm-ribbon { padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
+
+
+        :root { --head: 'Arima', Georgia, serif; --body: 'Commissioner', sans-serif; --ink: #3a1220; --bg: #fff; --muted: #7b5562; --link: #7a1531; --focus: #7a1531; --cta: #7a1531; --cta-ink: #fff; --r: 99px; --edge: #d3b4bb; --bar: #fff; --bar-ink: #3a1220; --foot: #3a1220; --foot-ink: #f1d9dd; --polish: #7a1531; }
+        h1, h2 { font-weight: 600; line-height: 1.08; letter-spacing: -.02em; } h1 { font-size: clamp(2.9rem, 6.2vw, 5.4rem); } h2 { font-size: clamp(2.2rem, 4.2vw, 3.5rem); } h3 { font-weight: 700; font-size: 1.45rem; }
+        .brand { font-size: 2.3rem; font-weight: 700; color: #7a1531; } .sub { margin-top: 12px; max-width: 36em; }
+        .field input { border-radius: 12px; }
+        .hero { background: #f7d3d4; overflow: hidden; } .hero .wrap { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 30px; align-items: center; min-height: 660px; }
+        .hero .wrap > div { padding: 50px 0; } .lead { font-size: 1.2rem; margin: 18px 0 28px; max-width: 27em; }
+        .shapes { display: inline-flex; flex-wrap: wrap; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.6); } .shapes button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: none; font-weight: 600; } .shapes [aria-pressed="true"] { background: #fff; box-shadow: 0 2px 8px rgba(120,30,50,.18); }
+        .sw { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 30px; max-width: 330px; } .sw button { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; padding: 0; box-shadow: 0 2px 7px rgba(80,20,35,.25); } .sw [aria-pressed="true"] { outline: 3px solid #3a1220; outline-offset: 3px; }
+        .hand { width: 100%; align-self: end; display: block; } .hand .nail { fill: var(--polish); transition: fill .25s; }
+        .cols { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 52px; margin-top: 40px; align-items: start; }
+        .grp + .grp { margin-top: 30px; } .grp h3 { margin-bottom: 6px; color: #7a1531; }
+        .svc { display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: center; min-height: 60px; padding: 8px 4px; border-bottom: 1px solid #efdadd; cursor: pointer; } .svc:hover { background: #fdf4f4; } .svc input { width: 24px; height: 24px; margin: 0; accent-color: #7a1531; } .svc small { color: var(--muted); margin-left: 10px; font-size: .9rem; } .svc b { font-size: 1.12rem; }
+        .card { background: #fdf1f1; border-radius: 26px; padding: 28px; position: sticky; top: 90px; }
+        .tot { display: flex; align-items: baseline; gap: 12px; } .tot b { font: 700 2.6rem/1 var(--head); color: #7a1531; } .tot small { color: var(--muted); font-size: 1rem; }
+        .days, .slots { display: flex; gap: 8px; overflow-x: auto; margin: 0 -28px; padding: 3px 28px 8px; scrollbar-width: thin; } .days button, .slots button { flex: none; min-height: 46px; padding: 0 16px; border: 1px solid #dfbfc5; border-radius: 99px; background: #fff; font-weight: 600; white-space: nowrap; } .days [aria-pressed="true"], .slots [aria-pressed="true"] { background: #7a1531; border-color: #7a1531; color: #fff; }
+        .work { background: #7a1531; color: #fff; padding: 84px 0; } .gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; margin-top: 34px; } .gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; } .g0, .g1 { grid-row: span 2; } .g2 { grid-column: span 2; }
+        .where { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px 60px; } .where .cta { margin-top: 26px; } dl div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #efdadd; } dd { font-weight: 700; white-space: nowrap; } .clean { grid-column: 1/-1; background: #f7d3d4; border-radius: 22px; padding: 22px 28px; font-weight: 600; }
+        @media (max-width: 900px) { .hero .wrap, .cols, .where { grid-template-columns: minmax(0,1fr); } .hero .wrap { gap: 0; } .hero .wrap > div { padding: 34px 0 8px; } .hand { max-width: 400px; margin: 0 auto; } .card { position: static; } .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; } }
+        @media (max-width: 640px) { .lead { font-size: 1.06rem; margin: 10px 0 18px; } .hero .wrap { grid-template-rows: auto auto; } .shapes button { padding: 0 14px; } .card { padding: 22px 16px; border-radius: 20px; } .days, .slots { margin: 0 -16px; padding-inline: 16px; } .work { padding: 58px 0; } .sw { max-width: 300px; margin: 18px 0 22px; } .clean { padding: 18px; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="ribbon">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="ribbonLink">Όλα τα πρότυπα</a></div>
+
+    <header class="site-header"><div class="wrap">
+        <a class="brand" href="#top">Lila</a>
+        <nav class="nav" aria-label="Μενού" data-i18n-aria-label="t1"><a href="#color" data-i18n="t12">Διαλέξτε χρώμα</a><a href="#book" data-i18n="t13">Τιμές και ραντεβού</a><a href="#work" data-i18n="t14">Δουλειές</a><a href="#where" data-i18n="t15">Πού είμαστε</a></nav>
+        <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria-label="t2"><button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button><button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn" href="#book" data-i18n="t16">Κλείστε ραντεβού</a>
+    </div></header>
+
+    <main id="top">
+        <section class="hero" id="color"><div class="wrap">
+            <div>
+                <h1 data-i18n="t17">Ποιο χρώμα σήμερα;</h1>
+                <p class="lead" data-i18n="t18">Δοκιμάστε το εδώ, κλείστε το ραντεβού και το έχουμε έτοιμο όταν έρθετε.</p>
+                <div class="shapes" role="group" aria-label="Σχήμα" data-i18n-aria-label="t3"><button type="button" data-shape="round" aria-pressed="false" data-i18n="t19">Στρογγυλό</button><button type="button" data-shape="almond" aria-pressed="true" data-i18n="t20">Αμύγδαλο</button><button type="button" data-shape="square" aria-pressed="false" data-i18n="t21">Τετράγωνο</button></div>
+                <div class="sw" id="sw" role="group" aria-label="Χρώμα" data-i18n-aria-label="t4"></div>
+                <div class="cta"><a class="btn" href="#book" id="useit"></a></div>
+            </div>
+            <svg class="hand" id="hand" viewBox="-50 0 560 540" role="img" aria-label="Προεπισκόπηση νυχιών" data-i18n-aria-label="t5"></svg>
+        </div></section>
+
+        <section class="block" id="book"><div class="wrap">
+            <h2 data-i18n="t13">Τιμές και ραντεβού</h2>
+            <p class="muted sub" data-i18n="t22">Διαλέξτε όσα θέλετε, το σύνολο και η διάρκεια υπολογίζονται μόνα τους.</p>
+            <div class="cols">
+                <div class="list"><div class="grp"><h3 data-i18n="t23">Μανικιούρ</h3><label class="svc"><input type="checkbox" value="gel" checked><span><span data-i18n="t50">Ημιμόνιμο μανικιούρ</span><small>60′</small></span><b data-euro="22"></b></label><label class="svc"><input type="checkbox" value="mani"><span><span data-i18n="t51">Απλό μανικιούρ</span><small>40′</small></span><b data-euro="13"></b></label><label class="svc"><input type="checkbox" value="acr"><span><span data-i18n="t52">Τεχνητά νύχια</span><small>120′</small></span><b data-euro="45"></b></label><label class="svc"><input type="checkbox" value="art"><span><span data-i18n="t53">Σχέδια, σε δύο νύχια</span><small>10′</small></span><b data-euro="5"></b></label></div><div class="grp"><h3 data-i18n="t24">Πεντικιούρ</h3><label class="svc"><input type="checkbox" value="pedi"><span><span data-i18n="t54">Απλό πεντικιούρ</span><small>50′</small></span><b data-euro="22"></b></label><label class="svc"><input type="checkbox" value="pgel"><span><span data-i18n="t55">Ημιμόνιμο πεντικιούρ</span><small>70′</small></span><b data-euro="30"></b></label></div><div class="grp"><h3 data-i18n="t25">Πρόσωπο</h3><label class="svc"><input type="checkbox" value="clean"><span><span data-i18n="t56">Καθαρισμός προσώπου</span><small>60′</small></span><b data-euro="38"></b></label><label class="svc"><input type="checkbox" value="brow"><span><span data-i18n="t57">Σχηματισμός φρυδιών</span><small>15′</small></span><b data-euro="8"></b></label><label class="svc"><input type="checkbox" value="lash"><span><span data-i18n="t58">Lifting βλεφαρίδων</span><small>60′</small></span><b data-euro="40"></b></label></div></div>
+                <div class="card" id="card"><form class="stack" action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#card" id="bf">
+                    <div class="tot"><span data-i18n="t26">Σύνολο</span><b id="sum"></b><small id="mins"></small></div>
+                    <p id="empty" class="muted" hidden data-i18n="t27">Διαλέξτε τουλάχιστον μία υπηρεσία.</p>
+                    <div id="rest" class="stack">
+                        <div><p class="lbl" id="lb-day" data-i18n="t28">Ημέρα</p><div class="days" id="days" role="group" aria-labelledby="lb-day"></div></div>
+                        <div><p class="lbl" id="lb-time" data-i18n="t29">Ώρα</p><div class="slots" id="slots" role="group" aria-labelledby="lb-time"></div></div>
+                        <div class="sum"><label class="lbl" for="ap" data-i18n="t30">Το ραντεβού σας</label><textarea id="ap" name="appointment" readonly rows="3" tabindex="-1"></textarea></div>
+                        <div class="two"><div class="field"><label for="f-name" data-i18n="t31">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-phone" data-i18n="t32">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div></div><label class="check"><input type="checkbox" name="consent" required><span data-i18n="t33">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                        <button class="btn wide" type="submit" data-i18n="t34">Ζητήστε το ραντεβού</button><p class="fine"><span data-i18n="t59">Δείτε την</span> <a href="privacy.html" data-i18n="t35">Πολιτική Απορρήτου</a>.</p>
+                    </div>
+                </form><div class="done" role="status"><h3 data-i18n="t36">Ευχαριστούμε!</h3><p data-i18n="t37">Θα σας στείλουμε επιβεβαίωση. (Demo: δεν στάλθηκε μήνυμα.)</p></div></div>
+            </div>
+        </div></section>
+
+        <section class="work" id="work"><div class="wrap">
+            <h2 data-i18n="t38">Από τα χέρια μας</h2>
+            <div class="gal"><img class="g0" loading="lazy" src="https://images.pexels.com/photos/704815/pexels-photo-704815.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Πράσινα νύχια με σχέδιο φύλλου" data-i18n-alt="t6"><img class="g1" loading="lazy" src="https://images.pexels.com/photos/3997386/pexels-photo-3997386.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Κόκκινο ημιμόνιμο μανικιούρ" data-i18n-alt="t7"><img class="g2" loading="lazy" src="https://images.pexels.com/photos/3985338/pexels-photo-3985338.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Μάσκα προσώπου" data-i18n-alt="t8"><img class="g3" loading="lazy" src="https://images.pexels.com/photos/939836/pexels-photo-939836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Λιλά νύχια" data-i18n-alt="t9"><img class="g4" loading="lazy" src="https://images.pexels.com/photos/3997379/pexels-photo-3997379.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Δειγματολόγιο χρωμάτων" data-i18n-alt="t10"></div>
+        </div></section>
+
+        <section class="block" id="where"><div class="wrap where">
+            <div><h2 data-i18n="t39">Στο κέντρο της Νέας Σμύρνης</h2><p class="sub" data-i18n="t40">Δίπλα στην πλατεία, δύο λεπτά από το τραμ.</p><div class="cta"><a class="btn" href="tel:+302100000000">210 000 0000</a><a class="btn btn-line" href="mailto:hello@lila.example">hello@lila.example</a></div></div>
+            <dl><div><dt data-i18n="t41">Δευτέρα, Τετάρτη</dt><dd>10:00–16:00</dd></div><div><dt data-i18n="t42">Τρίτη, Πέμπτη, Παρασκευή</dt><dd>10:00–21:00</dd></div><div><dt data-i18n="t43">Σάββατο</dt><dd>09:00–18:00</dd></div><div><dt data-i18n="t44">Κυριακή</dt><dd data-i18n="t45">Κλειστά</dd></div></dl>
+            <p class="clean" data-i18n="t46">Τα εργαλεία αποστειρώνονται σε κλίβανο μετά από κάθε πελάτισσα και ανοίγουν μπροστά σας.</p>
+        </div></section>
+    </main>
+
+    <footer><div class="wrap"><span>© 2026 Lila Nails &amp; Beauty</span><span><a href="privacy.html" data-i18n="t35">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="t47">Ρυθμίσεις cookies</a></span></div></footer>
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria-label="t11"><a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="t48">Κλήση</span></a><a class=main href="#book"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="t49">Ραντεβού</span></a><a href="#where"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="t15">Πού είμαστε</span></a></nav>
+
+<script>
+(function () {
+    "use strict";
+    /* ---------- Language: Greek is read from the page, English from EN ---------- */
+    var EN = {"ribbon": "Demo template by Data Master · All details are sample content", "ribbonLink": "All templates",
+        "title": "Lila | Nails and beauty in Nea Smyrni, Athens",
+        "desc": "Manicure, pedicure and facials in Nea Smyrni, Athens. Try a colour, see prices and book.",
+        "t1": "Menu",
+        "t2": "Language",
+        "t3": "Shape",
+        "t4": "Colour",
+        "t5": "Nail preview",
+        "t6": "Green nails with a leaf design",
+        "t7": "Red gel manicure",
+        "t8": "Face mask",
+        "t9": "Lilac nails",
+        "t10": "Colour samples",
+        "t11": "Quick actions",
+        "t12": "Pick a colour",
+        "t13": "Prices and booking",
+        "t14": "Our work",
+        "t15": "Find us",
+        "t16": "Book now",
+        "t17": "Which colour today?",
+        "t18": "Try it here, book, and we’ll have it ready when you arrive.",
+        "t19": "Round",
+        "t20": "Almond",
+        "t21": "Square",
+        "t22": "Pick as many as you like. The total and the time add up by themselves.",
+        "t23": "Manicure",
+        "t24": "Pedicure",
+        "t25": "Face",
+        "t26": "Total",
+        "t27": "Choose at least one service.",
+        "t28": "Day",
+        "t29": "Time",
+        "t30": "Your appointment",
+        "t31": "Full name",
+        "t32": "Phone",
+        "t33": "I agree to be contacted about my request.",
+        "t34": "Request appointment",
+        "t35": "Privacy Policy",
+        "t36": "Thank you!",
+        "t37": "We will send you a confirmation. (Demo: no message was sent.)",
+        "t38": "From our hands",
+        "t39": "In the centre of Nea Smyrni",
+        "t40": "Next to the square, two minutes from the tram.",
+        "t41": "Monday, Wednesday",
+        "t42": "Tuesday, Thursday, Friday",
+        "t43": "Saturday",
+        "t44": "Sunday",
+        "t45": "Closed",
+        "t46": "Tools are sterilised in an autoclave after every client and opened in front of you.",
+        "t47": "Cookie settings",
+        "t48": "Call",
+        "t49": "Book",
+        "t50": "Gel manicure",
+        "t51": "Classic manicure",
+        "t52": "Nail extensions",
+        "t53": "Nail art, two nails",
+        "t54": "Classic pedicure",
+        "t55": "Gel pedicure",
+        "t56": "Facial cleansing",
+        "t57": "Brow shaping",
+        "t58": "Lash lift",
+        "t59": "See our"
+    };
+    var lang = "el";
+    var L = function (el, en) { return lang === "en" ? en : el; };
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function make(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (typeof attrs[k] === "function") e.addEventListener(k, attrs[k]); else e.setAttribute(k, attrs[k]); });
+        [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
+        return e;
+    }
+    var euro = function (n) { var s = String(n).replace(/\B(?=(\d{3})+$)/g, L(".", ",")); return L(s + " €", "€" + s); };
+    var KINDS = { "data-i18n": null, "data-i18n-aria-label": "aria-label", "data-i18n-alt": "alt", "data-i18n-placeholder": "placeholder" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { title: document.title, desc: desc.content };
+    function each(fn) { Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); }); }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t.title; desc.content = t.desc;
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all("[data-euro]").forEach(function (e) { e.textContent = euro(e.getAttribute("data-euro")); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        render();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+
+    var DAY = { el: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+    var MONTH = { el: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var clock = function (m) { return two(Math.floor(m / 60)) + ":" + two(m % 60); };
+    var plus = function (n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+    var holiday = function (d) { return ["1-1", "6-1", "25-3", "1-5", "15-8", "28-10", "25-12", "26-12"].indexOf(d.getDate() + "-" + (d.getMonth() + 1)) >= 0; };
+    var dayText = function (d) { return DAY[lang][d.getDay()] + " " + d.getDate() + " " + MONTH[lang][d.getMonth()]; };
+
+    // [Greek, English, colour] and [price in euro, minutes]
+    var COLORS = [["Βουργουνδί", "Burgundy", "#7a1531"], ["Κεράσι", "Cherry", "#c2182f"], ["Κοραλλί", "Coral", "#f0705a"], ["Ροζ πούδρα", "Powder pink", "#eab4b4"], ["Γυμνό", "Nude", "#d5a58c"], ["Λιλά", "Lilac", "#b59ad3"], ["Θάλασσα", "Sea blue", "#2f7f9d"], ["Κυπαρίσσι", "Cypress", "#1f4c3f"], ["Σοκολάτα", "Chocolate", "#4a2a22"], ["Γάλα", "Milk", "#f6efe9"]];
+    var SERVICES = {"gel": [22, 60, "Ημιμόνιμο μανικιούρ", "Gel manicure"], "mani": [13, 40, "Απλό μανικιούρ", "Classic manicure"], "acr": [45, 120, "Τεχνητά νύχια", "Nail extensions"], "art": [5, 10, "Σχέδια, σε δύο νύχια", "Nail art, two nails"], "pedi": [22, 50, "Απλό πεντικιούρ", "Classic pedicure"], "pgel": [30, 70, "Ημιμόνιμο πεντικιούρ", "Gel pedicure"], "clean": [38, 60, "Καθαρισμός προσώπου", "Facial cleansing"], "brow": [8, 15, "Σχηματισμός φρυδιών", "Brow shaping"], "lash": [40, 60, "Lifting βλεφαρίδων", "Lash lift"]};
+    var HOURS = { 1: [10, 16], 2: [10, 21], 3: [10, 16], 4: [10, 21], 5: [10, 21], 6: [9, 18] };
+    var color = 0, shape = "almond", day = 0, time = null;
+
+    // Fingers: base x, base y, tip x, tip y, width (thumb first)
+    var FINGERS = [[165, 470, 2, 318, 80], [168, 390, 100, 172, 80], [236, 380, 212, 98, 84], [306, 382, 326, 108, 82], [370, 396, 432, 204, 70]];
+    var NAILS = {
+        round: "M8,96 V38 C8,8 24,0 50,0 S92,8 92,38 V96 C92,122 74,130 50,130 S8,122 8,96Z",
+        almond: "M8,96 V34 C12,0 34,-34 50,-42 C66,-34 88,0 92,34 V96 C92,122 74,130 50,130 S8,122 8,96Z",
+        square: "M8,96 V-14 Q8,-22 16,-22 H84 Q92,-22 92,-14 V96 C92,122 74,130 50,130 S8,122 8,96Z"
+    };
+    function hand() {
+        var skin = "#e9b8a0", crease = "#cf947b", s = '<rect x="126" y="350" width="284" height="330" rx="90" fill="' + skin + '"/>', top = "";
+        FINGERS.forEach(function (f) {
+            var a = Math.atan2(f[2] - f[0], f[1] - f[3]) * 180 / Math.PI, w = f[4], k = w * 0.0068;
+            s += '<path d="M' + f[0] + ' ' + f[1] + ' L' + f[2] + ' ' + f[3] + '" stroke="' + skin + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+            top += '<g transform="translate(' + f[2] + ' ' + f[3] + ') rotate(' + a + ')"><path d="M' + (-w / 4) + ' 92 q' + w / 4 + ' 9 ' + w / 2 + ' 0" fill="none" stroke="' + crease + '" stroke-width="3" stroke-linecap="round"/>' +
+                '<g transform="translate(' + (-50 * k) + ' ' + (14 - w / 2) + ') scale(' + k + ')"><path class="nail" d="' + NAILS[shape] + '"/><path d="M28 ' + (shape === "round" ? 36 : 12) + ' V84" stroke="#fff" stroke-opacity=".5" stroke-width="9" stroke-linecap="round"/></g></g>';
+        });
+        s += top;
+        $("hand").innerHTML = s;
+    }
+
+    function chosen() { return all(".svc input:checked").map(function (c) { return SERVICES[c.value]; }); }
+    function pill(text, on, fn) { return make("button", { type: "button", "aria-pressed": on, click: fn }, text); }
+    function render() {
+        document.documentElement.style.setProperty("--polish", COLORS[color][2]);
+        $("sw").textContent = "";
+        COLORS.forEach(function (c, i) { $("sw").append(make("button", { type: "button", style: "background:" + c[2], "aria-label": L(c[0], c[1]), title: L(c[0], c[1]), "aria-pressed": i === color, click: function () { color = i; render(); all("#sw button")[i].focus({ preventScroll: true }); } })); });
+        $("useit").textContent = L("Κλείστε με: ", "Book with: ") + L(COLORS[color][0], COLORS[color][1]);
+        hand();
+
+        var list = chosen(), sum = 0, min = 0, i, d, n = 0;
+        list.forEach(function (s) { sum += s[0]; min += s[1]; });
+        $("sum").textContent = euro(sum);
+        $("mins").textContent = min ? L("περίπου ", "about ") + (min >= 60 ? Math.floor(min / 60) + L(" ώρ. ", " h ") : "") + (min % 60 ? min % 60 + "′" : "") : "";
+        $("empty").hidden = !!list.length; $("rest").hidden = !list.length;
+        if (!list.length) return;
+        var left = $("days").scrollLeft; $("days").textContent = "";
+        for (i = 1; n < 8; i++) if (HOURS[plus(i).getDay()] && !holiday(plus(i))) { if (!day) day = i; n++; (function (i) { $("days").append(pill(DAY[lang][plus(i).getDay()].slice(0, 3) + " " + plus(i).getDate() + " " + MONTH[lang][plus(i).getMonth()], i === day, function () { day = i; time = null; render(); })); })(i); }
+        $("days").scrollLeft = left;
+        var h = HOURS[plus(day).getDay()], open = [];
+        for (var t = h[0] * 60; t + min <= h[1] * 60; t += 30) if ((t / 30 * 7 + plus(day).getDate() * 5) % 11 < 6) open.push(t);
+        if (open.indexOf(time) < 0) time = open[0];
+        left = $("slots").scrollLeft; $("slots").textContent = "";
+        open.forEach(function (t) { $("slots").append(pill(clock(t), t === time, function () { time = t; render(); })); });
+        $("slots").scrollLeft = left;
+        var gel = all(".svc input:checked").some(function (c) { return /gel|mani|acr|pedi/.test(c.value); });
+        $("ap").value = dayText(plus(day)) + ", " + (time ? clock(time) : "-") + "\n" + list.map(function (s) { return L(s[2], s[3]); }).join(", ") + (gel ? "\n" + L("Χρώμα: ", "Colour: ") + L(COLORS[color][0], COLORS[color][1]) : "");
+    }
+    all(".svc input").forEach(function (c) { c.addEventListener("change", render); });
+    all("[data-shape]").forEach(function (b) { b.addEventListener("click", function () {
+        shape = b.getAttribute("data-shape");
+        all("[data-shape]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        hand();
+    }); });
+
+    var known = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(known[url] ? url : known[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
+<script src="dm-contact/contact-form.js" defer></script>
+</body>
+</html>

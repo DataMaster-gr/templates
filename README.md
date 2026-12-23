@@ -7,7 +7,7 @@ ready-made templates, header styles and more to come. Browse them, pick what fit
 
 | Collection | What it is | Live |
 |---|---|---|
-| **Single-page websites** | 7 one-page website templates (below) | [Browse →](https://templates.datamaster.gr/websites/) |
+| **Single-page websites** | 13 one-page website templates (below) | [Browse →](https://templates.datamaster.gr/websites/) |
 | **Multi-page websites** | Complete sites with a page per service, team, fees and articles (below) | [Browse →](https://templates.datamaster.gr/multipage/) |
 | **Header styles** | 10 live header styles: classic, centered, call to action, sticky, transparent, gradient, dark, icons, search, mega menu | [See them →](https://templates.datamaster.gr/components/headers/) |
 
@@ -23,6 +23,12 @@ ready-made templates, header styles and more to come. Browse them, pick what fit
 | **Dental & Medical Practice** | Dentists, doctors, physiotherapists, clinics | Appointment request form, treatments & prices, FAQ, Greek & English | [View demo →](https://templates.datamaster.gr/websites/dental/) |
 | **Accounting & Tax Office** | Accountants, tax advisors, business consultants | Monthly plans, "switch your accountant" section, meeting request form, Greek & English | [View demo →](https://templates.datamaster.gr/websites/accounting/) |
 | **Law Firm** | Law firms, solo lawyers, notaries | Practice areas, team, fee approach, legal articles, consultation form, Greek & English; written within the Greek bar's advertising rules | [View demo →](https://templates.datamaster.gr/websites/law/) |
+| **Villa by the Sea** | Villas, holiday homes, rooms to let | Price by dates & season, room tour & what’s nearby, Greek & English | [View demo →](https://templates.datamaster.gr/websites/villa/) |
+| **Neighbourhood Taverna** | Tavernas, restaurants, cafés | Menu with tabs & filters, opening hours & table request, Greek & English | [View demo →](https://templates.datamaster.gr/websites/taverna/) |
+| **Home Repairs** | Plumbers, electricians, AC technicians, handymen | Problem picker with prices, areas & arrival times, Greek & English | [View demo →](https://templates.datamaster.gr/websites/repairs/) |
+| **Beauty & Nail Studio** | Nail studios, beauty salons, hairdressers | Nail colour & shape preview, booking with total price & time, Greek & English | [View demo →](https://templates.datamaster.gr/websites/beauty/) |
+| **Pilates & Yoga Studio** | Gyms, Pilates, yoga and dance studios | Weekly class timetable, membership cost per class, Greek & English | [View demo →](https://templates.datamaster.gr/websites/studio/) |
+| **Tutoring Centre** | Tutoring centres, language schools | Fee calculator by year & subject, teachers & school-year plan, Greek & English | [View demo →](https://templates.datamaster.gr/websites/tutoring/) |
 | **Hard Rock Band** | Bands, musicians, DJs, live acts | Dark stage look, tour dates on a taped setlist with ticket links, album & tracklist, video, booking form, newsletter; English | [View demo →](https://templates.datamaster.gr/websites/band/) |
 
 ## Multi-page templates
@@ -73,7 +79,14 @@ Interested? Get in touch at **[datamaster.gr](https://www.datamaster.gr)**.
 │   └── law/              # Law Firm, multi-page (generated; sources in law/_src/)
 └── websites/
     ├── index.html        # Single-page template gallery
+    ├── thumbs/           # Screenshots shown on the gallery cards
     ├── barber/           # Modern Barber template
+    ├── villa/            # Villa by the Sea template
+    ├── taverna/          # Neighbourhood Taverna template
+    ├── repairs/          # Home Repairs template
+    ├── beauty/           # Beauty & Nail Studio template
+    ├── studio/           # Pilates & Yoga Studio template
+    ├── tutoring/         # Tutoring Centre template
     ├── courier/          # Minimalist Courier Services template
     ├── architect/        # Sustainable Architecture template
     ├── dental/           # Dental & Medical Practice template

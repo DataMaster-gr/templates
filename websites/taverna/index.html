@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Taverna / café / restaurant template by Data Master.
+      A QR code on the table can open this page directly at  #menu .
+      Greek texts are in the HTML, English in the EN table at the bottom (same data-i18n key).
+      Everything on this page is sample content.
+    -->
+    <title>Στης Μαριγώς | Ταβέρνα στα Άνω Πετράλωνα</title>
+    <meta name="description" content="Ταβέρνα στα Άνω Πετράλωνα. Δείτε το μενού με τιμές, τις ώρες λειτουργίας και κλείστε τραπέζι.">
+    <meta name="theme-color" content="#1f4a38">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,700;8..30,800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; font: 400 17.5px/1.58 var(--body); color: var(--ink); background: var(--bg); }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        .field, .field *, .wrap > *, .stack > * { min-width: 0; }
+        h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
+        a { color: var(--link); }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 92px 0; }
+        .muted { color: var(--muted); }
+        .fine { font-size: .92em; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: var(--r); background: var(--cta); color: var(--cta-ink); font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+        .wide { width: 100%; }
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--bar); color: var(--bar-ink); }
+        .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+        .brand { font-family: var(--head); color: inherit; text-decoration: none; margin-right: auto; white-space: nowrap; line-height: 1.1; }
+        .nav { display: flex; gap: 22px; }
+        .nav a, .head-phone { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        .lang { display: inline-flex; padding: 3px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-weight: 700; font-size: .85rem; }
+        .lang button[aria-pressed="true"] { background: var(--bar-ink); color: var(--bar); }
+        .field label, .lbl { display: block; font-weight: 600; font-size: .95em; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--r); background: #fff; color: #1a1a1a; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .check { display: flex; gap: 10px; line-height: 1.4; font-size: .95em; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--cta); }
+        .stack { display: grid; gap: 16px; }
+        .sum textarea { display: block; width: 100%; padding: 0; border: 0; resize: none; background: none; font-weight: 700; line-height: 1.45; field-sizing: content; }
+        .done { display: none; padding: 48px 12px; text-align: center; }
+        .done p { margin-top: 8px; }
+        .sent > .done { display: block; } .sent > *:not(.done) { display: none !important; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-top: 30px; padding-bottom: 30px; font-size: .94rem; }
+        footer { background: var(--foot); color: var(--foot-ink); } footer a { color: inherit; }
+        .mbar { display: none; }
+        @media (max-width: 1100px) { .nav { display: none; } }
+        @media (max-width: 900px) { .block { padding: 62px 0; } }
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; font-size: 16.5px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 62px; gap: 12px; }
+            .head-phone, .site-header .btn { display: none; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #ddd; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; border-radius: 10px; color: #222; font-size: .84rem; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.2; }
+            .mbar a.main { background: var(--cta); color: var(--cta-ink); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+        .dm-ribbon { padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
+
+
+        :root { --head: 'Piazzolla', Georgia, serif; --body: 'Alegreya Sans', sans-serif; --ink: #1d2a22; --bg: #fff; --muted: #56635b; --link: #b3301f; --focus: #1d2a22; --cta: #b3301f; --cta-ink: #fff; --r: 3px; --edge: #a3aea7; --bar: #1f4a38; --bar-ink: #fff; --foot: #1f4a38; --foot-ink: #d8e5dd; }
+        body { font-size: 19px; font-variant-numeric: lining-nums; }
+        h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -.02em; } h1 { font-size: clamp(3.2rem, 7.2vw, 6rem); color: #b3301f; } h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); }
+        .brand { font-size: 1.8rem; font-weight: 800; }
+        .hero { background: url('https://images.pexels.com/photos/566345/pexels-photo-566345.jpeg?auto=compress&cs=tinysrgb&w=1900') 50% 62%/cover #1f4a38; } .hero .wrap { min-height: min(84vh, 760px); display: flex; align-items: flex-end; }
+        .sheet { background: #fff; padding: 40px 44px; } .hero .sheet { max-width: 640px; margin-bottom: -1px; }
+        .hero .sheet p { font-size: 1.28rem; line-height: 1.4; margin-top: 14px; } .hero .sheet .open { font-size: 1.08rem; font-weight: 700; color: #1f4a38; } .hero .cta { margin-top: 24px; }
+        .mtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; } .filter { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter button { min-height: 44px; padding: 0 16px; border: 1px solid #a3aea7; border-radius: 99px; background: none; } .filter [aria-pressed="true"] { background: #1f4a38; border-color: #1f4a38; color: #fff; }
+        .tabs { display: flex; gap: 4px 28px; margin: 28px 0 14px; border-bottom: 2px solid #1d2a22; overflow-x: auto; } .tabs button { flex: none; min-height: 54px; padding: 0; border: 0; background: none; font: 700 1.35rem/1 var(--head); color: var(--muted); } .tabs [aria-selected="true"] { color: #b3301f; box-shadow: inset 0 -5px 0 #b3301f; }
+        .dishes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; min-height: 280px; align-content: start; } .dishes li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0 10px; padding: 17px 0 13px; }
+        .dishes h4 { font: 700 1.32rem/1.2 var(--head); } .dots { border-bottom: 2px dotted #a3aea7; transform: translateY(-4px); } .dishes .p { font-size: 1.22rem; white-space: nowrap; } .dishes p { grid-column: 1/-1; color: var(--muted); }
+        .tag { font: 500 .92rem/1 var(--body); color: #2b6b4f; margin-left: 4px; white-space: nowrap; } .menu > .fine { margin-top: 26px; }
+        .plates { display: grid; grid-template-columns: repeat(4, 1fr); } .plates img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+        .place { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; } .place img { width: 100%; aspect-ratio: 5/4; object-fit: cover; } .place p { margin-top: 16px; }
+        dl { margin-top: 24px; } dl div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #cdd6d0; } dd { font-weight: 700; }
+        .cloth { padding: 84px 0; background-color: #fff; background-image: linear-gradient(90deg, rgba(179,48,31,.55) 50%, transparent 50%), linear-gradient(rgba(179,48,31,.55) 50%, transparent 50%); background-size: 64px 64px; }
+        .cloth .sheet { max-width: 720px; margin: 0 auto; box-shadow: 0 20px 50px rgba(60,10,0,.28); } .three { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 14px; }
+        .step { display: grid; grid-template-columns: 50px 1fr 50px; } .step input { text-align: center; font-weight: 700; border-inline: 0; border-radius: 0; padding: 10px 0; } .step button { border: 1px solid #a3aea7; background: #eef2ef; font-size: 1.4rem; line-height: 1; }
+        @media (max-width: 900px) { .dishes, .place { grid-template-columns: minmax(0,1fr); gap: 0; } .place { gap: 30px; } .dishes { min-height: 0; } }
+        @media (max-width: 640px) { body { font-size: 18px; } .hero .wrap { min-height: 74vh; padding: 0; } .sheet { padding: 24px 18px; } .plates { grid-template-columns: 1fr 1fr; } .cloth { padding: 44px 0; } .three { grid-template-columns: 1fr 1fr; } .three .field:nth-child(2) { grid-column: 1/-1; grid-row: 2; } .tabs { margin-inline: -16px; padding-inline: 16px; } .dishes h4 { max-width: 62vw; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="ribbon">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="ribbonLink">Όλα τα πρότυπα</a></div>
+
+    <header class="site-header"><div class="wrap">
+        <a class="brand" href="#top" data-i18n="t14">Στης Μαριγώς</a>
+        <nav class="nav" aria-label="Μενού" data-i18n-aria-label="t1"><a href="#menu" data-i18n="t1">Μενού</a><a href="#place" data-i18n="t15">Το μαγαζί</a><a href="#table" data-i18n="t16">Κράτηση</a></nav>
+        <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria-label="t2"><button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button><button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn" href="#table" data-i18n="t17">Κλείστε τραπέζι</a>
+    </div></header>
+
+    <main id="top">
+        <section class="hero"><div class="wrap"><div class="sheet">
+            <h1 data-i18n="t14">Στης Μαριγώς</h1>
+            <p data-i18n="t18">Ταβέρνα στα Άνω Πετράλωνα. Μαγειρευτά το μεσημέρι, κάρβουνα το βράδυ.</p>
+            <p class="open" id="open"></p>
+            <div class="cta"><a class="btn" href="#menu" data-i18n="t19">Δείτε το μενού</a><a class="btn btn-line" href="#table" data-i18n="t17">Κλείστε τραπέζι</a></div>
+        </div></div></section>
+
+        <section class="block" id="menu"><div class="wrap menu">
+            <div class="mtop"><h2 data-i18n="t1">Μενού</h2>
+                <div class="filter" role="group" aria-label="Φίλτρο" data-i18n-aria-label="t3"><button type="button" data-f="" aria-pressed="true" data-i18n="t20">Όλα</button><button type="button" data-f="v" aria-pressed="false" data-i18n="t21">Χωρίς κρέας</button><button type="button" data-f="n" aria-pressed="false" data-i18n="t22">Νηστίσιμα</button></div></div>
+            <div class="tabs" role="tablist" aria-label="Κατηγορίες" data-i18n-aria-label="t4"><button type="button" role="tab" id="tab-meze" aria-controls="m-meze" aria-selected="true" data-i18n="t23">Μεζέδες</button><button type="button" role="tab" id="tab-salad" aria-controls="m-salad" aria-selected="false" data-i18n="t24">Σαλάτες</button><button type="button" role="tab" id="tab-main" aria-controls="m-main" aria-selected="false" data-i18n="t25">Κυρίως</button><button type="button" role="tab" id="tab-fish" aria-controls="m-fish" aria-selected="false" data-i18n="t26">Θάλασσα</button><button type="button" role="tab" id="tab-sweet" aria-controls="m-sweet" aria-selected="false" data-i18n="t27">Γλυκά και κρασί</button></div>
+            <div role="tabpanel" id="m-meze" aria-labelledby="tab-meze"><ul class="dishes"><li data-tag="v"><h4><span data-i18n="t84">Τζατζίκι</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="4.5"></b><p data-i18n="t29">Με αγγούρι από τον κήπο</p></li><li data-tag="n"><h4><span data-i18n="t85">Φάβα Σαντορίνης</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="7"></b><p data-i18n="t31">Κρεμμύδι, κάπαρη, ελαιόλαδο</p></li><li data-tag="v"><h4><span data-i18n="t86">Κολοκυθοκεφτέδες</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="7.5"></b><p data-i18n="t32">Με δυόσμο και φέτα</p></li><li data-tag="n"><h4><span data-i18n="t87">Μελιτζάνα στον φούρνο</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="8"></b><p data-i18n="t33">Ντομάτα, σκόρδο, μαϊντανός</p></li><li data-tag=""><h4 data-i18n="t34">Χταπόδι στα κάρβουνα</h4><span class="dots"></span><b class="p" data-price="15"></b><p data-i18n="t35">Με ξίδι και ρίγανη</p></li></ul><p class="none muted" hidden data-i18n="t36">Εδώ δεν έχουμε κάτι τέτοιο. Δείτε άλλη κατηγορία.</p></div><div role="tabpanel" id="m-salad" aria-labelledby="tab-salad" hidden><ul class="dishes"><li data-tag="v"><h4><span data-i18n="t88">Χωριάτικη</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="8.5"></b><p data-i18n="t37">Ντομάτα, αγγούρι, φέτα, ελιές</p></li><li data-tag="v"><h4><span data-i18n="t89">Ντάκος</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="7.5"></b><p data-i18n="t38">Κριθαρένιο παξιμάδι, ξινομυζήθρα</p></li><li data-tag="n"><h4><span data-i18n="t90">Χόρτα εποχής</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="5.5"></b><p data-i18n="t39">Βραστά, με λεμόνι</p></li></ul><p class="none muted" hidden data-i18n="t36">Εδώ δεν έχουμε κάτι τέτοιο. Δείτε άλλη κατηγορία.</p></div><div role="tabpanel" id="m-main" aria-labelledby="tab-main" hidden><ul class="dishes"><li data-tag=""><h4 data-i18n="t40">Παϊδάκια</h4><span class="dots"></span><b class="p" data-price="38"></b><p data-i18n="t41">Το κιλό, στα κάρβουνα</p></li><li data-tag=""><h4 data-i18n="t42">Κόκορας κρασάτος</h4><span class="dots"></span><b class="p" data-price="14"></b><p data-i18n="t43">Με χυλοπίτες</p></li><li data-tag=""><h4 data-i18n="t44">Μουσακάς</h4><span class="dots"></span><b class="p" data-price="11.5"></b><p data-i18n="t45">Κάθε μέρα φρέσκος, μέχρι να τελειώσει</p></li><li data-tag=""><h4 data-i18n="t46">Σουτζουκάκια</h4><span class="dots"></span><b class="p" data-price="11"></b><p data-i18n="t47">Κύμινο, κόκκινη σάλτσα, ρύζι</p></li><li data-tag="n"><h4><span data-i18n="t91">Γεμιστά</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="10"></b><p data-i18n="t48">Ντομάτες και πιπεριές με ρύζι</p></li></ul><p class="none muted" hidden data-i18n="t36">Εδώ δεν έχουμε κάτι τέτοιο. Δείτε άλλη κατηγορία.</p></div><div role="tabpanel" id="m-fish" aria-labelledby="tab-fish" hidden><ul class="dishes"><li data-tag=""><h4 data-i18n="t49">Ψάρι ημέρας</h4><span class="dots"></span><b class="p" data-i18n="t50">με το κιλό</b><p data-i18n="t51">Ρωτήστε μας τι έφερε το καΐκι</p></li><li data-tag=""><h4 data-i18n="t52">Μύδια αχνιστά</h4><span class="dots"></span><b class="p" data-price="12"></b><p data-i18n="t53">Άσπρο κρασί, σκόρδο</p></li><li data-tag=""><h4 data-i18n="t54">Γαρίδες σαγανάκι</h4><span class="dots"></span><b class="p" data-price="16"></b><p data-i18n="t55">Ντομάτα, φέτα, ούζο</p></li><li data-tag=""><h4 data-i18n="t56">Γαύρος τηγανητός</h4><span class="dots"></span><b class="p" data-price="9.5"></b><p data-i18n="t57">Με λεμόνι</p></li></ul><p class="none muted" hidden data-i18n="t36">Εδώ δεν έχουμε κάτι τέτοιο. Δείτε άλλη κατηγορία.</p></div><div role="tabpanel" id="m-sweet" aria-labelledby="tab-sweet" hidden><ul class="dishes"><li data-tag="v"><h4><span data-i18n="t92">Πορτοκαλόπιτα</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="6"></b><p data-i18n="t58">Με παγωτό καϊμάκι</p></li><li data-tag="v"><h4><span data-i18n="t93">Γιαούρτι με μέλι</span> <i class="tag v" title="" data-i18n="t28">χορτοφαγικό</i></h4><span class="dots"></span><b class="p" data-price="5.5"></b><p data-i18n="t59">Και καρύδια</p></li><li data-tag="n"><h4><span data-i18n="t94">Κρασί χύμα, μισό κιλό</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="6"></b><p data-i18n="t60">Λευκό, ροζέ ή κόκκινο</p></li><li data-tag="n"><h4><span data-i18n="t95">Τσίπουρο, 200 ml</span> <i class="tag n" data-i18n="t30">νηστίσιμο</i></h4><span class="dots"></span><b class="p" data-price="8"></b><p data-i18n="t61">Με ή χωρίς γλυκάνισο</p></li></ul><p class="none muted" hidden data-i18n="t36">Εδώ δεν έχουμε κάτι τέτοιο. Δείτε άλλη κατηγορία.</p></div>
+            <p class="fine" data-i18n="t62">Για αλλεργίες ρωτήστε μας πριν παραγγείλετε. Οι τιμές περιλαμβάνουν ΦΠΑ και σερβίρισμα.</p>
+        </div></section>
+
+        <section class="plates" aria-label="Φωτογραφίες" data-i18n-aria-label="t5"><img loading="lazy" src="https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Χωριάτικη σαλάτα" data-i18n-alt="t6"><img loading="lazy" src="https://images.pexels.com/photos/2641886/pexels-photo-2641886.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Σουβλάκι με σάλτσα" data-i18n-alt="t7"><img loading="lazy" src="https://images.pexels.com/photos/5718071/pexels-photo-5718071.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Κοτόπουλο στον φούρνο" data-i18n-alt="t8"><img loading="lazy" src="https://images.pexels.com/photos/604969/pexels-photo-604969.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Λαχανικά στον φούρνο" data-i18n-alt="t9"></section>
+
+        <section class="block" id="place"><div class="wrap place">
+            <img loading="lazy" src="https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Η σάλα της ταβέρνας" data-i18n-alt="t10">
+            <div><h2 data-i18n="t63">Το ίδιο τραπέζι από το 1978</h2>
+                <p data-i18n="t64">Η Μαριγώ άνοιξε με έξι τραπέζια και μία κατσαρόλα. Σήμερα μαγειρεύει η εγγονή της, με τις ίδιες συνταγές.</p>
+                <p data-i18n="t65">Ό,τι δείτε στο μενού φτιάχνεται εδώ. Όταν τελειώσει, τελείωσε.</p>
+                <dl><div><dt data-i18n="t66">Τρίτη – Σάββατο</dt><dd>13:00–00:00</dd></div><div><dt data-i18n="t67">Κυριακή</dt><dd>13:00–18:00</dd></div><div><dt data-i18n="t68">Δευτέρα</dt><dd data-i18n="t69">Κλειστά</dd></div></dl>
+                <p><span data-i18n="t96">Τρώων, Άνω Πετράλωνα</span> · <a href="tel:+302100000000">210 000 0000</a></p></div>
+        </div></section>
+
+        <section class="cloth" id="table"><div class="wrap"><div class="sheet" id="res">
+            <form action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#res" class="stack">
+                <h2 data-i18n="t17">Κλείστε τραπέζι</h2>
+                <div class="three">
+                    <div class="field"><label for="people" data-i18n="t70">Άτομα</label><div class="step"><button type="button" data-step="-1" aria-label="Λιγότερα" data-i18n-aria-label="t11">−</button><input id="people" name="people" value="2" readonly><button type="button" data-step="1" aria-label="Περισσότερα" data-i18n-aria-label="t12">+</button></div></div>
+                    <div class="field"><label for="day" data-i18n="t71">Ημέρα</label><select id="day" name="day"></select></div>
+                    <div class="field"><label for="hour" data-i18n="t72">Ώρα</label><select id="hour" name="time"></select></div>
+                </div>
+                <p class="fine" id="big" hidden data-i18n="t73">Για παρέες πάνω από 10 άτομα καλέστε μας, να ενώσουμε τραπέζια.</p>
+                <div class="two"><div class="field"><label for="f-name" data-i18n="t74">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-phone" data-i18n="t75">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div></div><label class="check"><input type="checkbox" name="consent" required><span data-i18n="t76">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                <button class="btn" type="submit" data-i18n="t77">Ζητήστε τραπέζι</button><p class="fine"><span data-i18n="t97">Δείτε την</span> <a href="privacy.html" data-i18n="t78">Πολιτική Απορρήτου</a>.</p>
+            </form><div class="done" role="status"><h3 data-i18n="t79">Ευχαριστούμε!</h3><p data-i18n="t80">Θα σας καλέσουμε για επιβεβαίωση. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
+        </div></div></section>
+    </main>
+
+    <footer><div class="wrap"><span>© 2026 <span data-i18n="t14">Στης Μαριγώς</span></span><span><a href="privacy.html" data-i18n="t78">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="t81">Ρυθμίσεις cookies</a></span></div></footer>
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria-label="t13"><a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="t82">Κλήση</span></a><a class=main href="#menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 1-3 4-3 7h3v11"/></svg><span data-i18n="t1">Μενού</span></a><a href="#table"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="t83">Τραπέζι</span></a></nav>
+
+<script>
+(function () {
+    "use strict";
+    /* ---------- Language: Greek is read from the page, English from EN ---------- */
+    var EN = {"ribbon": "Demo template by Data Master · All details are sample content", "ribbonLink": "All templates",
+        "title": "Marigo’s | Taverna in Ano Petralona, Athens",
+        "desc": "Taverna in Ano Petralona, Athens. See the menu with prices and opening hours, and book a table.",
+        "t1": "Menu",
+        "t2": "Language",
+        "t3": "Filter",
+        "t4": "Categories",
+        "t5": "Photos",
+        "t6": "Greek salad",
+        "t7": "Skewers with sauce",
+        "t8": "Roast chicken",
+        "t9": "Baked vegetables",
+        "t10": "The dining room",
+        "t11": "Fewer",
+        "t12": "More",
+        "t13": "Quick actions",
+        "t14": "Marigo’s",
+        "t15": "The place",
+        "t16": "Reservations",
+        "t17": "Book a table",
+        "t18": "A taverna in Ano Petralona, Athens. Home-cooked at lunch, charcoal grill at night.",
+        "t19": "See the menu",
+        "t20": "Everything",
+        "t21": "No meat",
+        "t22": "Vegan",
+        "t23": "Small plates",
+        "t24": "Salads",
+        "t25": "Mains",
+        "t26": "From the sea",
+        "t27": "Dessert and wine",
+        "t28": "vegetarian",
+        "t29": "With cucumber from our garden",
+        "t30": "vegan",
+        "t31": "Onion, capers, olive oil",
+        "t32": "With mint and feta",
+        "t33": "Tomato, garlic, parsley",
+        "t34": "Grilled octopus",
+        "t35": "With vinegar and oregano",
+        "t36": "Nothing like that here. Try another category.",
+        "t37": "Tomato, cucumber, feta, olives",
+        "t38": "Barley rusk, soft cheese",
+        "t39": "Boiled, with lemon",
+        "t40": "Lamb chops",
+        "t41": "Per kilo, over charcoal",
+        "t42": "Rooster in red wine",
+        "t43": "With egg noodles",
+        "t44": "Moussaka",
+        "t45": "Fresh daily, until it runs out",
+        "t46": "Smyrna meatballs",
+        "t47": "Cumin, tomato sauce, rice",
+        "t48": "Tomatoes and peppers with rice",
+        "t49": "Fish of the day",
+        "t50": "by weight",
+        "t51": "Ask what the boat brought in",
+        "t52": "Steamed mussels",
+        "t53": "White wine, garlic",
+        "t54": "Prawns saganaki",
+        "t55": "Tomato, feta, ouzo",
+        "t56": "Fried anchovies",
+        "t57": "With lemon",
+        "t58": "With mastic ice cream",
+        "t59": "And walnuts",
+        "t60": "White, rosé or red",
+        "t61": "With or without anise",
+        "t62": "For allergies, please ask us before you order. Prices include VAT and service.",
+        "t63": "The same table since 1978",
+        "t64": "Marigo opened with six tables and one pot. Today her granddaughter cooks, using the same recipes.",
+        "t65": "Everything on the menu is made here. When it runs out, it runs out.",
+        "t66": "Tuesday – Saturday",
+        "t67": "Sunday",
+        "t68": "Monday",
+        "t69": "Closed",
+        "t70": "People",
+        "t71": "Day",
+        "t72": "Time",
+        "t73": "For groups over 10, call us so we can join tables.",
+        "t74": "Full name",
+        "t75": "Phone",
+        "t76": "I agree to be contacted about my request.",
+        "t77": "Request a table",
+        "t78": "Privacy Policy",
+        "t79": "Thank you!",
+        "t80": "We will call you to confirm. (Demo: no message was sent.)",
+        "t81": "Cookie settings",
+        "t82": "Call",
+        "t83": "Table",
+        "t84": "Tzatziki",
+        "t85": "Santorini fava",
+        "t86": "Courgette fritters",
+        "t87": "Baked aubergine",
+        "t88": "Greek salad",
+        "t89": "Dakos",
+        "t90": "Seasonal greens",
+        "t91": "Stuffed vegetables",
+        "t92": "Orange pie",
+        "t93": "Yoghurt with honey",
+        "t94": "House wine, half litre",
+        "t95": "Tsipouro, 200 ml",
+        "t96": "Troon St, Ano Petralona",
+        "t97": "See our"
+    };
+    var lang = "el";
+    var L = function (el, en) { return lang === "en" ? en : el; };
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function make(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (typeof attrs[k] === "function") e.addEventListener(k, attrs[k]); else e.setAttribute(k, attrs[k]); });
+        [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
+        return e;
+    }
+    var euro = function (n) { var s = String(n).replace(/\B(?=(\d{3})+$)/g, L(".", ",")); return L(s + " €", "€" + s); };
+    var KINDS = { "data-i18n": null, "data-i18n-aria-label": "aria-label", "data-i18n-alt": "alt", "data-i18n-placeholder": "placeholder" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { title: document.title, desc: desc.content };
+    function each(fn) { Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); }); }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t.title; desc.content = t.desc;
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all("[data-euro]").forEach(function (e) { e.textContent = euro(e.getAttribute("data-euro")); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        render();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+
+    var DAY = { el: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+    var MONTH = { el: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var clock = function (m) { return two(Math.floor(m / 60)) + ":" + two(m % 60); };
+    var plus = function (n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+    var holiday = function (d) { return ["1-1", "6-1", "25-3", "1-5", "15-8", "28-10", "25-12", "26-12"].indexOf(d.getDate() + "-" + (d.getMonth() + 1)) >= 0; };
+    var dayText = function (d) { return DAY[lang][d.getDay()] + " " + d.getDate() + " " + MONTH[lang][d.getMonth()]; };
+
+    // Opening hours by weekday (0 = Sunday); missing day = closed. Last table two hours before closing.
+    var HOURS = { 0: [13, 18], 2: [13, 24], 3: [13, 24], 4: [13, 24], 5: [13, 24], 6: [13, 24] };
+    var filter = "";
+
+    function render() {
+        all("[data-price]").forEach(function (e) { var n = (+e.getAttribute("data-price")).toFixed(2); e.textContent = L(n.replace(".", ",") + " €", "€" + n); });
+        var d = $("day"), keep = d.selectedIndex, i, now = new Date(), h = HOURS[now.getDay()], m = now.getHours();
+        d.textContent = "";
+        for (i = 0; d.length < 14; i++) if (HOURS[plus(i).getDay()] && !(i === 0 && m >= HOURS[plus(0).getDay()][1] - 3)) d.append(make("option", { value: i }, dayText(plus(i))));
+        d.selectedIndex = Math.max(0, keep);
+        hours();
+        if (h && m >= h[0] && m < h[1]) $("open").textContent = L("Ανοιχτά τώρα, έως τις ", "Open now, until ") + (h[1] === 24 ? "00" : h[1]) + ":00";
+        else { for (i = h && m < h[0] ? 0 : 1; !HOURS[plus(i).getDay()]; i++); $("open").textContent = L("Ανοίγουμε ", "We open ") + (i === 0 ? L("σήμερα", "today") : i === 1 ? L("αύριο", "tomorrow") : L("", "on ") + DAY[lang][plus(i).getDay()]) + L(" στις ", " at ") + "13:00"; }
+    }
+    function hours() {
+        var off = +$("day").value, h = HOURS[plus(off).getDay()], s = $("hour"), keep = s.value, min = off ? 0 : new Date().getHours() * 60 + 60;
+        s.textContent = "";
+        for (var t = h[0] * 60; t <= (h[1] - 2) * 60; t += 30) if (t >= min) s.append(make("option", { value: clock(t) }, clock(t)));
+        s.value = keep || (h[1] === 24 ? "21:00" : "14:00"); if (s.selectedIndex < 0) s.selectedIndex = 0;
+    }
+    $("day").addEventListener("change", hours);
+    all("[data-step]").forEach(function (b) { b.addEventListener("click", function () {
+        var n = Math.min(10, Math.max(1, +$("people").value + +b.getAttribute("data-step")));
+        $("people").value = n; $("big").hidden = n < 10;
+    }); });
+
+    var tabs = all('[role="tab"]');
+    function tab(b) { tabs.forEach(function (x) { var on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); }
+    tabs.forEach(function (b, i) {
+        b.addEventListener("click", function () { tab(b); });
+        b.addEventListener("keydown", function (e) { var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -9; if (n > -9) { n = tabs[(n + tabs.length) % tabs.length]; tab(n); n.focus(); } });
+    });
+    all("[data-f]").forEach(function (b) { b.addEventListener("click", function () {
+        filter = b.getAttribute("data-f");
+        all("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        all(".dishes").forEach(function (u) {
+            var n = 0;
+            all("li", u).forEach(function (l) { var t = l.getAttribute("data-tag"), ok = !filter || t === "n" || (filter === "v" && t === "v"); l.hidden = !ok; if (ok) n++; });
+            u.parentNode.querySelector(".none").hidden = n > 0;
+        });
+    }); });
+
+    var known = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(known[url] ? url : known[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
+<script src="dm-contact/contact-form.js" defer></script>
+</body>
+</html>

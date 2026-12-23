@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Villa Almyra: villa / rooms to let template by Data Master.
+      Prices per month, cleaning fee and minimum stay are in NIGHT, CLEANING and MIN_NIGHTS.
+      Greek texts are in the HTML, English in the EN table at the bottom (same data-i18n key).
+      Everything on this page is sample content.
+    -->
+    <title>Villa Almyra | Πέτρινο σπίτι στη θάλασσα, Κέα</title>
+    <meta name="description" content="Πέτρινο σπίτι πάνω στη θάλασσα στην Κέα, για έως έξι άτομα. Δείτε τιμή για τις ημερομηνίες σας και κλείστε απευθείας.">
+    <meta name="theme-color" content="#0b5a78">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500;600&family=Commissioner:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; font: 400 17.5px/1.58 var(--body); color: var(--ink); background: var(--bg); }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        .field, .field *, .wrap > *, .stack > * { min-width: 0; }
+        h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
+        a { color: var(--link); }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 92px 0; }
+        .muted { color: var(--muted); }
+        .fine { font-size: .92em; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: var(--r); background: var(--cta); color: var(--cta-ink); font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+        .wide { width: 100%; }
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--bar); color: var(--bar-ink); }
+        .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+        .brand { font-family: var(--head); color: inherit; text-decoration: none; margin-right: auto; white-space: nowrap; line-height: 1.1; }
+        .nav { display: flex; gap: 22px; }
+        .nav a, .head-phone { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        .lang { display: inline-flex; padding: 3px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-weight: 700; font-size: .85rem; }
+        .lang button[aria-pressed="true"] { background: var(--bar-ink); color: var(--bar); }
+        .field label, .lbl { display: block; font-weight: 600; font-size: .95em; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--r); background: #fff; color: #1a1a1a; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .check { display: flex; gap: 10px; line-height: 1.4; font-size: .95em; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--cta); }
+        .stack { display: grid; gap: 16px; }
+        .sum textarea { display: block; width: 100%; padding: 0; border: 0; resize: none; background: none; font-weight: 700; line-height: 1.45; field-sizing: content; }
+        .done { display: none; padding: 48px 12px; text-align: center; }
+        .done p { margin-top: 8px; }
+        .sent > .done { display: block; } .sent > *:not(.done) { display: none !important; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-top: 30px; padding-bottom: 30px; font-size: .94rem; }
+        footer { background: var(--foot); color: var(--foot-ink); } footer a { color: inherit; }
+        .mbar { display: none; }
+        @media (max-width: 1100px) { .nav { display: none; } }
+        @media (max-width: 900px) { .block { padding: 62px 0; } }
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; font-size: 16.5px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 62px; gap: 12px; }
+            .head-phone, .site-header .btn { display: none; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #ddd; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; border-radius: 10px; color: #222; font-size: .84rem; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.2; }
+            .mbar a.main { background: var(--cta); color: var(--cta-ink); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+        .dm-ribbon { padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
+
+
+        :root { --head: 'Noto Serif Display', Georgia, serif; --body: 'Commissioner', sans-serif; --ink: #12303d; --bg: #fff; --muted: #4c6570; --link: #0b5a78; --focus: #e58a4f; --cta: #0b5a78; --cta-ink: #fff; --r: 4px; --edge: #a9bcc4; --bar: #fff; --bar-ink: #12303d; --foot: #0c2a37; --foot-ink: #c9dae1; }
+        h1, h2 { font-weight: 500; line-height: 1.06; letter-spacing: -.015em; }
+        h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); } h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); }
+        .brand { font-size: 1.7rem; font-weight: 600; }
+        .hero { position: relative; color: #fff; background: #0c2a37; }
+        .hero > img { width: 100%; height: min(82vh, 780px); object-fit: cover; object-position: 50% 60%; }
+        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,30,42,.62) 0%, rgba(8,30,42,.22) 60%, rgba(8,30,42,.1)); }
+        .hero .wrap { position: absolute; z-index: 1; inset: 0; padding-top: clamp(40px, 9vh, 96px); }
+        .hero h1 { max-width: 11em; } .hero p { font-size: 1.25rem; margin-top: 18px; max-width: 30em; }
+        .stay { position: relative; z-index: 2; margin-top: -74px; }
+        .panel { background: #fff; border-radius: 6px; padding: 24px 26px; box-shadow: 0 18px 50px rgba(10,40,55,.2); }
+        .bar { display: grid; grid-template-columns: 1fr 1fr .6fr 1.25fr auto; gap: 18px; align-items: end; }
+        .total { align-self: stretch; padding-left: 18px; border-left: 1px solid #d3dfe4; }
+        .total .lbl { margin: 0; } .total input { width: 100%; border: 0; padding: 0; background: none; font-size: 1.75rem; font-weight: 700; line-height: 1.25; color: var(--cta); }
+        .total input.words { font-size: 1.05rem; } .total small { display: block; font-size: .87rem; line-height: 1.35; color: var(--muted); }
+        .more { margin-top: 22px; padding-top: 22px; border-top: 1px solid #d3dfe4; max-width: 720px; }
+        .tour { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 34px; margin-top: 38px; }
+        .rooms { display: flex; flex-direction: column; }
+        .rooms button { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: left; border: 0; border-top: 1px solid #cfdce1; background: none; padding: 14px 4px; }
+        .rooms b { font: 500 1.5rem/1.2 var(--head); } .rooms span { display: none; margin-top: 6px; color: var(--muted); }
+        .rooms button:hover b { color: var(--cta); }
+        .rooms [aria-pressed="true"] { border-top: 3px solid var(--focus); } .rooms [aria-pressed="true"] span { display: block; }
+        .views img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+        .am { columns: 4; gap: 34px; margin-top: 44px; } .am li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid #dde7eb; }
+        .near { background: #0b5a78; color: #fff; padding: 80px 0; }
+        .near .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; } .near p { margin-top: 18px; color: #d5e8ef; }
+        .near li { display: grid; grid-template-columns: 1.25fr 1.4fr 1fr; gap: 20px; align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.22); }
+        .near .line { height: 8px; border-radius: 9px; background: rgba(255,255,255,.18); } .near i { display: block; height: 100%; border-radius: 9px; background: #ffb27d; }
+        .prices { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px 60px; } .prices p { margin-top: 16px; }
+        table { border-collapse: collapse; width: 100%; } th { text-align: left; font-weight: 400; } th, td { padding: 15px 0; border-bottom: 1px solid #cfdce1; } td { text-align: right; font-weight: 700; font-size: 1.3rem; white-space: nowrap; }
+        .rules { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 18px; } dt { color: var(--muted); font-size: .94em; } dd { font-weight: 600; }
+        .host { position: relative; color: #fff; background: #0c2a37; } .host > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+        .host .wrap { position: relative; padding-top: 110px; padding-bottom: 110px; } .host p { margin: 16px 0 26px; max-width: 32em; font-size: 1.15rem; } .host .btn:first-child { background: #fff; color: #0b5a78; }
+        @media (max-width: 1000px) { .bar { grid-template-columns: 1fr 1fr .6fr; } .total { grid-column: 1/3; padding: 0; border: 0; } .bar .btn { grid-column: 1/-1; } .am { columns: 2; } }
+        @media (max-width: 820px) { .tour, .near .wrap, .prices { grid-template-columns: minmax(0,1fr); gap: 28px; } .views { order: -1; } .rules { grid-template-columns: 1fr 1fr; } .rooms button { padding: 13px 2px; } }
+        @media (max-width: 640px) { .hero > img { height: 66vh; } .stay { margin-top: -56px; } .panel { padding: 18px 16px; } .bar { grid-template-columns: 1fr 1fr; gap: 14px; } .bar .field:nth-child(3) { grid-column: 1; } .bar .field input { padding: 10px 6px; font-size: 1rem; } .total { grid-column: 2; } .total small { display: none; } .more .two { grid-template-columns: 1fr; } .near li { grid-template-columns: 1fr auto; gap: 6px 14px; } .near .line { grid-column: 1/-1; grid-row: 2; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="ribbon">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="ribbonLink">Όλα τα πρότυπα</a></div>
+
+    <header class="site-header"><div class="wrap">
+        <a class="brand" href="#top">Villa Almyra</a>
+        <nav class="nav" aria-label="Μενού" data-i18n-aria-label="t1"><a href="#tour" data-i18n="t11">Το σπίτι</a><a href="#near" data-i18n="t12">Τι έχει κοντά</a><a href="#prices" data-i18n="t13">Τιμές</a></nav>
+        <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria-label="t2"><button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button><button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn" href="#stay" data-i18n="t14">Δείτε τιμή</a>
+    </div></header>
+
+    <main id="top">
+        <section class="hero">
+            <img src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Πέτρινο σπίτι δίπλα στη θάλασσα" data-i18n-alt="t3">
+            <div class="wrap">
+                <h1 data-i18n="t15">Ένα πέτρινο σπίτι πάνω στη θάλασσα</h1>
+                <p data-i18n="t16">Στην Κέα, μία ώρα με το πλοίο από το Λαύριο. Για έως έξι άτομα.</p>
+            </div>
+        </section>
+
+        <section class="stay" id="stay"><div class="wrap"><div class="panel" id="panel">
+            <form action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#panel" id="stayForm">
+                <div class="bar">
+                    <div class="field"><label for="in" data-i18n="t17">Άφιξη</label><input type="date" id="in" name="arrival" required></div>
+                    <div class="field"><label for="out" data-i18n="t18">Αναχώρηση</label><input type="date" id="out" name="departure" required></div>
+                    <div class="field"><label for="who" data-i18n="t19">Άτομα</label><select id="who" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+                    <div class="total" aria-live="polite"><label class="lbl" for="total" data-i18n="t20">Σύνολο διαμονής</label><input id="total" name="estimate" readonly tabindex="-1"><small id="why"></small></div>
+                    <button class="btn" type="button" id="go" data-i18n="t21">Ζητήστε διαθεσιμότητα</button>
+                </div>
+                <div class="stack more" id="more" hidden>
+                    <div class="two"><div class="field"><label for="f-name" data-i18n="t22">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-phone" data-i18n="t23">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+                    <label class="check"><input type="checkbox" name="consent" required><span data-i18n="t24">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                    <div class="cta"><button class="btn" type="submit" data-i18n="t25">Αποστολή αιτήματος</button></div>
+                    <p class="fine"><span data-i18n="t67">Δείτε την</span> <a href="privacy.html" data-i18n="t26">Πολιτική Απορρήτου</a>.</p>
+                </div>
+            </form>
+            <div class="done" role="status"><h3 data-i18n="t27">Ευχαριστούμε!</h3><p data-i18n="t28">Θα σας απαντήσουμε για διαθεσιμότητα μέσα στην ημέρα. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
+        </div></div></section>
+
+        <section class="block" id="tour"><div class="wrap">
+            <h2 data-i18n="t29">Περπατήστε μέσα στο σπίτι</h2>
+            <div class="tour">
+                <div class="rooms" role="group" aria-label="Δωμάτια" data-i18n-aria-label="t4"><button type="button" data-room="0" aria-pressed="true"><b data-i18n="t5">Σαλόνι</b><span data-i18n="t30">Ανοιχτός χώρος με μεγάλο καναπέ, έξυπνη τηλεόραση και κλιματισμό.</span></button><button type="button" data-room="1" aria-pressed="false"><b data-i18n="t6">Κουζίνα</b><span data-i18n="t31">Πλήρης, με πλυντήριο πιάτων, φούρνο και καφετιέρα. Τραπέζι για έξι.</span></button><button type="button" data-room="2" aria-pressed="false"><b data-i18n="t7">Μεγάλο υπνοδωμάτιο</b><span data-i18n="t32">Διπλό κρεβάτι 1,80 και δική του έξοδος στη βεράντα.</span></button><button type="button" data-room="3" aria-pressed="false"><b data-i18n="t8">Δεύτερο υπνοδωμάτιο</b><span data-i18n="t33">Διπλό κρεβάτι, ντουλάπα και παιδική κούνια αν τη ζητήσετε.</span></button><button type="button" data-room="4" aria-pressed="false"><b data-i18n="t9">Βεράντα</b><span data-i18n="t34">Στεγασμένη, με θέα στη θάλασσα από το πρωί μέχρι το ηλιοβασίλεμα.</span></button></div>
+                <div class="views"><img loading="lazy" src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Σαλόνι" data-i18n-alt="t5"><img hidden loading="lazy" src="https://images.pexels.com/photos/1571453/pexels-photo-1571453.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Κουζίνα" data-i18n-alt="t6"><img hidden loading="lazy" src="https://images.pexels.com/photos/2029731/pexels-photo-2029731.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Μεγάλο υπνοδωμάτιο" data-i18n-alt="t7"><img hidden loading="lazy" src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Δεύτερο υπνοδωμάτιο" data-i18n-alt="t8"><img hidden loading="lazy" src="https://images.pexels.com/photos/2598638/pexels-photo-2598638.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Βεράντα" data-i18n-alt="t9"></div>
+            </div>
+            <ul class="am"><li data-i18n="t35">Θέα στη θάλασσα</li><li data-i18n="t36">Κλιματισμός σε κάθε δωμάτιο</li><li data-i18n="t37">Γρήγορο Wi-Fi</li><li data-i18n="t38">Ιδιωτικό πάρκινγκ</li><li data-i18n="t39">Πλυντήριο ρούχων</li><li data-i18n="t40">Εξωτερικό ντους</li><li data-i18n="t41">Ψησταριά</li><li data-i18n="t42">Σεντόνια και πετσέτες</li></ul>
+        </div></section>
+
+        <section class="near" id="near"><div class="wrap">
+            <div><h2 data-i18n="t12">Τι έχει κοντά</h2><p data-i18n="t43">Για μπάνιο και φαγητό δεν χρειάζεστε αυτοκίνητο. Για το υπόλοιπο νησί, θα σας βοηθήσει.</p></div>
+            <ul><li><b data-i18n="t44">Παραλία Γιαλισκάρι</b><span class="line"><i style="width:28%"></i></span><span>4′ <span data-i18n="t68">με τα πόδια</span></span></li><li><b data-i18n="t45">Ταβέρνα και καφέ</b><span class="line"><i style="width:42%"></i></span><span>6′ <span data-i18n="t68">με τα πόδια</span></span></li><li><b data-i18n="t46">Σούπερ μάρκετ</b><span class="line"><i style="width:35%"></i></span><span>5′ <span data-i18n="t69">με αυτοκίνητο</span></span></li><li><b data-i18n="t47">Χώρα (Ιουλίδα)</b><span class="line"><i style="width:84%"></i></span><span>12′ <span data-i18n="t69">με αυτοκίνητο</span></span></li><li><b data-i18n="t48">Λιμάνι Κορησσίας</b><span class="line"><i style="width:56%"></i></span><span>8′ <span data-i18n="t69">με αυτοκίνητο</span></span></li></ul>
+        </div></section>
+
+        <section class="block" id="prices"><div class="wrap prices">
+            <div><h2 data-i18n="t49">Τιμές ανά διανυκτέρευση</h2>
+                <p class="muted" data-i18n="t50">Για όλο το σπίτι, όχι ανά άτομο. Κλείνοντας απευθείας μαζί μας δεν πληρώνετε προμήθεια πλατφόρμας.</p></div>
+            <table>
+                <tr><th scope="row" data-i18n="t51">Απρίλιος, Μάιος, Οκτώβριος</th><td data-euro="160"></td></tr>
+                <tr><th scope="row" data-i18n="t52">Ιούνιος, Σεπτέμβριος</th><td data-euro="220"></td></tr>
+                <tr><th scope="row" data-i18n="t53">Ιούλιος, Αύγουστος</th><td data-euro="290"></td></tr>
+                <tr><th scope="row" data-i18n="t54">Τελική καθαριότητα, μία φορά</th><td data-euro="60"></td></tr>
+            </table>
+            <dl class="rules">
+                <div><dt data-i18n="t55">Άφιξη</dt><dd data-i18n="t56">από τις 15:00</dd></div>
+                <div><dt data-i18n="t57">Αναχώρηση</dt><dd data-i18n="t58">έως τις 11:00</dd></div>
+                <div><dt data-i18n="t59">Ελάχιστη διαμονή</dt><dd data-i18n="t60">3 νύχτες</dd></div>
+                <div><dt data-i18n="t61">Ακύρωση</dt><dd data-i18n="t62">δωρεάν έως 30 ημέρες πριν</dd></div>
+            </dl>
+        </div></section>
+
+        <section class="host"><img loading="lazy" src="https://images.pexels.com/photos/2598638/pexels-photo-2598638.jpeg?auto=compress&cs=tinysrgb&w=1600" alt=""><div class="wrap">
+            <h2 data-i18n="t63">Θέλετε να ρωτήσετε κάτι;</h2>
+            <p data-i18n="t64">Σας υποδεχόμαστε εμείς, η Άννα και ο Μιχάλης. Μένουμε στο νησί όλο τον χρόνο.</p>
+            <div class="cta"><a class="btn" href="tel:+302100000000">210 000 0000</a><a class="btn btn-line" href="mailto:stay@almyra.example">stay@almyra.example</a></div>
+        </div></section>
+    </main>
+
+    <footer><div class="wrap"><span>© 2026 Villa Almyra · <span data-i18n="t70">ΑΜΑ</span> 00000000000</span><span><a href="privacy.html" data-i18n="t26">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="t65">Ρυθμίσεις cookies</a></span></div></footer>
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria-label="t10"><a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="t66">Κλήση</span></a><a class=main href="#stay"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="t14">Δείτε τιμή</span></a><a href="#tour"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg><span data-i18n="t11">Το σπίτι</span></a></nav>
+
+<script>
+(function () {
+    "use strict";
+    /* ---------- Language: Greek is read from the page, English from EN ---------- */
+    var EN = {"ribbon": "Demo template by Data Master · All details are sample content", "ribbonLink": "All templates",
+        "title": "Villa Almyra | Stone house by the sea, Kea",
+        "desc": "Stone house right on the sea on Kea, for up to six. See the price for your dates and book directly.",
+        "t1": "Menu",
+        "t2": "Language",
+        "t3": "Stone house by the sea",
+        "t4": "Rooms",
+        "t5": "Living room",
+        "t6": "Kitchen",
+        "t7": "Main bedroom",
+        "t8": "Second bedroom",
+        "t9": "Terrace",
+        "t10": "Quick actions",
+        "t11": "The house",
+        "t12": "What’s nearby",
+        "t13": "Prices",
+        "t14": "Check price",
+        "t15": "A stone house right on the sea",
+        "t16": "On Kea island, one hour by ferry from Lavrio. Sleeps up to six.",
+        "t17": "Arrival",
+        "t18": "Departure",
+        "t19": "Guests",
+        "t20": "Total for the stay",
+        "t21": "Ask for availability",
+        "t22": "Full name",
+        "t23": "Phone",
+        "t24": "I agree to be contacted about my request.",
+        "t25": "Send request",
+        "t26": "Privacy Policy",
+        "t27": "Thank you!",
+        "t28": "We will reply about availability within the day. (Demo: no message was sent.)",
+        "t29": "Walk through the house",
+        "t30": "Open space with a large sofa, smart TV and air conditioning.",
+        "t31": "Fully equipped, with dishwasher, oven and coffee maker. Table for six.",
+        "t32": "King-size bed and its own door to the terrace.",
+        "t33": "Double bed, wardrobe and a baby cot on request.",
+        "t34": "Covered, with a sea view from morning to sunset.",
+        "t35": "Sea view",
+        "t36": "Air conditioning in every room",
+        "t37": "Fast Wi-Fi",
+        "t38": "Private parking",
+        "t39": "Washing machine",
+        "t40": "Outdoor shower",
+        "t41": "Barbecue",
+        "t42": "Linen and towels",
+        "t43": "You don’t need a car for swimming and eating. For the rest of the island it helps.",
+        "t44": "Gialiskari beach",
+        "t45": "Taverna and café",
+        "t46": "Supermarket",
+        "t47": "Main town (Ioulida)",
+        "t48": "Korissia port",
+        "t49": "Prices per night",
+        "t50": "For the whole house, not per person. Booking directly with us means no platform commission.",
+        "t51": "April, May, October",
+        "t52": "June, September",
+        "t53": "July, August",
+        "t54": "Final cleaning, once",
+        "t55": "Check-in",
+        "t56": "from 15:00",
+        "t57": "Check-out",
+        "t58": "by 11:00",
+        "t59": "Minimum stay",
+        "t60": "3 nights",
+        "t61": "Cancellation",
+        "t62": "free up to 30 days before",
+        "t63": "Any questions?",
+        "t64": "You’ll be welcomed by us, Anna and Michalis. We live on the island all year.",
+        "t65": "Cookie settings",
+        "t66": "Call",
+        "t67": "See our",
+        "t68": "on foot",
+        "t69": "by car",
+        "t70": "Reg. no."
+    };
+    var lang = "el";
+    var L = function (el, en) { return lang === "en" ? en : el; };
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function make(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (typeof attrs[k] === "function") e.addEventListener(k, attrs[k]); else e.setAttribute(k, attrs[k]); });
+        [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
+        return e;
+    }
+    var euro = function (n) { var s = String(n).replace(/\B(?=(\d{3})+$)/g, L(".", ",")); return L(s + " €", "€" + s); };
+    var KINDS = { "data-i18n": null, "data-i18n-aria-label": "aria-label", "data-i18n-alt": "alt", "data-i18n-placeholder": "placeholder" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { title: document.title, desc: desc.content };
+    function each(fn) { Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); }); }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t.title; desc.content = t.desc;
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all("[data-euro]").forEach(function (e) { e.textContent = euro(e.getAttribute("data-euro")); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        render();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+
+    var DAY = { el: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+    var MONTH = { el: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var clock = function (m) { return two(Math.floor(m / 60)) + ":" + two(m % 60); };
+    var plus = function (n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+    var holiday = function (d) { return ["1-1", "6-1", "25-3", "1-5", "15-8", "28-10", "25-12", "26-12"].indexOf(d.getDate() + "-" + (d.getMonth() + 1)) >= 0; };
+    var dayText = function (d) { return DAY[lang][d.getDay()] + " " + d.getDate() + " " + MONTH[lang][d.getMonth()]; };
+
+    // Sample prices per night by month (0 = January). A missing month means the house is closed.
+    var NIGHT = { 3: 160, 4: 160, 5: 220, 6: 290, 7: 290, 8: 220, 9: 160 }, CLEANING = 60, MIN_NIGHTS = 3;
+
+    var iso = function (d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); };
+    var read = function (id) { var p = $(id).value.split("-"); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; };
+    var now = new Date(), june = new Date(now.getFullYear() + (now.getMonth() > 4 ? 1 : 0), 5, 14);
+    $("in").value = iso(june); $("out").value = iso(new Date(june.getFullYear(), 5, 21)); $("in").min = iso(now);
+
+    function render() {
+        var a = read("in"), b = read("out"), n = 0, sum = 0, closed = false, out, why = "";
+        if (a && b) for (var d = new Date(a); d < b && n < 60; d.setDate(d.getDate() + 1)) { n++; if (NIGHT[d.getMonth()]) sum += NIGHT[d.getMonth()]; else closed = true; }
+        if (!n) out = L("Διαλέξτε ημερομηνίες", "Choose your dates");
+        else if (closed) out = L("Κλειστά Νοέμβριο–Μάρτιο", "Closed November–March");
+        else if (n < MIN_NIGHTS) out = L("Τουλάχιστον 3 νύχτες", "At least 3 nights");
+        else { out = euro(sum + CLEANING); why = n + L(" νύχτες, με καθαριότητα. Χωρίς το τέλος κλιματικής κρίσης.", " nights, cleaning included. Climate levy not included."); }
+        $("total").value = out; $("total").classList.toggle("words", !why); $("why").textContent = why; $("go").disabled = !why;
+    }
+    ["in", "out"].forEach(function (id) { $(id).addEventListener("change", function () {
+        var a = read("in"), b = read("out");
+        if (id === "in" && a && (!b || b <= a)) $("out").value = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7));
+        render();
+    }); });
+    $("go").addEventListener("click", function () { $("more").hidden = false; $("go").hidden = true; $("f-name").focus(); });
+    all("[data-room]").forEach(function (b, i) { b.addEventListener("click", function () {
+        all("[data-room]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        all(".views img").forEach(function (m, j) { m.hidden = i !== j; });
+    }); });
+
+    var known = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(known[url] ? url : known[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
+<script src="dm-contact/contact-form.js" defer></script>
+</body>
+</html>

@@ -215,6 +215,13 @@ h2 {
     background: var(--sand-100);
     border-bottom: 1px solid var(--sand-200);
 }
+.card-band:has(.shot) { position: relative; display: block; height: auto; padding: 0; }
+.card-band .shot { display: block; overflow: hidden; }
+.card-band .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .4s ease; }
+.card:hover .shot img { transform: scale(1.03); }
+.card-band .shot + .tag { position: absolute; left: 14px; bottom: 14px; box-shadow: 0 2px 8px rgba(18, 17, 16, .18); }
+@media (prefers-reduced-motion: reduce) { .card-band .shot img { transition: none; } .card:hover .shot img { transform: none; } }
+
 .card-band .icon {
     width: 44px;
     height: 44px;

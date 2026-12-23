@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Gym / Pilates / yoga studio template by Data Master.
+      The timetable is in WEEK and the monthly fees in FEES.
+      Greek texts are in the HTML, English in the EN table at the bottom (same data-i18n key).
+      Everything on this page is sample content.
+    -->
+    <title>Πνοή | Pilates, yoga και δύναμη στο Παγκράτι</title>
+    <meta name="description" content="Pilates, yoga και δύναμη σε μικρά τμήματα στο Παγκράτι. Δείτε το πρόγραμμα και κλείστε δωρεάν δοκιμαστικό.">
+    <meta name="theme-color" content="#cfc6ff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Commissioner:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; font: 400 17.5px/1.58 var(--body); color: var(--ink); background: var(--bg); }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        .field, .field *, .wrap > *, .stack > * { min-width: 0; }
+        h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
+        a { color: var(--link); }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 92px 0; }
+        .muted { color: var(--muted); }
+        .fine { font-size: .92em; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: var(--r); background: var(--cta); color: var(--cta-ink); font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+        .wide { width: 100%; }
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--bar); color: var(--bar-ink); }
+        .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+        .brand { font-family: var(--head); color: inherit; text-decoration: none; margin-right: auto; white-space: nowrap; line-height: 1.1; }
+        .nav { display: flex; gap: 22px; }
+        .nav a, .head-phone { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        .lang { display: inline-flex; padding: 3px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 6px; font-weight: 700; font-size: .85rem; }
+        .lang button[aria-pressed="true"] { background: var(--bar-ink); color: var(--bar); }
+        .field label, .lbl { display: block; font-weight: 600; font-size: .95em; margin-bottom: 5px; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: var(--r); background: #fff; color: #1a1a1a; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .check { display: flex; gap: 10px; line-height: 1.4; font-size: .95em; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--cta); }
+        .stack { display: grid; gap: 16px; }
+        .sum textarea { display: block; width: 100%; padding: 0; border: 0; resize: none; background: none; font-weight: 700; line-height: 1.45; field-sizing: content; }
+        .done { display: none; padding: 48px 12px; text-align: center; }
+        .done p { margin-top: 8px; }
+        .sent > .done { display: block; } .sent > *:not(.done) { display: none !important; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-top: 30px; padding-bottom: 30px; font-size: .94rem; }
+        footer { background: var(--foot); color: var(--foot-ink); } footer a { color: inherit; }
+        .mbar { display: none; }
+        @media (max-width: 1100px) { .nav { display: none; } }
+        @media (max-width: 900px) { .block { padding: 62px 0; } }
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; font-size: 16.5px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 62px; gap: 12px; }
+            .head-phone, .site-header .btn { display: none; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #ddd; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; border-radius: 10px; color: #222; font-size: .84rem; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.2; }
+            .mbar a.main { background: var(--cta); color: var(--cta-ink); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+        .dm-ribbon { padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
+
+
+        :root { --head: 'Syne', sans-serif; --body: 'Commissioner', sans-serif; --ink: #1b1433; --bg: #fff; --muted: #5d5673; --link: #4a2fbd; --focus: #ff5a43; --cta: #1b1433; --cta-ink: #fff; --r: 14px; --edge: #b9b2cf; --bar: #cfc6ff; --bar-ink: #1b1433; --foot: #1b1433; --foot-ink: #d5cff0; --mat: #ffd9a8; --ref: #ffb3a6; --yoga: #b9e3d2; --str: #cfc6ff; }
+        h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -.035em; } h1 { font-size: clamp(2.8rem, 5.9vw, 5.5rem); } h2 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); }
+        .brand { font-size: 1.9rem; font-weight: 800; letter-spacing: -.04em; }
+        .hero { background: #cfc6ff; } .hero .wrap { max-width: none; padding-right: 0; padding-left: max(24px, calc((100vw - 1220px) / 2 + 24px)); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 50px; align-items: stretch; } .hero .wrap > div { padding: 70px 0; align-self: center; } .hero img { width: 100%; height: 100%; min-height: 620px; object-fit: cover; border-radius: 260px 0 0 260px; }
+        .lead { font-size: 1.22rem; margin: 22px 0 28px; max-width: 26em; } .next { margin-top: 30px; } .next span { display: block; color: #4b4272; } .next b { font-size: 1.15rem; }
+        .wtop { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end; } .filter { display: flex; flex-wrap: wrap; gap: 8px; } .filter button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 1.5px solid #1b1433; border-radius: 99px; background: #fff; font-weight: 600; } .filter i { width: 14px; height: 14px; border-radius: 50%; } .filter [aria-pressed="true"] { background: #1b1433; color: #fff; }
+        .k-mat i, .c-mat { background: var(--mat); } .k-ref i, .c-ref { background: var(--ref); } .k-yoga i, .c-yoga { background: var(--yoga); } .k-str i, .c-str { background: var(--str); }
+        .grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; margin: 34px 0 20px; } .col h3 { font: 700 1.05rem/1 var(--body); padding-bottom: 12px; border-bottom: 2px solid #1b1433; margin-bottom: 12px; } .col.today h3 { color: #d43a22; border-color: #ff5a43; }
+        .cl { display: block; width: 100%; text-align: left; border: 0; border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; line-height: 1.3; min-height: 104px; } .cl b { display: block; font: 800 1.35rem/1.1 var(--head); } .cl span { display: block; font-weight: 600; margin-top: 5px; } .cl small { font-size: .93rem; } .cl:hover { filter: brightness(.96); } .cl[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1b1433; } .cl.off { opacity: .18; }
+        .dtabs { display: none; }
+        .trial { background: #ff5a43; color: #1b1433; padding: 80px 0; } .trial .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; } .trial li { padding: 14px 0; border-bottom: 1.5px solid rgba(27,20,51,.3); font-size: 1.1rem; } .trial ul { margin-top: 20px; } .card { background: #fff; border-radius: 28px; padding: 30px; } .card textarea { font-size: 1.25rem; }
+        .calc { display: flex; flex-wrap: wrap; gap: 30px 60px; align-items: center; margin: 34px 0; } .times { display: flex; gap: 12px; } .times button { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #1b1433; background: #fff; font: 800 2.2rem/1 var(--head); } .times [aria-pressed="true"] { background: #1b1433; color: #cfc6ff; }
+        .res b { display: block; font: 800 3.6rem/1 var(--head); letter-spacing: -.04em; } .res span { color: var(--muted); font-size: 1.1rem; } .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 0 50px; } .terms li { padding: 14px 0; border-bottom: 1px solid #ddd8ea; }
+        .team { background: #1b1433; color: #fff; padding: 88px 0; } .ppl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; } .ppl img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 200px 200px 20px 20px; } .ppl b { display: block; font: 800 1.6rem/1.1 var(--head); margin: 18px 0 6px; } .ppl span { color: #d5cff0; }
+        .where { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+        @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; } .hero .wrap > div { padding: 40px 24px 34px; } .hero img { min-height: 0; aspect-ratio: 4/3; border-radius: 200px 200px 0 0; } .trial .wrap { grid-template-columns: minmax(0,1fr); gap: 32px; }
+            .dtabs { display: flex; gap: 8px; margin: 24px 0 0; } .dtabs button { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: #f0edf9; font-weight: 700; padding: 0; } .dtabs [aria-pressed="true"] { background: #1b1433; color: #fff; } .grid { grid-template-columns: minmax(0,1fr); margin-top: 16px; } .col:not(.show) { display: none; } .col h3 { display: none; } .cl { min-height: 0; display: grid; grid-template-columns: 96px 1fr auto; align-items: center; } .cl b { font-size: 1.12rem; } .cl span { margin: 0; } .cl.off { display: none; } }
+        @media (max-width: 360px) { h1, h2 { font-size: 1.8rem !important; } }
+        @media (max-width: 640px) { .hero .wrap > div { padding: 30px 16px 28px; } .lead { font-size: 1.08rem; margin: 14px 0 20px; } .next { margin-top: 20px; } .trial { padding: 56px 0; } .card { padding: 22px 16px; border-radius: 22px; } .times { gap: 8px; } .times button { width: 64px; height: 64px; font-size: 1.5rem; } .terms { grid-template-columns: 1fr; } .team { padding: 58px 0; } .ppl { grid-template-columns: 1fr; gap: 32px; } .ppl img { aspect-ratio: 1; } .res b { font-size: 3rem; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="ribbon">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="ribbonLink">Όλα τα πρότυπα</a></div>
+
+    <header class="site-header"><div class="wrap">
+        <a class="brand" href="#top" data-i18n="t8">Πνοή</a>
+        <nav class="nav" aria-label="Μενού" data-i18n-aria-label="t1"><a href="#week" data-i18n="t9">Πρόγραμμα</a><a href="#price" data-i18n="t10">Συνδρομές</a><a href="#team" data-i18n="t11">Δάσκαλοι</a></nav>
+        <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria-label="t2"><button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button><button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn" href="#trial" data-i18n="t12">Δωρεάν δοκιμαστικό</a>
+    </div></header>
+
+    <main id="top">
+        <section class="hero"><div class="wrap">
+            <div><h1 data-i18n="t13">Μια ώρα που είναι δική σας</h1>
+                <p class="lead" data-i18n="t14">Pilates, yoga και δύναμη σε τμήματα έως οκτώ ατόμων, στο Παγκράτι.</p>
+                <div class="cta"><a class="btn" href="#week" data-i18n="t15">Βρείτε ώρα που σας βολεύει</a></div>
+                <p class="next"><span data-i18n="t16">Επόμενο μάθημα</span><b id="next"></b></p></div>
+            <img src="https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg?auto=compress&cs=tinysrgb&w=1500" alt="Δύο γυναίκες σε μάθημα yoga" data-i18n-alt="t3">
+        </div></section>
+
+        <section class="block" id="week"><div class="wrap">
+            <div class="wtop"><h2 data-i18n="t17">Πρόγραμμα εβδομάδας</h2>
+                <div class="filter" role="group" aria-label="Είδος" data-i18n-aria-label="t4"><button type="button" data-f="" aria-pressed="true" data-i18n="t18">Όλα</button><button type="button" data-f="mat" aria-pressed="false" class="k-mat"><i></i><span data-i18n="t48">Pilates στρώμα</span></button><button type="button" data-f="ref" aria-pressed="false" class="k-ref"><i></i><span data-i18n="t49">Reformer</span></button><button type="button" data-f="yoga" aria-pressed="false" class="k-yoga"><i></i><span data-i18n="t50">Yoga</span></button><button type="button" data-f="str" aria-pressed="false" class="k-str"><i></i><span data-i18n="t51">Δύναμη</span></button></div></div>
+            <div class="dtabs" id="dtabs" role="group" aria-label="Ημέρα" data-i18n-aria-label="t5"></div>
+            <div class="grid" id="grid"></div>
+            <p class="fine" data-i18n="t19">Πατήστε ένα μάθημα για να το κρατήσετε για το δωρεάν δοκιμαστικό σας.</p>
+        </div></section>
+
+        <section class="trial" id="trial"><div class="wrap">
+            <div><h2 data-i18n="t20">Το πρώτο μάθημα είναι δωρεάν</h2>
+                <ul><li data-i18n="t21">Ελάτε δέκα λεπτά πριν, να γνωριστούμε.</li><li data-i18n="t22">Φοράτε άνετα ρούχα. Στρώματα και πετσέτες έχουμε εμείς.</li><li data-i18n="t23">Πείτε μας αν έχετε κάποιον τραυματισμό ή είστε έγκυος.</li></ul></div>
+            <div class="card" id="card"><form class="stack" action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#card">
+                <div class="sum"><label class="lbl" for="cls" data-i18n="t24">Το μάθημά σας</label><textarea id="cls" name="class" rows="2" readonly tabindex="-1"></textarea></div>
+                <div class="two"><div class="field"><label for="f-name" data-i18n="t25">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div><div class="field"><label for="f-phone" data-i18n="t26">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div></div><label class="check"><input type="checkbox" name="consent" required><span data-i18n="t27">Συμφωνώ να επικοινωνήσετε μαζί μου για το αίτημά μου.</span></label>
+                <button class="btn wide" type="submit" data-i18n="t28">Κρατήστε τη θέση μου</button><p class="fine"><span data-i18n="t52">Δείτε την</span> <a href="privacy.html" data-i18n="t29">Πολιτική Απορρήτου</a>.</p>
+            </form><div class="done" role="status"><h3 data-i18n="t30">Ευχαριστούμε!</h3><p data-i18n="t31">Θα σας επιβεβαιώσουμε τη θέση. (Demo: δεν στάλθηκε μήνυμα.)</p></div></div>
+        </div></section>
+
+        <section class="block" id="price"><div class="wrap">
+            <h2 data-i18n="t32">Πόσες φορές την εβδομάδα;</h2>
+            <div class="calc">
+                <div class="times" role="group" aria-label="Φορές την εβδομάδα" data-i18n-aria-label="t6"><button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button></div>
+                <div class="res" aria-live="polite"><b id="fee"></b><span id="per"></span></div>
+            </div>
+            <ul class="terms"><li data-i18n="t33">Χωρίς εγγραφή και χωρίς συμβόλαιο.</li><li data-i18n="t34">Παγώνετε τη συνδρομή έως ένα μήνα τον χρόνο.</li><li data-i18n="t35">Χάσατε μάθημα; Το κάνετε μέσα στον ίδιο μήνα.</li><li data-i18n="t36">Μεμονωμένο μάθημα: 14 €</li></ul>
+        </div></section>
+
+        <section class="team" id="team"><div class="wrap">
+            <h2 data-i18n="t37">Οι δάσκαλοι</h2>
+            <div class="ppl"><figure><img loading="lazy" src="https://images.pexels.com/photos/3822864/pexels-photo-3822864.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:72% 50%"><figcaption><b data-i18n="t38">Ελένη</b><span data-i18n="t39">Pilates και Reformer. Ξεκίνησε από τον κλασικό χορό.</span></figcaption></figure><figure><img loading="lazy" src="https://images.pexels.com/photos/4056535/pexels-photo-4056535.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:45% 50%"><figcaption><b data-i18n="t40">Δανάη</b><span data-i18n="t41">Yoga για αρχάριους και προχωρημένους. Ο Μπλου έρχεται μαζί.</span></figcaption></figure><figure><img loading="lazy" src="https://images.pexels.com/photos/4662438/pexels-photo-4662438.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:50% 40%"><figcaption><b data-i18n="t42">Άρης</b><span data-i18n="t43">Δύναμη με σωστή τεχνική, χωρίς βιασύνη.</span></figcaption></figure></div>
+        </div></section>
+
+        <section class="block"><div class="wrap where"><h2 data-i18n="t44">Παγκράτι, δίπλα στο άλσος</h2><div class="cta"><a class="btn" href="tel:+302100000000">210 000 0000</a><a class="btn btn-line" href="mailto:hello@pnoi.example">hello@pnoi.example</a></div></div></section>
+    </main>
+
+    <footer><div class="wrap"><span>© 2026 <span data-i18n="t8">Πνοή</span></span><span><a href="privacy.html" data-i18n="t29">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="t45">Ρυθμίσεις cookies</a></span></div></footer>
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria-label="t7"><a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="t46">Κλήση</span></a><a class=main href="#trial"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="t47">Δωρεάν μάθημα</span></a><a href="#week"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="t9">Πρόγραμμα</span></a></nav>
+
+<script>
+(function () {
+    "use strict";
+    /* ---------- Language: Greek is read from the page, English from EN ---------- */
+    var EN = {"ribbon": "Demo template by Data Master · All details are sample content", "ribbonLink": "All templates",
+        "title": "Pnoi Studio | Pilates, yoga and strength in Pangrati, Athens",
+        "desc": "Pilates, yoga and strength in small classes in Pangrati, Athens. See the timetable and book a free trial.",
+        "t1": "Menu",
+        "t2": "Language",
+        "t3": "Two women in a yoga class",
+        "t4": "Type",
+        "t5": "Day",
+        "t6": "Times a week",
+        "t7": "Quick actions",
+        "t8": "Pnoi Studio",
+        "t9": "Timetable",
+        "t10": "Memberships",
+        "t11": "Teachers",
+        "t12": "Free trial",
+        "t13": "One hour that’s yours",
+        "t14": "Pilates, yoga and strength in classes of up to eight, in Pangrati, Athens.",
+        "t15": "Find a time that suits you",
+        "t16": "Next class",
+        "t17": "This week’s timetable",
+        "t18": "All",
+        "t19": "Tap a class to choose it for your free trial.",
+        "t20": "Your first class is free",
+        "t21": "Come ten minutes early so we can meet.",
+        "t22": "Wear comfortable clothes. We have mats and towels.",
+        "t23": "Tell us if you have an injury or are pregnant.",
+        "t24": "Your class",
+        "t25": "Full name",
+        "t26": "Phone",
+        "t27": "I agree to be contacted about my request.",
+        "t28": "Save my place",
+        "t29": "Privacy Policy",
+        "t30": "Thank you!",
+        "t31": "We will confirm your place. (Demo: no message was sent.)",
+        "t32": "How many times a week?",
+        "t33": "No joining fee and no contract.",
+        "t34": "Pause your membership for up to a month a year.",
+        "t35": "Missed a class? Take it later in the same month.",
+        "t36": "Single class: €14",
+        "t37": "The teachers",
+        "t38": "Eleni",
+        "t39": "Pilates and Reformer. She started out in classical dance.",
+        "t40": "Danai",
+        "t41": "Yoga for beginners and beyond. Blue the dog comes along.",
+        "t42": "Aris",
+        "t43": "Strength with good technique and no rush.",
+        "t44": "Pangrati, next to the park",
+        "t45": "Cookie settings",
+        "t46": "Call",
+        "t47": "Free class",
+        "t48": "Mat Pilates",
+        "t49": "Reformer",
+        "t50": "Yoga",
+        "t51": "Strength",
+        "t52": "See our"
+    };
+    var lang = "el";
+    var L = function (el, en) { return lang === "en" ? en : el; };
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function make(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (typeof attrs[k] === "function") e.addEventListener(k, attrs[k]); else e.setAttribute(k, attrs[k]); });
+        [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
+        return e;
+    }
+    var euro = function (n) { var s = String(n).replace(/\B(?=(\d{3})+$)/g, L(".", ",")); return L(s + " €", "€" + s); };
+    var KINDS = { "data-i18n": null, "data-i18n-aria-label": "aria-label", "data-i18n-alt": "alt", "data-i18n-placeholder": "placeholder" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { title: document.title, desc: desc.content };
+    function each(fn) { Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); }); }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t.title; desc.content = t.desc;
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all("[data-euro]").forEach(function (e) { e.textContent = euro(e.getAttribute("data-euro")); });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        render();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+
+    var DAY = { el: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+    var MONTH = { el: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var clock = function (m) { return two(Math.floor(m / 60)) + ":" + two(m % 60); };
+    var plus = function (n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+    var holiday = function (d) { return ["1-1", "6-1", "25-3", "1-5", "15-8", "28-10", "25-12", "26-12"].indexOf(d.getDate() + "-" + (d.getMonth() + 1)) >= 0; };
+    var dayText = function (d) { return DAY[lang][d.getDay()] + " " + d.getDate() + " " + MONTH[lang][d.getMonth()]; };
+
+    // Timetable: weekday (1 = Monday): [time, type, teacher]
+    var KINDS_OF = {"mat": ["Pilates στρώμα", "Mat Pilates"], "ref": ["Reformer", "Reformer"], "yoga": ["Yoga", "Yoga"], "str": ["Δύναμη", "Strength"]};
+    var TEACHERS = {"Ε": ["Ελένη", "Eleni"], "Δ": ["Δανάη", "Danai"], "Α": ["Άρης", "Aris"]};
+    var WEEK = {"1": [["09:00", "mat", "Ε"], ["10:15", "yoga", "Δ"], ["17:30", "ref", "Ε"], ["19:00", "str", "Α"], ["20:15", "mat", "Ε"]], "2": [["09:00", "ref", "Ε"], ["17:30", "yoga", "Δ"], ["19:00", "ref", "Ε"], ["20:15", "str", "Α"]], "3": [["09:00", "mat", "Ε"], ["10:15", "ref", "Ε"], ["18:00", "str", "Α"], ["19:15", "yoga", "Δ"]], "4": [["09:00", "yoga", "Δ"], ["17:30", "ref", "Ε"], ["19:00", "mat", "Ε"], ["20:15", "str", "Α"]], "5": [["09:00", "ref", "Ε"], ["10:15", "mat", "Ε"], ["18:00", "yoga", "Δ"]], "6": [["10:00", "str", "Α"], ["11:15", "ref", "Ε"]]};
+    var FEES = { 1: 45, 2: 75, 3: 95, 4: 110 };      // euro per month
+    var filter = "", pick = [2, 0], show = Math.max(1, new Date().getDay()), times = 2;
+
+    function name(c) { return L(KINDS_OF[c[1]][0], KINDS_OF[c[1]][1]); }
+    function who(c) { return L(TEACHERS[c[2]][0], TEACHERS[c[2]][1]); }
+    function render() {
+        var g = $("grid"), t = $("dtabs"), today = new Date().getDay(), i, c, now = new Date(), hm = clock(now.getHours() * 60 + now.getMinutes());
+        g.textContent = ""; t.textContent = "";
+        [1, 2, 3, 4, 5, 6].forEach(function (d) {
+            var col = make("div", { "class": "col" + (d === today ? " today" : "") + (d === show ? " show" : "") }, make("h3", {}, DAY[lang][d]));
+            WEEK[d].forEach(function (c, i) {
+                col.append(make("button", { type: "button", "class": "cl c-" + c[1] + (filter && filter !== c[1] ? " off" : ""), "aria-pressed": pick[0] === d && pick[1] === i,
+                    click: function () { pick = [d, i]; render(); $("trial").scrollIntoView(); } }, [make("b", {}, c[0]), make("span", {}, name(c)), make("small", {}, who(c))]));
+            });
+            if (filter && !WEEK[d].some(function (c) { return c[1] === filter; })) col.append(make("p", { "class": "fine" }, L("Δεν έχει αυτή την ημέρα.", "Not on this day.")));
+            g.append(col);
+            t.append(make("button", { type: "button", "aria-pressed": d === show, "aria-label": DAY[lang][d], click: function () { show = d; render(); } }, DAY[lang][d].slice(0, lang === "en" ? 3 : 2)));
+        });
+        c = WEEK[pick[0]][pick[1]];
+        $("cls").value = name(c) + " · " + who(c) + "\n" + DAY[lang][pick[0]] + ", " + c[0];
+        for (i = 0; i < 8; i++) {
+            c = (WEEK[(today + i) % 7] || []).filter(function (x) { return i || x[0] > hm; })[0];
+            if (c) { $("next").textContent = (i === 0 ? L("Σήμερα", "Today") : i === 1 ? L("Αύριο", "Tomorrow") : DAY[lang][(today + i) % 7]) + " " + c[0] + ", " + name(c); break; }
+        }
+        $("fee").textContent = euro(FEES[times]) + L(" τον μήνα", " a month");
+        var each = (FEES[times] / (times * 4)).toFixed(1);
+        $("per").textContent = times * 4 + L(" μαθήματα, δηλαδή περίπου " + each.replace(".", ",") + " € το ένα", " classes, so about €" + each + "0 each");
+    }
+    all("[data-f]").forEach(function (b) { b.addEventListener("click", function () { filter = b.getAttribute("data-f"); all("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); render(); }); });
+    all("[data-n]").forEach(function (b) { b.addEventListener("click", function () { times = +b.getAttribute("data-n"); all("[data-n]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); render(); }); });
+
+    var known = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(known[url] ? url : known[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
+<script src="dm-contact/contact-form.js" defer></script>
+</body>
+</html>
