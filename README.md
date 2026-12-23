@@ -17,7 +17,7 @@ ready-made templates, header styles and more to come. Browse them, pick what fit
 
 | Template | Best for | Highlights | Live preview |
 |---|---|---|---|
-| **Modern Barber** | Barber shops, hair & beauty salons | Single-page, fully responsive, booking section, contact form | [View demo →](https://templates.datamaster.gr/websites/barber/) |
+| **Modern Barber** | Barber shops, hair & beauty salons | Pick a barber, service and time (demo times, ready for the Data Master booking widget), price list, gallery of cuts, Greek & English | [View demo →](https://templates.datamaster.gr/websites/barber/) |
 | **Minimalist Courier Services** | Couriers, logistics, delivery services | Delivery price calculator, pickup request, parcel tracking demo, Greek & English | [View demo →](https://templates.datamaster.gr/websites/courier/) |
 | **Sustainable Architecture & Development** | Architects, engineers, construction & design offices | Projects with location, year, size and type filter, enquiry form with budget and timeline, Greek & English | [View demo →](https://templates.datamaster.gr/websites/architect/) |
 | **Dental & Medical Practice** | Dentists, doctors, physiotherapists, clinics | Appointment request form, treatments & prices, FAQ, Greek & English | [View demo →](https://templates.datamaster.gr/websites/dental/) |

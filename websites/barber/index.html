@@ -1,700 +1,514 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Scissors - Premium Barber Shop</title>
-    
+    <!--
+      Fast Scissors: barber / salon template by Data Master.
+      To reuse it for another client:
+        1. Greek texts are in the HTML. English texts are in the EN table at the bottom (same data-i18n keys).
+        2. Prices and minutes appear in the service list and in SERVICES (script). Change both.
+        3. The free times shown are SAMPLES. For real booking put the client's site key from
+           booking.datamaster.gr in BOOKING_SITE; the live booking widget then replaces the demo picker.
+           Without a key, the form emails an appointment REQUEST that the shop must confirm by phone.
+        4. Update photos, phone, address, HOURS and the opening hours table.
+    -->
+    <title>Fast Scissors | Κουρείο στην Κυψέλη, Αθήνα</title>
+    <meta name="description" content="Κουρείο στην Κυψέλη. Δείτε τιμές και ελεύθερες ώρες, διαλέξτε κουρέα και κλείστε ραντεβού online.">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- Global Styles & Reset --- */
-        :root {
-            --primary-color: #b98d57; /* A classic, premium gold/brown */
-            --dark-color: #1a1a1a;
-            --light-color: #f4f4f4;
-            --grey-color: #333;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px; /* keep section titles visible below the sticky header */
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            background-color: #fff;
-            color: var(--grey-color);
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        h1, h2, h3 {
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            color: var(--dark-color);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        p {
-            margin-bottom: 1rem;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* --- Utility Classes --- */
-        .section-padding {
-            padding: 5rem 0;
-        }
-
-        .bg-dark {
-            background-color: var(--dark-color);
-            color: var(--light-color);
-        }
-        
-        .bg-light {
-            background-color: var(--light-color);
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: #fff;
-            padding: 0.8rem 1.5rem;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            font-size: 1.1rem;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .cta-button:hover {
-            background-color: #a07a4a;
-            transform: translateY(-3px);
-        }
-
-        /* --- Header & Navigation --- */
-        #main-header {
-            background: #fff;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        #main-header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        #main-header .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--dark-color);
-            text-decoration: none;
-        }
-
-        #main-header nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-        }
-
-        #main-header nav ul li {
-            margin-left: 1.5rem;
-        }
-
-        #main-header nav ul li a:not(.cta-button) {
-            text-decoration: none;
-            color: var(--grey-color);
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        #main-header nav ul li a:not(.cta-button):hover {
-            color: var(--primary-color);
-        }
-
-        #main-header .cta-button {
-            padding: 0.6rem 1.2rem;
-            font-size: 1rem;
-        }
-
-        /* --- Hero Section --- */
-        #hero {
-            height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: #fff;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                        url('https://images.pexels.com/photos/3998419/pexels-photo-3998419.jpeg?auto=compress&cs=tinysrgb&w=1920') 
-                        no-repeat center center/cover;
-            padding: 0 1rem;
-        }
-
-        #hero h1 {
-            font-size: 4rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        #hero p {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* --- About Section --- */
-        #about .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            margin-top: 3rem;
-        }
-
-        #about .about-content img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        /* --- Services Section --- */
-        #services .services-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-item {
-            background: #fff;
-            padding: 1.5rem;
-            border-radius: 5px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .service-item p {
-            margin-bottom: 0;
-        }
-
-        .service-item .service-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1rem;
-            border-bottom: 2px dotted var(--primary-color);
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .service-item h3 {
-            margin-bottom: 0;
-            color: var(--dark-color);
-        }
-
-        .service-item .price {
-            white-space: nowrap;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        /* --- Partners Section --- */
-        #partners .partners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-            align-items: center;
-            margin-top: 3rem;
-        }
-
-        #partners .partner-logo {
-            text-align: center;
-        }
-
-        #partners .partner-logo img {
-            margin: 0 auto;
-            filter: grayscale(100%);
-            opacity: 0.7;
-            transition: all 0.3s ease;
-        }
-
-        #partners .partner-logo img:hover {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-
-        /* --- Team Section --- */
-        #team .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .team-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .team-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .team-card img {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .team-card .team-info {
-            padding: 1.5rem;
-        }
-
-        .team-card h3 {
-            margin-bottom: 0.25rem;
-            color: var(--primary-color);
-        }
-
-        .team-card .role {
-            font-style: italic;
-            color: #777;
-            margin-bottom: 1rem;
-        }
-
-        /* --- CTA Section --- */
-        #book {
-            background: var(--primary-color);
-            color: #fff;
-            text-align: center;
-        }
-
-        #book h2 {
-            color: #fff;
-        }
-        
-        #book p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 1.5rem auto;
-        }
-
-        #book .cta-button {
-            background: #fff;
-            color: var(--primary-color);
-            font-size: 1.2rem;
-        }
-
-        #book .cta-button:hover {
-            background: var(--light-color);
-        }
-
-        /* --- Contact Section --- */
-        #contact .intro {
-            text-align: center;
-            max-width: 560px;
-            margin: 0 auto 2rem auto;
-        }
-
-        .contact-form {
-            max-width: 640px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-        }
-
-        .contact-form .row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .contact-form label.field {
-            display: block;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--dark-color);
-            margin-bottom: 1rem;
-        }
-
-        .contact-form input[type="text"],
-        .contact-form input[type="tel"],
-        .contact-form input[type="email"],
-        .contact-form textarea {
-            display: block;
-            width: 100%;
-            margin-top: 0.35rem;
-            padding: 0.75rem;
-            font: inherit;
-            font-weight: 400;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: 2px solid var(--primary-color);
-            outline-offset: 1px;
-            border-color: var(--primary-color);
-        }
-
-        .contact-form .check {
-            display: flex;
-            gap: 0.6rem;
-            align-items: flex-start;
-            font-size: 0.95rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .contact-form .check input {
-            margin-top: 0.3rem;
-            accent-color: var(--primary-color);
-        }
-
-        .contact-form button.cta-button {
-            border: 0;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .contact-form .note {
-            font-size: 0.85rem;
-            color: #666;
-            margin: 0.75rem 0 0;
-            text-align: center;
-        }
-
-        .contact-form .note a {
-            color: inherit;
-        }
-
-        /* --- Footer --- */
-        #main-footer {
-            padding: 2rem 0;
-            text-align: center;
-        }
-
-        #main-footer p {
-            margin-bottom: 0;
-        }
-
-        #main-footer .legal-links { margin-top: 0.5rem; font-size: 0.9rem; }
-        #main-footer .legal-links a { color: inherit; }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            .contact-form { padding: 1.25rem; }
-            .contact-form .row { grid-template-columns: 1fr; gap: 0; }
-            h2 {
-                font-size: 2rem;
-            }
-
-            #hero h1 {
-                font-size: 2.5rem;
-            }
-
-            #hero p {
-                font-size: 1.2rem;
-            }
-
-            #main-header .logo {
-                font-size: 1.4rem;
-            }
-
-            /* phones: keep logo + Book button on one tidy row */
-            #main-header nav ul li:not(:last-child) {
-                display: none;
-            }
-
-            #main-header nav ul li {
-                margin-left: 0;
-            }
-
-            #main-header .cta-button {
-                padding: 0.5rem 1rem;
-                font-size: 0.95rem;
-            }
-
-            #hero {
-                height: auto;
-                min-height: 75vh;
-                padding: 4rem 1.25rem;
-            }
-
-            .section-padding {
-                padding: 3.5rem 0;
-            }
-
-            .container {
-                padding: 0 1.25rem;
-            }
-
-            #about .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            #services .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        @media (max-width: 360px) {
-            #book .cta-button { white-space: normal; max-width: 100%; }
-        }
+        :root { --gold: #c79a5f; --gold-ink: #7a5a31; --dark: #1a1a1a; --muted: #5b5b5b; --line: #dcd8d2; --soft: #f4f2ef; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+        body { margin: 0; font: 400 18px/1.55 'Sofia Sans', -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--dark); background: #fff; }
+        img { display: block; max-width: 100%; }
+        h1, h2, h3, p, figure, fieldset { margin: 0; }
+        h1, h2 { font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 800; line-height: .95; letter-spacing: -.005em; text-wrap: balance; }
+        h1 { font-size: clamp(3.6rem, 10.5vw, 8.4rem); }
+        h2 { font-size: clamp(2.7rem, 5.4vw, 4.2rem); }
+        h3, legend { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+        a { color: var(--gold-ink); }
+        button, input, textarea { font-family: inherit; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .block { padding: 88px 0; }
+        .soft { background: var(--soft); }
+        .head { margin-bottom: 36px; }
+        .head p { color: var(--muted); margin-top: 12px; max-width: 36em; }
+        .fine { font-size: .95rem; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 5px; background: var(--gold); color: var(--dark); font-weight: 700; font-size: 1.05rem; text-decoration: none; white-space: nowrap; cursor: pointer; }
+        .btn:hover { background: #d8ad74; }
+        .btn-line { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+        .btn-line:hover { background: rgba(255,255,255,.12); }
+        .btn-dark { background: var(--dark); color: #fff; } .btn-dark:hover { background: #333; }
+        .btn-ghost { background: none; color: var(--dark); box-shadow: inset 0 0 0 1.5px #aaa49b; } .btn-ghost:hover { background: var(--soft); }
+        .wide { width: 100%; }
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+        .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 70px; }
+        .brand { font: 800 2rem/1 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; color: var(--dark); text-decoration: none; margin-right: auto; white-space: nowrap; }
+        .nav { display: flex; gap: 22px; }
+        .nav a, .head-phone { color: var(--dark); text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .nav a:hover { color: var(--gold-ink); }
+        .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--soft); }
+        .lang button { border: 0; background: none; min-width: 38px; height: 34px; border-radius: 5px; font-weight: 700; font-size: .88rem; color: var(--muted); cursor: pointer; }
+        .lang button[aria-pressed="true"] { background: #fff; color: var(--dark); box-shadow: 0 1px 2px rgba(0,0,0,.16); }
+
+        .hero { color: #fff; background: linear-gradient(90deg, rgba(20,18,16,.9) 10%, rgba(20,18,16,.35) 75%), url('https://images.pexels.com/photos/3998419/pexels-photo-3998419.jpeg?auto=compress&cs=tinysrgb&w=1920') 50% 32%/cover #1a1a1a; }
+        .hero .wrap { min-height: min(78vh, 720px); display: flex; flex-direction: column; justify-content: center; padding-top: 64px; padding-bottom: 64px; }
+        .hero h1 { max-width: 8.5em; }
+        .hero p { font-size: 1.25rem; max-width: 29em; margin: 22px 0 28px; color: #eee9e2; }
+        .hero .open { font-size: 1.05rem; margin: 24px 0 0; color: #e3c79f; font-weight: 600; }
+
+        fieldset { border: 0; padding: 0; min-width: 0; }
+        legend { padding: 0; margin-bottom: 14px; }
+        .brbs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+        .brb, .svc { position: relative; cursor: pointer; background: #fff; }
+        .brb input, .svc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .brb { display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+        .brb img, .any { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .any { display: grid; place-items: center; background: var(--dark); color: var(--gold); }
+        .brb-t { padding: 13px 15px 15px; }
+        .brb b, .svc b { display: block; line-height: 1.25; }
+        .brb small, .svc small { display: block; font-size: .95rem; line-height: 1.35; color: var(--muted); margin-top: 3px; }
+        .brb:has(:checked), .svc:has(:checked) { box-shadow: 0 0 0 3px var(--gold); }
+        .brb:has(:checked)::after { content: "✓"; position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); font-weight: 700; }
+        .brb:has(:focus-visible), .svc:has(:focus-visible) { outline: 3px solid var(--dark); outline-offset: 4px; }
+        .cols { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; margin-top: 40px; align-items: start; }
+        .svcs { display: grid; gap: 9px; }
+        .svc { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+        .svc:hover, .brb:hover { box-shadow: 0 0 0 2px var(--gold); }
+        .svc-p { text-align: right; white-space: nowrap; }
+        .svc-p b { font-size: 1.2rem; }
+
+        .when { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 10px 34px rgba(40,30,15,.1); }
+        .days { display: flex; gap: 8px; margin: 14px -24px 0; padding: 2px 24px 10px; overflow-x: auto; scrollbar-width: thin; }
+        .days button, .slots button { border: 1px solid #c9c3ba; border-radius: 7px; background: #fff; color: var(--dark); cursor: pointer; }
+        .days button { flex: 0 0 68px; min-height: 72px; font-size: .92rem; line-height: 1.2; padding: 6px 2px; }
+        .days b { display: block; font-size: 1.4rem; }
+        .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 10px; }
+        .slots button { min-height: 44px; font-size: 1.02rem; font-weight: 600; }
+        .days button:hover, .slots button:hover { border-color: var(--gold-ink); }
+        .days [aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+        .slots [aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+        #hint { margin-top: 12px; }
+        #bookForm { display: grid; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .sum label, .field label { display: block; font-weight: 600; font-size: .98rem; margin-bottom: 4px; }
+        .sum textarea { display: block; width: 100%; padding: 0; border: 0; resize: none; background: none; color: var(--dark); font-size: 1.15rem; font-weight: 700; line-height: 1.4; field-sizing: content; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .field input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid #b7b0a6; border-radius: 6px; font-size: 1.05rem; }
+        .check { display: flex; gap: 10px; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+        .check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold-ink); }
+        .done { display: none; padding: 40px 0; text-align: center; }
+        .done p { margin-top: 8px; color: var(--muted); }
+        .sent .done { display: block; } .sent .pick, .sent form { display: none !important; }
+
+        .gal { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 26px 20px; }
+        .gal img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
+        .gal figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; line-height: 1.3; }
+        .gal button { flex: none; min-height: 44px; border: 0; background: none; padding: 0; color: var(--gold-ink); font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+        .shop { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--dark); color: #efeae3; }
+        .shop img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
+        .shop-t { display: flex; align-items: center; padding: 56px clamp(24px, 5vw, 80px); }
+        .shop-t p { margin-top: 18px; max-width: 32em; }
+
+        .info { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .addr { font-size: 1.25rem; margin: 18px 0 22px; }
+        .info .cta + p { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        caption { text-align: left; font-weight: 700; font-size: 1.3rem; padding-bottom: 8px; }
+        th, td { padding: 16px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+        td { text-align: right; white-space: nowrap; font-weight: 600; }
+        tr.today th, tr.today td { font-weight: 700; color: var(--gold-ink); }
+        footer { background: var(--dark); color: #cfc9c0; padding: 30px 0; font-size: 1rem; }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+        footer a { color: inherit; }
+        .mbar { display: none; }
+
+        @media (max-width: 1100px) { .nav { display: none; } }
+        @media (max-width: 900px) {
+            .brbs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .cols, .shop, .info { grid-template-columns: minmax(0,1fr); gap: 32px; }
+            .shop { gap: 0; } .shop img { min-height: 0; aspect-ratio: 3/2; }
+            .gal { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .block { padding: 60px 0; }
+        }
+        @media (max-width: 640px) {
+            body { padding-bottom: 74px; font-size: 17px; }
+            .wrap { padding: 0 16px; }
+            .site-header .wrap { min-height: 60px; }
+            .head-phone, .site-header .btn { display: none; }
+            .hero .wrap { min-height: 66vh; justify-content: flex-end; padding-bottom: 36px; }
+            .hero { background-image: linear-gradient(0deg, rgba(20,18,16,.94) 25%, rgba(20,18,16,.25)), url('https://images.pexels.com/photos/3998419/pexels-photo-3998419.jpeg?auto=compress&cs=tinysrgb&w=1000'); background-position: 50% 20%; }
+            .hero p { font-size: 1.12rem; margin: 14px 0 20px; } .hero .open { margin: 16px 0 0; }
+            .hero .btn-line { display: none; } .hero .btn { width: 100%; }
+            .brbs { gap: 10px; } .brb img, .any { aspect-ratio: 4/3; } .brb-t { padding: 10px 12px 12px; }
+            .when { padding: 18px 16px; } .days { margin-inline: -16px; padding-inline: 16px; }
+            .gal { gap: 20px 12px; } .gal figcaption { flex-direction: column; align-items: flex-start; gap: 0; }
+            .mbar { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+            .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; border-radius: 8px; color: var(--dark); font-size: .88rem; font-weight: 700; text-decoration: none; }
+            .mbar a.main { background: var(--gold); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; }
     </style>
 </head>
 <body>
 
-    <!-- Data Master demo ribbon (follows the visitor's EL/EN choice from the template index) -->
-    <style>
-        .dm-ribbon { margin: 0; padding: 7px 16px; background: #121110; color: #D2CBC2; font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; letter-spacing: 0; }
-        .dm-ribbon a { color: #fff; font-weight: 600; margin-left: 6px; text-decoration: underline; }
-        .dm-ribbon a:hover { color: #fff; opacity: .85; }
-    </style>
-    <div class="dm-ribbon" id="dm-ribbon"><span id="dm-ribbon-text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a id="dm-ribbon-link" href="../">Όλα τα πρότυπα</a></div>
-    <script>
-    (function () {
-        var T = {
-            el: ["Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά", "Όλα τα πρότυπα"],
-            en: ["Demo template by Data Master · All details are sample content", "All templates"]
-        };
-        var lang = new URLSearchParams(location.search).get("lang");
-        if (!T[lang]) { try { lang = localStorage.getItem("dm-lang"); } catch (e) { lang = null; } }
-        if (!T[lang]) { lang = (navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "el"; }
-        document.getElementById("dm-ribbon-text").textContent = T[lang][0];
-        var a = document.getElementById("dm-ribbon-link");
-        a.textContent = T[lang][1];
-        a.lang = lang;
-    })();
-    </script>
+    <!-- Data Master demo ribbon: remove on a client's site -->
+    <div class="dm-ribbon"><span data-i18n="rib.text">Demo πρότυπο από τη Data Master · Όλα τα στοιχεία είναι ενδεικτικά</span> <a href="../" data-i18n="rib.link">Όλα τα πρότυπα</a></div>
 
-    <header id="main-header">
-        <div class="container">
-            <a href="#" class="logo">Fast Scissors</a>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#team">Our Team</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="#book" class="cta-button">Book Now</a></li>
-                </ul>
-            </nav>
+    <header class="site-header"><div class="wrap">
+        <a class="brand" href="#top">Fast Scissors</a>
+        <nav class="nav" aria-label="Μενού" data-i18n-aria="aria.nav">
+            <a href="#book" data-i18n="nav.prices">Τιμές</a>
+            <a href="#work" data-i18n="nav.work">Δουλειές μας</a>
+            <a href="#shop" data-i18n="nav.shop">Το κουρείο</a>
+            <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
+        </nav>
+        <a class="head-phone" href="tel:+302100000000">210 000 0000</a>
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria="aria.lang">
+            <button type="button" data-set-lang="el" lang="el" aria-pressed="true">ΕΛ</button>
+            <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
         </div>
-    </header>
+        <a class="btn" href="#book" data-i18n="nav.book">Κλείστε ραντεβού</a>
+    </div></header>
 
-    <main>
+    <main id="top">
+        <section class="hero"><div class="wrap">
+            <h1 data-i18n="hero.title">Κούρεμα στην ώρα του</h1>
+            <p data-i18n="hero.lead">Διαλέξτε κουρέα, υπηρεσία και ώρα. Έρχεστε και κάθεστε κατευθείαν στην καρέκλα.</p>
+            <div class="cta"><a class="btn" href="#book" data-i18n="hero.cta">Δείτε ελεύθερες ώρες</a><a class="btn btn-line" href="tel:+302100000000"><span data-i18n="hero.call">Καλέστε</span> 210 000 0000</a></div>
+            <p class="open" id="open"></p>
+        </div></section>
 
-        <section id="hero">
-            <h1>Look Sharp, Feel Sharp</h1>
-            <p>Your premium destination for grooming and style.</p>
-            <a href="#book" class="cta-button">Book Your Appointment</a>
-        </section>
-
-        <section id="about" class="section-padding">
-            <div class="container">
-                <h2>Our Story</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <h3>Founded on Tradition, Built for Today</h3>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. We started Fast Scissors in 2010 with one goal: to bring back the art of classic barbering in a modern, welcoming space.</p>
+        <section class="block soft" id="book"><div class="wrap">
+            <div class="head"><h2 data-i18n="bk.title">Τιμές και ραντεβού</h2><p data-i18n="bk.lead">Διαλέξτε και βλέπετε αμέσως τι κοστίζει και πότε υπάρχει θέση.</p></div>
+            <noscript><p>Για ραντεβού καλέστε μας στο 210 000 0000.</p></noscript>
+            <div id="booking">
+                <fieldset><legend data-i18n="st.brb">Ποιος θα σας κουρέψει;</legend>
+                    <div class="brbs">
+                        <label class="brb"><input type="radio" name="brb" value="any" checked><span class="any" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><span class="brb-t"><b data-i18n="b.any">Όποιος είναι διαθέσιμος</b><small data-i18n="b.any.d">Οι περισσότερες ώρες</small></span></label>
+                        <label class="brb"><input type="radio" name="brb" value="giorgos"><img loading="lazy" src="https://images.pexels.com/photos/2076930/pexels-photo-2076930.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" style="object-position:50% 18%"><span class="brb-t"><b data-i18n="b.giorgos">Γιώργος</b><small data-i18n="b.giorgos.d">Φαλτσέτα και κλασικά κουρέματα</small></span></label>
+                        <label class="brb"><input type="radio" name="brb" value="nikos"><img loading="lazy" src="https://images.pexels.com/photos/7697390/pexels-photo-7697390.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" style="object-position:28% 20%"><span class="brb-t"><b data-i18n="b.nikos">Νίκος</b><small data-i18n="b.nikos.d">Fade και σύγχρονα κουρέματα</small></span></label>
+                        <label class="brb"><input type="radio" name="brb" value="angelos"><img loading="lazy" src="https://images.pexels.com/photos/2881253/pexels-photo-2881253.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" style="object-position:50% 10%"><span class="brb-t"><b data-i18n="b.angelos">Άγγελος</b><small data-i18n="b.angelos.d">Γενειάδες και ξύρισμα</small></span></label>
                     </div>
-                    <div class="about-image">
-                        <img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Interior of Fast Scissors barber shop">
+                </fieldset>
+                <div class="cols">
+                    <fieldset><legend data-i18n="st.svc">Τι θέλετε να κάνετε;</legend>
+                        <div class="svcs">
+                        <label class="svc"><input type="radio" name="svc" value="cut"><span class="svc-t"><b data-i18n="s.cut">Κλασικό κούρεμα</b><small data-i18n="s.cut.d">Με λούσιμο και στέγνωμα</small></span><span class="svc-p"><b>14 €</b><small>30'</small></span></label>
+                        <label class="svc"><input type="radio" name="svc" value="buzz"><span class="svc-t"><b data-i18n="s.buzz">Κούρεμα με μηχανή</b><small data-i18n="s.buzz.d">Ένα μήκος, καθαρό περίγραμμα</small></span><span class="svc-p"><b>10 €</b><small>20'</small></span></label>
+                        <label class="svc"><input type="radio" name="svc" value="beard"><span class="svc-t"><b data-i18n="s.beard">Περιποίηση γενειάδας</b><small data-i18n="s.beard.d">Σχήμα, μήκος και περίγραμμα</small></span><span class="svc-p"><b>10 €</b><small>20'</small></span></label>
+                        <label class="svc"><input type="radio" name="svc" value="shave"><span class="svc-t"><b data-i18n="s.shave">Ξύρισμα με ζεστή πετσέτα</b><small data-i18n="s.shave.d">Με φαλτσέτα, όπως παλιά</small></span><span class="svc-p"><b>15 €</b><small>30'</small></span></label>
+                        <label class="svc"><input type="radio" name="svc" value="combo"><span class="svc-t"><b data-i18n="s.combo">Κούρεμα και γενειάδα</b><small data-i18n="s.combo.d">Τα δύο μαζί, σε ένα ραντεβού</small></span><span class="svc-p"><b>22 €</b><small>50'</small></span></label>
+                        <label class="svc"><input type="radio" name="svc" value="kids"><span class="svc-t"><b data-i18n="s.kids">Παιδικό κούρεμα</b><small data-i18n="s.kids.d">Για παιδιά έως 12 ετών</small></span><span class="svc-p"><b>10 €</b><small>20'</small></span></label>
+                        </div>
+                    </fieldset>
+                    <div class="when" id="card">
+                        <div class="pick">
+                            <h3 id="when-t" data-i18n="st.when">Πότε;</h3>
+                            <div class="days" id="days" role="group" aria-labelledby="when-t"></div>
+                            <div class="slots" id="slots" role="group" aria-label="Ώρα" data-i18n-aria="aria.time"></div>
+                            <p class="fine" id="hint" aria-live="polite"></p>
+                        </div>
+                        <form id="bookForm" action="dm-contact/contact.php" method="post" data-dm-contact data-sent-target="#card" hidden>
+                            <div class="sum"><label for="f-sum" data-i18n="f.sum">Το ραντεβού σας</label><textarea id="f-sum" name="appointment" readonly rows="2" tabindex="-1"></textarea></div>
+                            <div class="two">
+                                <div class="field"><label for="f-name" data-i18n="f.name">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div>
+                                <div class="field"><label for="f-phone" data-i18n="f.phone">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+                            </div>
+                            <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f.consent">Συμφωνώ να επικοινωνήσετε μαζί μου για το ραντεβού μου.</span></label>
+                            <button class="btn wide" type="submit" data-i18n="f.send">Ζητήστε το ραντεβού</button>
+                            <p class="fine"><span data-i18n="f.see">Δείτε την</span> <a href="privacy.html" data-i18n="f.policy">Πολιτική Απορρήτου</a>.</p>
+                        </form>
+                        <div class="done" role="status"><h3 data-i18n="ok.t">Λάβαμε το αίτημά σας!</h3><p data-i18n="ok.d">Θα σας καλέσουμε για να επιβεβαιώσουμε την ώρα. (Demo: δεν στάλθηκε μήνυμα.)</p></div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div></section>
 
-        <section id="services" class="section-padding bg-light">
-            <div class="container">
-                <h2>Services & Pricelist</h2>
-                <div class="services-grid">
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>Classic Haircut</h3>
-                            <span class="price">$40</span>
-                        </div>
-                        <p>A timeless cut tailored to your style. Includes wash and hot towel finish.</p>
-                    </div>
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>Buzz Cut</h3>
-                            <span class="price">$25</span>
-                        </div>
-                        <p>One-length clipper cut all over. Simple, clean, and efficient.</p>
-                    </div>
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>Hot Towel Shave</h3>
-                            <span class="price">$45</span>
-                        </div>
-                        <p>A traditional straight-razor shave with hot towels, pre-shave oil, and aftershave balm.</p>
-                    </div>
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>Beard Trim & Shape-Up</h3>
-                            <span class="price">$30</span>
-                        </div>
-                        <p>Detailed shaping, trimming, and lining of your beard and mustache.</p>
-                    </div>
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>The "Fast Scissors" Deluxe</h3>
-                            <span class="price">$80</span>
-                        </div>
-                        <p>The full experience. A classic haircut combined with our luxury hot towel shave.</p>
-                    </div>
-                    <div class="service-item">
-                        <div class="service-header">
-                            <h3>Kids Cut (Under 12)</h3>
-                            <span class="price">$20</span>
-                        </div>
-                        <p>A quality cut for the next generation of gentlemen.</p>
-                    </div>
-                </div>
+        <section class="block" id="work"><div class="wrap">
+            <div class="head"><h2 data-i18n="wk.title">Δουλειές μας</h2><p data-i18n="wk.lead">Σας αρέσει κάποιο; Πατήστε το και κλείστε το ίδιο.</p></div>
+            <div class="gal">
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/1570807/pexels-photo-1570807.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fade με υφή στην κορυφή" data-i18n-alt="g1"><figcaption><span data-i18n="g1">Fade με υφή στην κορυφή</span><button type="button" data-pick="cut" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/3998414/pexels-photo-3998414.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Μακριά γενειάδα, καθαρό σχήμα" data-i18n-alt="g2"><figcaption><span data-i18n="g2">Μακριά γενειάδα, καθαρό σχήμα</span><button type="button" data-pick="beard" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/4625632/pexels-photo-4625632.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Καθαρό πίσω περίγραμμα" data-i18n-alt="g3"><figcaption><span data-i18n="g3">Καθαρό πίσω περίγραμμα</span><button type="button" data-pick="buzz" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/2040189/pexels-photo-2040189.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Προς τα πίσω, με γεμάτη γενειάδα" data-i18n-alt="g4"><figcaption><span data-i18n="g4">Προς τα πίσω, με γεμάτη γενειάδα</span><button type="button" data-pick="combo" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/1319461/pexels-photo-1319461.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Περίγραμμα με φαλτσέτα" data-i18n-alt="g5"><figcaption><span data-i18n="g5">Περίγραμμα με φαλτσέτα</span><button type="button" data-pick="shave" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
+                    <figure><img loading="lazy" src="https://images.pexels.com/photos/1805600/pexels-photo-1805600.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Κούρεμα με ψαλίδι" data-i18n-alt="g6"><figcaption><span data-i18n="g6">Κούρεμα με ψαλίδι</span><button type="button" data-pick="cut" data-i18n="g.pick">Κλείστε το ίδιο</button></figcaption></figure>
             </div>
+        </div></section>
+
+        <section class="shop" id="shop">
+            <img loading="lazy" src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Το εσωτερικό του κουρείου" data-i18n-alt="sh.alt">
+            <div class="shop-t"><div>
+                <h2 data-i18n="sh.title">Το κουρείο</h2>
+                <p data-i18n="sh.p1">Ο Γιώργος άνοιξε το Fast Scissors το 2010 με δύο καρέκλες. Σήμερα είμαστε τρεις κουρείς, στην ίδια γειτονιά.</p>
+                <p data-i18n="sh.p2">Δουλεύουμε με ραντεβού, για να μην περιμένετε. Αν περάσετε χωρίς ραντεβού και υπάρχει άδεια καρέκλα, καθίστε.</p>
+            </div></div>
         </section>
 
-        <section id="partners" class="section-padding">
-            <div class="container">
-                <h2 class="text-center">Products We Trust</h2>
-                <div class="partners-grid">
-                    <div class="partner-logo">
-                        <img src="https://placehold.co/150x60/eeeeee/555555?text=Brand+Logo+One" alt="Partner Brand 1">
-                    </div>
-                    <div class="partner-logo">
-                        <img src="https://placehold.co/150x60/eeeeee/555555?text=Beauty+Brand" alt="Partner Brand 2">
-                    </div>
-                    <div class="partner-logo">
-                        <img src="https://placehold.co/150x60/eeeeee/555555?text=Brand+Logo+Three" alt="Partner Brand 3">
-                    </div>
-                    <div class="partner-logo">
-                        <img src="https://placehold.co/150x60/eeeeee/555555?text=Grooming+Co." alt="Partner Brand 4">
-                    </div>
-                    <div class="partner-logo">
-                        <img src="https://placehold.co/150x60/eeeeee/555555?text=Style+Brand" alt="Partner Brand 5">
-                    </div>
-                </div>
+        <section class="block" id="contact"><div class="wrap info">
+            <div>
+                <h2 data-i18n="ct.title">Πού και πότε</h2>
+                <p class="addr" data-i18n="ct.addr">Φωκίωνος Νέγρη, Κυψέλη, Αθήνα</p>
+                <div class="cta"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Fokionos+Negri+Kypseli+Athens" target="_blank" rel="noopener" data-i18n="ct.dir">Οδηγίες</a><a class="btn btn-ghost" href="tel:+302100000000">210 000 0000</a></div>
+                <p><a href="mailto:info@fastscissors.example">info@fastscissors.example</a></p>
             </div>
-        </section>
-
-        <section id="team" class="section-padding bg-light">
-            <div class="container">
-                <h2>Meet The Barbers</h2>
-                <div class="team-grid">
-                    <div class="team-card">
-                        <img loading="lazy" src="https://images.pexels.com/photos/3764119/pexels-photo-3764119.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Barber 1">
-                        <div class="team-info">
-                            <h3>Charles 'Chuck' Davis</h3>
-                            <p class="role">Master Barber / Founder</p>
-                            <p>With 20 years of experience, Chuck is the heart of Fast Scissors. He specializes in classic cuts and straight-razor shaves.</p>
-                        </div>
-                    </div>
-                    <div class="team-card">
-                        <img loading="lazy" src="https://images.pexels.com/photos/2071873/pexels-photo-2071873.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Barber 2">
-                        <div class="team-info">
-                            <h3>Maria Rodriguez</h3>
-                            <p class="role">Senior Barber / Stylist</p>
-                            <p>Maria brings a modern flair to the shop, excelling in fades, tapers, and contemporary styling.</p>
-                        </div>
-                    </div>
-                    <div class="team-card">
-                        <img loading="lazy" src="https://images.pexels.com/photos/5490235/pexels-photo-5490235.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Barber 3">
-                        <div class="team-info">
-                            <h3>Sam "The Kid" Johnson</h3>
-                            <p class="role">Barber</p>
-                            <p>The newest member of our team, Sam is a rising star known for his meticulous beard work and sharp lineups.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="book" class="section-padding">
-            <div class="container">
-                <h2>Ready for a Change?</h2>
-                <p>Don't wait to look your best. Our chairs are filling up fast. Book your slot online today—it only takes a minute.</p>
-                <a href="#book" class="cta-button">Book Your Appointment Now</a>
-            </div>
-        </section>
-
-        <section id="contact" class="section-padding bg-light">
-            <div class="container">
-                <h2>Get in Touch</h2>
-                <p class="intro">A question about a service, a group booking or a gift voucher? Send us a message and we'll get back to you the same day.</p>
-                <form class="contact-form" action="dm-contact/contact.php" method="post" data-dm-contact>
-                    <div class="row">
-                        <label class="field" for="c-name">Name
-                            <input id="c-name" type="text" name="name" autocomplete="name" required>
-                        </label>
-                        <label class="field" for="c-phone">Phone
-                            <input id="c-phone" type="tel" name="phone" autocomplete="tel">
-                        </label>
-                    </div>
-                    <label class="field" for="c-email">Email
-                        <input id="c-email" type="email" name="email" autocomplete="email">
-                    </label>
-                    <label class="field" for="c-message">Message
-                        <textarea id="c-message" name="message" rows="4" required></textarea>
-                    </label>
-                    <label class="check">
-                        <input type="checkbox" name="consent" required>
-                        <span>I agree to be contacted about my request.</span>
-                    </label>
-                    <button type="submit" class="cta-button">Send Message</button>
-                    <p class="note">Your details are only used to reply to your message. See our <a href="privacy.html">Privacy Policy</a>.</p>
-                </form>
-            </div>
-        </section>
-
+            <table><caption data-i18n="h.t">Ώρες λειτουργίας</caption><tbody>
+                <tr data-days="2345"><th scope="row" data-i18n="h.wd">Τρίτη – Παρασκευή</th><td>10:00 – 20:00</td></tr>
+                <tr data-days="6"><th scope="row" data-i18n="h.sat">Σάββατο</th><td>09:00 – 17:00</td></tr>
+                <tr data-days="01"><th scope="row" data-i18n="h.off">Κυριακή και Δευτέρα</th><td data-i18n="h.closed">Κλειστά</td></tr>
+            </tbody></table>
+        </div></section>
     </main>
 
-    <footer id="main-footer" class="bg-dark">
-        <div class="container">
-            <p>&copy; 2025 Fast Scissors. All Rights Reserved. | Designed as a template.</p>
-            <p class="legal-links"><a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal">Cookie settings</a></p>
-            </div>
-    </footer>
+    <footer><div class="wrap"><span>© 2026 Fast Scissors</span><span><a href="privacy.html" data-i18n="ft.policy">Πολιτική Απορρήτου</a> · <a href="privacy.html#cookies" data-cc="show-preferencesModal" data-i18n="ft.cookies">Ρυθμίσεις cookies</a></span></div></footer>
 
+    <nav class="mbar" aria-label="Γρήγορες ενέργειες" data-i18n-aria="aria.quick">
+        <a href="tel:+302100000000"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="mb.call">Κλήση</span></a>
+        <a class="main" href="#book"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="mb.book">Ραντεβού</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Fokionos+Negri+Kypseli+Athens" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="mb.dir">Οδηγίες</span></a>
+    </nav>
+
+<script>
+(function () {
+    "use strict";
+
+    /* ---------- Per-client settings ---------- */
+    var BOOKING_SITE = "";                    // site key from booking.datamaster.gr ("pk_live_..."); empty = demo picker
+    var PHONE = "210 000 0000";
+    var SERVICES = { cut: [14, 30], buzz: [10, 20], beard: [10, 20], shave: [15, 30], combo: [22, 50], kids: [10, 20] };   // [price in euro, minutes]
+    var HOURS = { 2: [10, 20], 3: [10, 20], 4: [10, 20], 5: [10, 20], 6: [9, 17] };   // 0 = Sunday; missing day = closed
+    var HOLIDAYS = ["01-01", "01-06", "03-25", "05-01", "08-15", "10-28", "12-25", "12-26"];
+
+    // English texts. The Greek ones are read from the page itself.
+    var EN = {
+        "s.cut": "Classic haircut",
+        "s.cut.d": "Wash and dry included",
+        "s.buzz": "Clipper cut",
+        "s.buzz.d": "One length, clean outline",
+        "s.beard": "Beard trim",
+        "s.beard.d": "Shape, length and outline",
+        "s.shave": "Hot towel shave",
+        "s.shave.d": "Straight razor, the old way",
+        "s.combo": "Haircut and beard",
+        "s.combo.d": "Both in one appointment",
+        "s.kids": "Kids cut",
+        "s.kids.d": "For children up to 12",
+        "b.any": "Anyone available",
+        "b.any.d": "Most time slots",
+        "b.giorgos": "Giorgos",
+        "b.giorgos.d": "Razor work and classic cuts",
+        "b.nikos": "Nikos",
+        "b.nikos.d": "Fades and modern cuts",
+        "b.angelos": "Angelos",
+        "b.angelos.d": "Beards and shaves",
+        "g1": "Fade with a textured top",
+        "g.pick": "Book this",
+        "g2": "Long beard, clean shape",
+        "g3": "Clean neckline",
+        "g4": "Slicked back with a full beard",
+        "g5": "Razor outline",
+        "g6": "Scissor cut",
+        "rib.text": "Demo template by Data Master · All details are sample content",
+        "rib.link": "All templates",
+        "nav.prices": "Prices",
+        "nav.work": "Our work",
+        "nav.shop": "The shop",
+        "nav.contact": "Contact",
+        "nav.book": "Book now",
+        "hero.title": "Your haircut, on time",
+        "hero.lead": "Pick your barber, service and time. You arrive and go straight to the chair.",
+        "hero.cta": "See free times",
+        "hero.call": "Call",
+        "bk.title": "Prices and booking",
+        "bk.lead": "Choose, and see right away what it costs and when there is room.",
+        "st.brb": "Who will cut your hair?",
+        "st.svc": "What would you like?",
+        "st.when": "When?",
+        "f.sum": "Your appointment",
+        "f.name": "Full name",
+        "f.phone": "Phone",
+        "f.consent": "I agree to be contacted about my appointment.",
+        "f.send": "Request appointment",
+        "f.see": "See our",
+        "f.policy": "Privacy Policy",
+        "ok.t": "We got your request!",
+        "ok.d": "We'll call you to confirm the time. (Demo: no message was sent.)",
+        "wk.title": "Our work",
+        "wk.lead": "See one you like? Tap it and book the same.",
+        "sh.title": "The shop",
+        "sh.p1": "Giorgos opened Fast Scissors in 2010 with two chairs. Today we are three barbers, in the same neighbourhood.",
+        "sh.p2": "We work by appointment, so you never wait. If you walk in and a chair is free, take a seat.",
+        "ct.title": "Where and when",
+        "ct.addr": "Fokionos Negri, Kypseli, Athens",
+        "ct.dir": "Directions",
+        "h.t": "Opening hours",
+        "h.wd": "Tuesday – Friday",
+        "h.sat": "Saturday",
+        "h.off": "Sunday and Monday",
+        "h.closed": "Closed",
+        "ft.policy": "Privacy Policy",
+        "ft.cookies": "Cookie settings",
+        "mb.call": "Call",
+        "mb.book": "Book",
+        "mb.dir": "Directions",
+        "meta.title": "Fast Scissors | Barber shop in Kypseli, Athens",
+        "meta.desc": "Barber shop in Kypseli, Athens. See prices and free times, pick your barber and book online.",
+        "aria.nav": "Menu",
+        "aria.lang": "Language",
+        "aria.time": "Time",
+        "aria.quick": "Quick actions",
+        "sh.alt": "Inside the barber shop"
+    };
+
+    var MSG = {
+        el: { days: ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"], full: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"],
+              months: ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"],
+              svc: "Διαλέξτε πρώτα υπηρεσία για να δείτε τις ελεύθερες ώρες.", none: "Δεν υπάρχει ελεύθερη ώρα αυτή την ημέρα. Δοκιμάστε άλλη.", sample: "Οι ώρες είναι ενδεικτικές.",
+              openNow: "Ανοιχτά τώρα, έως τις ", opens: "Ανοίγουμε ", at: " στις ", today: "σήμερα", tomorrow: "αύριο", any: "όποιος είναι διαθέσιμος" },
+        en: { days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], full: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+              svc: "Choose a service first to see the free times.", none: "No free time on this day. Try another one.", sample: "Times shown are samples.",
+              openNow: "Open now, until ", opens: "We open ", at: " at ", today: "today", tomorrow: "tomorrow", any: "anyone available" }
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var clock = function (min) { return two(Math.floor(min / 60)) + ":" + two(min % 60); };
+    var lang = "el", day = null, time = null;
+
+    function hours(d) { return HOLIDAYS.indexOf(two(d.getMonth() + 1) + "-" + two(d.getDate())) < 0 ? HOURS[d.getDay()] : undefined; }
+    function addDays(n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+    function picked(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+    /* ---------- Demo picker ---------- */
+    // Sample availability: the same day, time and barber always give the same answer.
+    function taken(d, min, who) {
+        var h = 7, s = d.getDate() + "|" + d.getMonth() + "|" + min + "|" + who;
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+        return h % 100 < 35;
+    }
+    function free(d, min, who, len) {
+        for (var m = min; m < min + len; m += 30) if (taken(d, m, who)) return false;
+        return true;
+    }
+    function slotsFor(d) {
+        var h = hours(d), s = picked("svc"), who = picked("brb"), out = [];
+        if (!h || !s) return out;
+        var now = new Date(), len = SERVICES[s][1], from = d.toDateString() === now.toDateString() ? now.getHours() * 60 + now.getMinutes() + 30 : 0;
+        var team = who === "any" ? ["giorgos", "nikos", "angelos"] : [who];
+        for (var m = h[0] * 60; m + len <= h[1] * 60; m += 30) {
+            if (m >= from && team.some(function (w) { return free(d, m, w, len); })) out.push(m);
+        }
+        return out;
+    }
+    function button(label, on, click) {
+        var b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-pressed", on); b.addEventListener("click", click);
+        label.forEach(function (l, i) { var e = document.createElement(i === 1 ? "b" : "span"); e.textContent = l; b.append(e); });
+        return b;
+    }
+    function draw() {
+        var m = MSG[lang], s = picked("svc"), who = picked("brb"), d, i, n = 0, keep = $("days").scrollLeft;
+        $("days").textContent = ""; $("slots").textContent = "";
+        for (i = 0; n < 8 && i < 30; i++) {
+            d = addDays(i);
+            if (!hours(d) || (i === 0 && new Date().getHours() >= hours(d)[1] - 1)) continue;
+            n++;
+            if (!day) day = d;
+            (function (d) {
+                var b = button([m.days[d.getDay()], String(d.getDate()), m.months[d.getMonth()]], +d === +day, function () { day = d; time = null; draw(); $("days").querySelector('[aria-pressed="true"]').focus(); });
+                b.setAttribute("aria-label", m.full[d.getDay()] + " " + d.getDate() + " " + m.months[d.getMonth()]);
+                $("days").append(b);
+            })(d);
+        }
+        $("days").scrollLeft = keep;
+        var list = slotsFor(day);
+        if (list.indexOf(time) < 0) time = null;
+        list.forEach(function (t) {
+            $("slots").append(button([clock(t)], t === time, function () { time = t; draw(); $("slots").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); }));
+        });
+        $("hint").textContent = !s ? m.svc : list.length ? m.sample : m.none;
+        $("bookForm").hidden = time === null;
+        if (time !== null) {
+            var T = lang === "en" ? EN : EL, p = SERVICES[s][0];
+            $("f-sum").value = T["s." + s] + ", " + (lang === "en" ? "€" + p : p + " €") + "\n" +
+                m.full[day.getDay()] + " " + day.getDate() + " " + m.months[day.getMonth()] + ", " + clock(time) + " · " + (who === "any" ? m.any : T["b." + who]);
+        }
+    }
+    all('input[name="svc"], input[name="brb"]').forEach(function (r) { r.addEventListener("change", draw); });
+    all("[data-pick]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var r = document.querySelector('input[name="svc"][value="' + b.getAttribute("data-pick") + '"]');
+            if (r) { r.checked = true; $("card").classList.remove("sent"); draw(); }
+            ($("card").isConnected ? $("card") : $("book")).scrollIntoView();
+        });
+    });
+
+    /* ---------- Live booking widget (only with a site key) ---------- */
+    var widget = null;
+    if (BOOKING_SITE) {
+        widget = document.createElement("dm-booking");
+        widget.setAttribute("site", BOOKING_SITE);
+        widget.setAttribute("phone", PHONE);
+        $("booking").replaceChildren(widget);
+        var js = document.createElement("script");
+        js.src = "https://booking.datamaster.gr/widget/v1/widget.js";
+        document.head.append(js);
+    }
+
+    /* ---------- Open now ---------- */
+    function open() {
+        var m = MSG[lang], now = new Date(), min = now.getHours() * 60 + now.getMinutes(), h = hours(now), i, d;
+        all("tr[data-days]").forEach(function (r) { r.className = r.getAttribute("data-days").indexOf(now.getDay()) >= 0 ? "today" : ""; });
+        if (h && min >= h[0] * 60 && min < h[1] * 60) { $("open").textContent = m.openNow + clock(h[1] * 60); return; }
+        for (i = h && min < h[0] * 60 ? 0 : 1; i < 14; i++) {
+            d = addDays(i);
+            if (hours(d)) { $("open").textContent = m.opens + (i === 0 ? m.today : i === 1 ? m.tomorrow : (lang === "en" ? "on " : "") + m.full[d.getDay()]) + m.at + clock(hours(d)[0] * 60); return; }
+        }
+    }
+
+    /* ---------- Language ---------- */
+    var KINDS = { "data-i18n": null, "data-i18n-aria": "aria-label", "data-i18n-alt": "alt" };
+    var desc = document.querySelector('meta[name="description"]');
+    var EL = { "meta.title": document.title, "meta.desc": desc.content };
+    function each(fn) { Object.keys(KINDS).forEach(function (k) { all("[" + k + "]").forEach(function (e) { fn(e, e.getAttribute(k), KINDS[k]); }); }); }
+    each(function (e, key, attr) { EL[key] = attr ? e.getAttribute(attr) : e.textContent; });
+    function store(v) { try { if (v) localStorage.setItem("dm-lang", v); else return localStorage.getItem("dm-lang"); } catch (e) { return null; } }
+    function apply(l) {
+        var t = l === "en" ? EN : EL;
+        lang = l;
+        document.documentElement.lang = l;
+        document.title = t["meta.title"];
+        desc.content = t["meta.desc"];
+        each(function (e, key, attr) { if (attr) e.setAttribute(attr, t[key]); else e.textContent = t[key]; });
+        all(".svc-p b").forEach(function (b) { var n = b.textContent.replace(/[^\d]/g, ""); b.textContent = l === "en" ? "€" + n : n + " €"; });
+        all("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l); });
+        open();
+        if (widget) widget.setAttribute("locale", l); else draw();
+    }
+    all("[data-set-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-set-lang");
+            apply(l); store(l);
+            try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+        });
+    });
+    var ok = { el: 1, en: 1 }, url = new URLSearchParams(location.search).get("lang"), saved = store();
+    apply(ok[url] ? url : ok[saved] ? saved : /^en/i.test(navigator.language || "") ? "en" : "el");
+})();
+</script>
 <script src="dm-contact/contact-form.js" defer></script>
 </body>
 </html>
